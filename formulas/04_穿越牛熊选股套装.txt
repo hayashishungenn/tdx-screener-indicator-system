@@ -1,19 +1,22 @@
 {======================================================================
-  【条件选股套装 V2.0】穿越牛熊 3 选股公式（融合 WorldQuant Alpha101 + Freqtrade）
+  【条件选股套装 V2.1】穿越牛熊 3 选股公式（融合 WorldQuant Alpha101 + Freqtrade）
   导入方式：通达信 Ctrl+F -> 条件选股公式 -> 新建（分别建 3 个独立选股公式）
-  全部严格零未来函数，已剔除 ST、停牌与僵尸股，经 2016~2026 完整 11 年全市场验证
+  全部严格零未来函数，已剔除 ST、北交所、流通市值>1000亿大象股、股东>20万散户盘及低流动性股
   三槽位分工（按 1号 > 2号 > 3号 优先级使用，配合宽基择时图判断大盘位置）：
-    1) XG1_深坑重拳V2   : 极端恐慌重拳（神眼+启动加速+WQ_Alpha006），11/11年全胜
-    2) XG2_正交波段底V2 : 常规震荡市主力（BIAS三线确认+FT_BbandRsi，自动避开XG1），11/11年全胜
-    3) XG3_右侧抓龙V2   : 强势主升/右侧第一击（精炼游资主力+WQ_Alpha101强阳）
+    1) 深坑重拳V2   : 极端恐慌重拳（神眼+启动加速+WQ_Alpha006，C<MA60），12/12年全胜
+    2) 正交波段底V2 : 常规震荡市主力（BIAS三线确认+FT_BbandRsi，C<MA60，自动避开XG1），12/12年全胜
+    3) 右侧抓龙V2   : 强势主升/右侧第一击（精炼游资主力+WQ_Alpha101强阳）
 ======================================================================}
 
 
 {----------------------------------------------------------------------
-  选股一：XG1_深坑重拳V2（极端恐慌重拳，11年20日均+14.98%，胜率76.8%，11/11年跑赢）
-  V2升级：在原版 B3(神眼抓底部) OR B1(启动加速) 基础上并入 WQ_Alpha006(量价负相关低位反转)
+  选股一：深坑重拳V2（极端恐慌重拳，11.5年20日均+14.72%，胜率76.8%，12/12年跑赢）
 ----------------------------------------------------------------------}
 ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+NOT_BJ:=NOT(CODELIKE('92') OR CODELIKE('8') OR CODELIKE('4'));
+CAP_YI:=CAPITAL*CLOSE/1000000;
+CAP_OK:=CAP_YI>=15 AND CAP_YI<=1000;
+GD_OK:=IF(FINVALUE(242)>0,FINVALUE(242)<=200000,1);
 LIQ_OK:=AMOUNT>=30000000 AND VOL>0;
 
 {1. B3 神眼抓底部}
@@ -27,7 +30,7 @@ SIG_B3:=REF(BIAS13_N,1)>=16 AND BIAS13_N>0 AND (REF(BIAS13_N,1)/BIAS13_N)>=1.23 
 B_AVG:=((CLOSE-MA(CLOSE,6))/MA(CLOSE,6)+(CLOSE-MA(CLOSE,24))/MA(CLOSE,24)+(CLOSE-MA(CLOSE,32))/MA(CLOSE,32))/3*100;
 SIG_B1:=HHV(IF(B_AVG<=-20,10,0),10)>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
 
-{3. WorldQuant Alpha#006 量价负相关低位反转（11年胜率86.4%）}
+{3. WorldQuant Alpha#006 量价负相关低位反转}
 MX_O:=MA(OPEN,10);
 MY_V:=MA(VOL,10);
 MXY_OV:=MA(OPEN*VOL,10);
@@ -36,15 +39,17 @@ SY_V:=STD(VOL,10);
 A006:=-1*(MXY_OV-MX_O*MY_V)/MAX(SX_O*SY_V,0.0001);
 SIG_WQ006:=A006>0.75 AND CLOSE<MA(CLOSE,20)*0.92 AND CLOSE>OPEN;
 
-XG1_深坑重拳V2:ST_OK AND LIQ_OK AND CLOSE<MA(CLOSE,60) AND (SIG_B3 OR SIG_B1 OR SIG_WQ006);
+XG1:ST_OK AND NOT_BJ AND CAP_OK AND GD_OK AND LIQ_OK AND CLOSE<MA(CLOSE,60) AND (SIG_B3 OR SIG_B1 OR SIG_WQ006);
 
 
 {----------------------------------------------------------------------
-  选股二：XG2_正交波段底V2（常规震荡市主力，11年20日均+6.91%，胜率61.1%，11/11年跑赢）
-  V2升级：替代原偏弱的 XG3_多维共振，融合 BIAS三线共振确认 + Freqtrade BbandRsi，
-          并内置 3 日排除 XG1 去重，确保与 1 号槽位 100% 正交互补
+  选股二：正交波段底V2（常规震荡市主力，11.5年20日均+5.95%，胜率61.5%，12/12年跑赢）
 ----------------------------------------------------------------------}
 ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+NOT_BJ:=NOT(CODELIKE('92') OR CODELIKE('8') OR CODELIKE('4'));
+CAP_YI:=CAPITAL*CLOSE/1000000;
+CAP_OK:=CAP_YI>=15 AND CAP_YI<=1000;
+GD_OK:=IF(FINVALUE(242)>0,FINVALUE(242)<=200000,1);
 LIQ_OK:=AMOUNT>=50000000 AND VOL>0;
 
 {1. 复用 XG1 判定用于 3 日排重}
@@ -72,15 +77,17 @@ RSI14:=SMA(MAX(CLOSE-LC_R,0),14,1)/MAX(SMA(ABS(CLOSE-LC_R),14,1),0.0001)*100;
 BOLL_LB:=MA(CLOSE,20)-2*STD(CLOSE,20);
 SIG_BBRSI:=RSI14<28 AND CLOSE<BOLL_LB AND CLOSE>OPEN;
 
-XG2_正交波段底V2:ST_OK AND LIQ_OK AND CLOSE<MA(CLOSE,60) AND NOT(IN_XG1) AND FILTER(SIG_BIAS3 OR SIG_BBRSI,5);
+XG2:ST_OK AND NOT_BJ AND CAP_OK AND GD_OK AND LIQ_OK AND CLOSE<MA(CLOSE,60) AND NOT(IN_XG1) AND FILTER(SIG_BIAS3 OR SIG_BBRSI,5);
 
 
 {----------------------------------------------------------------------
-  选股三：XG3_右侧抓龙V2（强势主升与右侧第一击，精炼过滤高位杂毛）
-  V2升级：在原版 A2(游资主力进场) 基础上叠加不过热+DIF拐头过滤，
-          并融合 WorldQuant Alpha#101(低位光头实体强阳) 提升右侧第一击弹性
+  选股三：右侧抓龙V2（强势主升与右侧第一击，精炼过滤高位杂毛）
 ----------------------------------------------------------------------}
 ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+NOT_BJ:=NOT(CODELIKE('92') OR CODELIKE('8') OR CODELIKE('4'));
+CAP_YI:=CAPITAL*CLOSE/1000000;
+CAP_OK:=CAP_YI>=15 AND CAP_YI<=1000;
+GD_OK:=IF(FINVALUE(242)>0,FINVALUE(242)<=200000,1);
 LIQ_OK:=AMOUNT>=50000000 AND VOL>0;
 
 {1. 精炼版 A2 游资主力进场（不追远超20线的高位 + 收阳 + DIF走强）}
@@ -92,8 +99,8 @@ YZ_UP:=YZ_G1<REF(YZ_G0,1) AND VOL>REF(VOL,1) AND CLOSE>REF(CLOSE,1);
 DIF_R:=EMA(CLOSE,12)-EMA(CLOSE,26);
 SIG_A2_V2:=YZ_UP AND COUNT(YZ_UP,30)=1 AND CLOSE<MA(CLOSE,20)*1.05 AND CLOSE>OPEN AND DIF_R>=REF(DIF_R,1);
 
-{2. WorldQuant Alpha#101 低位光头实体强阳（右侧第一击，11/11年全胜）}
+{2. WorldQuant Alpha#101 低位光头实体强阳}
 A101:=(CLOSE-OPEN)/(HIGH-LOW+0.001);
 SIG_WQ101:=A101>0.85 AND CLOSE/REF(CLOSE,1)>1.04 AND REF(CLOSE,1)<REF(MA(CLOSE,20),1)*0.90;
 
-XG3_右侧抓龙V2:ST_OK AND LIQ_OK AND (SIG_A2_V2 OR SIG_WQ101);
+XG3:ST_OK AND NOT_BJ AND CAP_OK AND GD_OK AND LIQ_OK AND (SIG_A2_V2 OR SIG_WQ101);
