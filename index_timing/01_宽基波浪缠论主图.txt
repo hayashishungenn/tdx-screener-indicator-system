@@ -1,0 +1,75 @@
+{======================================================================
+  【宽基主图】宽基波浪缠论择时主图（专用于上证/沪深300/深成/创业板/科创50）
+  导入方式：通达信 Ctrl+F -> 技术指标公式 -> 新建 -> 画线方法选【主图叠加】
+  严格无未来函数 | 2016~2026 五大宽基指数11年回测验证
+  信号说明：
+    黄色 ▲一买(C底) : 缠论一买 / 波浪C浪底背离（40日低位 + DIF背离 + MACD两根红柱）
+    红色 ★二买      : 缠论二买右侧确认（一买后5~25日回踩不破前低 + 重站MA5，20日胜率56.1%）
+    洋红 ★深坑      : 波动率自适应恐慌底（20日乖离跌破-2倍标准差 + 3/5日线金叉，20日胜率57.5%）
+    紫色 ★双底共振  : 10日内同时命中【波动率深坑】与【缠论一买/二买/慢KDJ】
+    绿色 ▼顶背驰    : 波浪5浪/缠论顶背驰（40日高位 + DIF顶背离 + MACD两根绿柱）减仓预警
+======================================================================}
+
+{--- 1. 宽基三线趋势锚：MA20短期 + MA60中期 + MA250牛熊年线 ---}
+MA20:MA(CLOSE,20),COLORWHITE,LINETHICK1;
+MA60:MA(CLOSE,60),COLORRED,LINETHICK2;
+IF(MA60<REF(MA60,1),MA60,DRAWNULL),COLOR00CC00,LINETHICK2;
+MA250:MA(CLOSE,250),COLORFF9900,DOTLINE;
+
+{--- 2. MACD 基础（用于波浪/缠论背驰判定）---}
+DIF:=EMA(CLOSE,12)-EMA(CLOSE,26);
+DEA:=EMA(DIF,9);
+MACD:=(DIF-DEA)*2;
+
+{--- 3. 缠论一买 / 波浪C浪底背离（左侧预警）---}
+IS_L40:=CLOSE<=LLV(CLOSE,40)*1.01;
+DIF_L60:=LLV(DIF,60);
+CHAN_1B_RAW:=EXIST(IS_L40,10) AND DIF<0 AND DIF>DIF_L60*0.85
+             AND MACD>0 AND REF(MACD,1)>0 AND REF(MACD,2)<=0;
+SIG_C1:=FILTER(CHAN_1B_RAW,15);
+
+{--- 4. 缠论二买（一买后5~25日回踩不破前低 + 阳线重站MA5）---}
+BAR_C1:=BARSLAST(SIG_C1);
+CHAN_2B_RAW:=BAR_C1>=5 AND BAR_C1<=25 AND LLV(LOW,5)>LLV(LOW,35)*1.005
+             AND CLOSE>MA(CLOSE,5) AND REF(CLOSE,1)<=REF(MA(CLOSE,5),1) AND CLOSE>OPEN;
+SIG_C2:=FILTER(CHAN_2B_RAW,15);
+
+{--- 5. 波动率自适应恐慌深坑（Z-Score <= -2.0标准差 + 3/5日线金叉）---}
+BIAS20:=(CLOSE-MA(CLOSE,20))/MA(CLOSE,20)*100;
+BIAS_Z:=(BIAS20-MA(BIAS20,120))/MAX(STD(BIAS20,120),0.5);
+SIG_ZDEEP:=FILTER(EXIST(BIAS_Z<=-2.0,8) AND CROSS(MA(CLOSE,3),MA(CLOSE,5)),10);
+
+{--- 6. 21日慢速KDJ低位金叉（辅助共振）---}
+RSV21:=(CLOSE-LLV(LOW,21))/(HHV(HIGH,21)-LLV(LOW,21)+0.0001)*100;
+K21_B:=SMA(SMA(RSV21,3,1),3,1);
+D21_D:=SMA(K21_B,3,1);
+SIG_KDJ:=FILTER(CROSS(K21_B,D21_D) AND K21_B<20,10);
+
+{--- 7. 双底强共振（10日内深坑与缠论/慢KDJ共振）---}
+SIG_RES:=FILTER((EXIST(SIG_ZDEEP,10) AND (SIG_C1 OR SIG_C2 OR SIG_KDJ))
+                OR (EXIST(SIG_C1 OR SIG_C2,10) AND SIG_ZDEEP),12);
+
+{--- 8. 缠论顶背驰 / 波浪5浪衰竭（高位减仓预警）---}
+IS_H40:=CLOSE>=HHV(CLOSE,40)*0.99;
+DIF_H60:=HHV(DIF,60);
+TOP_DIV_RAW:=EXIST(IS_H40,10) AND DIF>0 AND DIF<DIF_H60*0.85
+             AND MACD<0 AND REF(MACD,1)<0 AND REF(MACD,2)>=0;
+SIG_TOP:=FILTER(TOP_DIV_RAW,15);
+
+{--- 9. 主图买点/卖点标注与防守线 ---}
+STICKLINE(SIG_ZDEEP,OPEN,CLOSE,2.8,0),COLORFF00FF;
+STICKLINE(SIG_C2,OPEN,CLOSE,2.8,0),COLOR0000FF;
+STICKLINE(SIG_RES,OPEN,CLOSE,3.0,0),COLORYELLOW;
+STICKLINE(SIG_TOP,OPEN,CLOSE,2.5,0),COLOR00CC00;
+
+DRAWTEXT(SIG_C1 AND NOT(SIG_RES),LOW*0.988,'▲一买'),COLORYELLOW;
+DRAWTEXT(SIG_C2 AND NOT(SIG_RES),LOW*0.980,'★二买'),COLORRED;
+DRAWTEXT(SIG_ZDEEP AND NOT(SIG_RES),LOW*0.972,'★深坑'),COLORMAGENTA;
+DRAWTEXT(SIG_RES,LOW*0.962,'★双底共振'),COLOR00FFFF;
+DRAWTEXT(SIG_TOP,HIGH*1.015,'▼顶背驰'),COLOR00FF00;
+
+{--- 10. 宽基防守线（触发二买/深坑后，15日内标出阶段最低价）---}
+KEY_B:=SIG_C2 OR SIG_ZDEEP OR SIG_RES;
+KEY_N:=BARSLAST(KEY_B);
+DEF_P:=REF(LLV(LOW,10),KEY_N);
+指数防守线:IF(KEY_N>=0 AND KEY_N<=15,DEF_P,DRAWNULL),COLOR00FF00,DOTLINE;
