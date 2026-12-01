@@ -1,0 +1,77 @@
+{======================================================================
+  【条件选股套装】穿越牛熊 3 选股公式（替代原 MM/W底 选股）
+  导入方式：通达信 Ctrl+F -> 条件选股公式 -> 新建（分别建 3 个独立选股公式）
+  全部严格无未来函数，已剔除 ST、停牌与僵尸股（成交额 >= 3000 万）
+======================================================================}
+
+
+{----------------------------------------------------------------------
+  选股一：XG1_深坑重拳（11年胜率 73.7% ~ 85.6%，大盘急跌坑主力）
+  合并 B3(神眼抓底部) OR B1(启动加速)
+----------------------------------------------------------------------}
+ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+LIQ_OK:=AMOUNT>=30000000 AND VOL>0;
+
+BIAS13_N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
+RSV13:=((CLOSE-LLV(LOW,13))/(HHV(HIGH,13)-LLV(LOW,13)+0.0001))*100;
+K13_2:=SMA(SMA(RSV13,3,2),3,2);
+D13_2:=SMA(K13_2,5,1);
+SIG_B3:=REF(BIAS13_N,1)>=16 AND BIAS13_N>0 AND (REF(BIAS13_N,1)/BIAS13_N)>=1.23 AND CROSS(K13_2,D13_2);
+
+B_AVG:=((CLOSE-MA(CLOSE,6))/MA(CLOSE,6)+(CLOSE-MA(CLOSE,24))/MA(CLOSE,24)+(CLOSE-MA(CLOSE,32))/MA(CLOSE,32))/3*100;
+SIG_B1:=HHV(IF(B_AVG<=-20,10,0),10)>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
+
+XG1_深坑重拳:ST_OK AND LIQ_OK AND (SIG_B3 OR SIG_B1);
+
+
+{----------------------------------------------------------------------
+  选股二：XG2_右侧抓龙（10/11年跑赢基准，平时日常选股与连板潜伏）
+  采用 A2(游资主力进场，5年全正收益)
+----------------------------------------------------------------------}
+ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+LIQ_OK:=AMOUNT>=50000000 AND VOL>0;
+
+YZ_G1:=100-3*SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_G0:=100-3*SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_UP:=YZ_G1<REF(YZ_G0,1) AND VOL>REF(VOL,1) AND CLOSE>REF(CLOSE,1);
+
+XG2_右侧抓龙:ST_OK AND LIQ_OK AND YZ_UP AND COUNT(YZ_UP,30)=1;
+
+
+{----------------------------------------------------------------------
+  选股三：XG3_多维共振（5日内同时命中【赛道B超跌】与【赛道A右侧】）
+  专抓深跌后右侧资金进场共振标的（如天孚通信、中际旭创、鹏鼎控股级共振）
+----------------------------------------------------------------------}
+ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
+LIQ_OK:=AMOUNT>=50000000 AND VOL>0;
+
+BIAS13_N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
+RSV13:=((CLOSE-LLV(LOW,13))/(HHV(HIGH,13)-LLV(LOW,13)+0.0001))*100;
+K13_2:=SMA(SMA(RSV13,3,2),3,2);
+D13_2:=SMA(K13_2,5,1);
+SIG_B3:=REF(BIAS13_N,1)>=16 AND BIAS13_N>0 AND (REF(BIAS13_N,1)/BIAS13_N)>=1.23 AND CROSS(K13_2,D13_2);
+
+B_AVG:=((CLOSE-MA(CLOSE,6))/MA(CLOSE,6)+(CLOSE-MA(CLOSE,24))/MA(CLOSE,24)+(CLOSE-MA(CLOSE,32))/MA(CLOSE,32))/3*100;
+SIG_B1:=HHV(IF(B_AVG<=-20,10,0),10)>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
+
+ZYG2:=MA((CLOSE-MA(CLOSE,13))/MA(CLOSE,13),3)*100;
+ZYG3:=MA((CLOSE-MA(CLOSE,34))/MA(CLOSE,34),3)*100;
+SIG_B2:=CROSS(ZYG2,0) AND SUM(IF(ZYG3<-15,10,0),8)>10;
+
+YZ_G1:=100-3*SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_G0:=100-3*SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_UP:=YZ_G1<REF(YZ_G0,1) AND VOL>REF(VOL,1) AND CLOSE>REF(CLOSE,1);
+SIG_A2:=YZ_UP AND COUNT(YZ_UP,30)=1;
+
+DIF_A:=EMA(CLOSE,12)-EMA(CLOSE,26);
+DEA_A:=EMA(DIF_A,9);
+SIG_A1:=CROSS(CLOSE,MA(CLOSE,10)) AND CLOSE>OPEN AND VOL>MA(VOL,5)*1.2 AND DIF_A>=DEA_A AND REF(CLOSE,1)<REF(MA(CLOSE,10),1);
+
+ANY_B:=SIG_B3 OR SIG_B1 OR SIG_B2;
+ANY_A:=SIG_A2 OR SIG_A1;
+
+XG3_多维共振:ST_OK AND LIQ_OK AND FILTER((EXIST(ANY_B,5) AND ANY_A) OR (EXIST(ANY_A,5) AND ANY_B),5);

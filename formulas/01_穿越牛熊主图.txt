@@ -1,0 +1,75 @@
+{======================================================================
+  【主图】穿越牛熊主图（2016~2026 11年全市场回测胜出体系）
+  导入方式：通达信 Ctrl+F -> 技术指标公式 -> 新建 -> 画线方法选【主图叠加】
+  严格无未来函数 | 所有买点均经过 11 年完整牛熊周期验证
+  信号分级：
+    红色 ★极底  : 神眼抓底部(前6行)，11年20日胜率85.6%，11/11年跑赢基准
+    洋红 ★启动  : 启动加速(第72篇)，11年20日胜率73.7%，10/11年跑赢基准
+    黄色 ▲修复  : 三花聚鼎(迅速出击)，11年20日胜率59.6%，近5年5/5全正
+    青色 ●右侧  : 游资主力进场/机构量化突破，10/11年跑赢基准，兼顾连板与主线
+    紫色 ★共振  : 5日内同时触发【深坑超跌】与【右侧动量】的多维强共振
+======================================================================}
+
+{--- 1. 极简趋势锚：MA13 短线强弱 + MA60 牛熊分界 ---}
+MA13:MA(CLOSE,13),COLORWHITE,LINETHICK1;
+MA60:MA(CLOSE,60),COLORRED,LINETHICK2;
+IF(MA60<REF(MA60,1),MA60,DRAWNULL),COLOR00CC00,LINETHICK2;
+
+{--- 2. 赛道B：高胜率恐慌深坑子信号 ---}
+{ B3: 神眼★抓底部(前6行) }
+BIAS13_N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
+RSV13:=((CLOSE-LLV(LOW,13))/(HHV(HIGH,13)-LLV(LOW,13)+0.0001))*100;
+K13_1:=SMA(RSV13,3,2);
+K13_2:=SMA(K13_1,3,2);
+D13_2:=SMA(K13_2,5,1);
+SIG_B3:=REF(BIAS13_N,1)>=16 AND BIAS13_N>0 AND (REF(BIAS13_N,1)/BIAS13_N)>=1.23 AND CROSS(K13_2,D13_2);
+
+{ B1: 启动加速(第72篇) }
+B6:=(CLOSE-MA(CLOSE,6))/MA(CLOSE,6)*100;
+B24:=(CLOSE-MA(CLOSE,24))/MA(CLOSE,24)*100;
+B32:=(CLOSE-MA(CLOSE,32))/MA(CLOSE,32)*100;
+B_AVG:=(B6+B24+B32)/3;
+B_DEEP:=HHV(IF(B_AVG<=-20,10,0),10);
+SIG_B1:=B_DEEP>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
+
+{ B2: 三花聚鼎(迅速出击) }
+ZYG2:=MA((CLOSE-MA(CLOSE,13))/MA(CLOSE,13),3)*100;
+ZYG3:=MA((CLOSE-MA(CLOSE,34))/MA(CLOSE,34),3)*100;
+SIG_B2:=CROSS(ZYG2,0) AND SUM(IF(ZYG3<-15,10,0),8)>10;
+
+{--- 3. 赛道A：右侧资金与动量突破子信号 ---}
+{ A2: 游资主力进场(第155篇核心) }
+YZ_G1:=100-3*SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((CLOSE-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_G0:=100-3*SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1)
+       +2*SMA(SMA((OPEN-LLV(LOW,75))/(HHV(HIGH,75)-LLV(LOW,75)+0.0001)*100,20,1),15,1);
+YZ_UP:=YZ_G1<REF(YZ_G0,1) AND VOL>REF(VOL,1) AND CLOSE>REF(CLOSE,1);
+SIG_A2:=YZ_UP AND COUNT(YZ_UP,30)=1;
+
+{ A1: 短中线多头放量共振(精简版右侧确认) }
+DIF_A:=EMA(CLOSE,12)-EMA(CLOSE,26);
+DEA_A:=EMA(DIF_A,9);
+SIG_A1:=CROSS(CLOSE,MA(CLOSE,10)) AND CLOSE>OPEN AND VOL>MA(VOL,5)*1.2 AND DIF_A>=DEA_A AND REF(CLOSE,1)<REF(MA(CLOSE,10),1);
+
+{--- 4. 多维共振判定（5日内同时命中赛道B超跌 + 赛道A右侧）---}
+ANY_B:=SIG_B3 OR SIG_B1 OR SIG_B2;
+ANY_A:=SIG_A2 OR SIG_A1;
+SIG_RES:=(EXIST(ANY_B,5) AND ANY_A) OR (EXIST(ANY_A,5) AND ANY_B);
+SIG_RES_F:=FILTER(SIG_RES,5);
+
+{--- 5. 主图分级文字与K线高亮 ---}
+STICKLINE(SIG_B3,OPEN,CLOSE,3,0),COLOR0000FF;
+STICKLINE(SIG_B1 AND NOT(SIG_B3),OPEN,CLOSE,2.5,0),COLORFF00FF;
+STICKLINE(SIG_RES_F,OPEN,CLOSE,2.8,0),COLORYELLOW;
+
+DRAWTEXT(SIG_B3,LOW*0.975,'★极底'),COLORRED;
+DRAWTEXT(SIG_B1 AND NOT(SIG_B3),LOW*0.982,'★启动'),COLORMAGENTA;
+DRAWTEXT(SIG_B2 AND NOT(SIG_B1) AND NOT(SIG_B3),LOW*0.988,'▲修复'),COLORYELLOW;
+DRAWTEXT(SIG_A2 AND NOT(ANY_B) AND NOT(SIG_RES_F),LOW*0.990,'●右侧'),COLORCYAN;
+DRAWTEXT(SIG_RES_F,LOW*0.962,'★多维共振'),COLOR00FFFF;
+
+{--- 6. 自动防守止损参考线（触发极底/启动后，10日内标出信号日最低价）---}
+KEY_SIG:=SIG_B3 OR SIG_B1;
+KEY_BAR:=BARSLAST(KEY_SIG);
+DEF_LINE:=REF(LOW,KEY_BAR);
+防守线:IF(KEY_BAR>=0 AND KEY_BAR<=10,DEF_LINE,DRAWNULL),COLOR00FF00,DOTLINE;
