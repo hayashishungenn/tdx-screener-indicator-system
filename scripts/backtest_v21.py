@@ -101,9 +101,9 @@ def rescale_prices(raw, dates, events):
     return adjusted, reference, invalid
 
 
-def market_flags(raw, reference, dates, board, bar_age):
-    """Infer observable order constraints and pre-July-2026 5% ST behavior."""
-    op, hi, lo, _ = np.rint(raw.T * 100)
+def market_limits(raw, reference, dates, board, bar_age):
+    """Infer daily price limits in cents and pre-July-2026 5% ST behavior."""
+    hi, lo = np.rint(raw[:, 1:3].T * 100)
     ref = np.floor(reference * 100 + 0.5000001)
     chi20 = (board == "CHINEXT") & (dates >= 20200824)
     reg_main = (board in ("SH_MAIN", "SZ_MAIN")) & (dates >= 20230410)
@@ -124,6 +124,13 @@ def market_flags(raw, reference, dates, board, bar_age):
     band = np.where(proxy | (eligible & within5 & touch5 & (hi == lo)), 5, band)
     up = np.maximum(ref + 1, np.floor((ref * (100 + band) + 50) / 100))
     down = np.minimum(ref - 1, np.floor((ref * (100 - band) + 50) / 100))
+    return proxy, no_limit, band, up, down
+
+
+def market_flags(raw, reference, dates, board, bar_age):
+    """Infer observable opening order constraints."""
+    proxy, no_limit, _, up, down = market_limits(raw, reference, dates, board, bar_age)
+    op = np.rint(raw[:, 0] * 100)
     return proxy, ~no_limit & (op >= up), ~no_limit & (op <= down)
 
 
