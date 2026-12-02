@@ -46,6 +46,7 @@ VARIANT_NAMES = {label for version in (V22_VARIANTS, V23_VARIANTS)
                  for variants in version.values() for label in variants}
 V23_EXITS = ("sell_def", "sell_own_def", "sell_pct10", "sell_pct08")
 PRICE_LABELS = ("对子顶", "豹子顶", "对子底", "豹子底")
+PRICE_SELL_LABELS = {"▼对子顶卖出": "对子顶", "▼豹子顶卖出": "豹子顶"}
 INDEX_SYMBOLS = ("sh000001", "sh000300", "sz399001", "sz399006", "sh000688")
 
 
@@ -365,7 +366,7 @@ def evaluate_batch(batch, paths, v22=False, v23=False):
             raw_base = {**base, "HIGH": pack("raw", 1), "LOW": pack("raw", 2),
                         "CLOSE": pack("raw", 3), "PERIOD": 5, "TQFLAG": 0}
             _, price_labels = evaluate_formula(path, raw_base, funcs, shape, source=start + price_tail)
-            labels.update(price_labels)
+            labels.update({PRICE_SELL_LABELS.get(name, name): value for name, value in price_labels.items()})
         if slot in ("04", "05", "06"):
             xg = SIGNAL_NAMES[int(slot) - 4]
             result[xg] = env[xg]

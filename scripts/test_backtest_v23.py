@@ -7,6 +7,7 @@ import pandas as pd
 
 from backtest_v21 import evaluate_formula, profit_history, variable_count
 from backtest_v22_portfolio import simulate
+from backtest_v23_portfolio import price_top_exit_dates
 from tdx_engine import build_func_table, fn_barslast
 
 
@@ -20,11 +21,38 @@ class V23Tests(unittest.TestCase):
         age = np.arange(1, len(high) + 1)[:, None]
         base = {"HIGH": high, "LOW": low, "CLOSE": low, "VOL": np.ones(shape), "PERIOD": 5, "TQFLAG": 0}
         funcs = build_func_table(shape, ["600001"], [""], age)
-        _, labels = evaluate_formula(path, base, funcs, shape, source=marker + tail)
+        env, labels = evaluate_formula(path, base, funcs, shape, source=marker + tail)
         self.assertEqual({name: np.flatnonzero(values).tolist() for name, values in labels.items()},
-                         {"对子顶": [19], "豹子顶": [20], "对子底": [20], "豹子底": [19]})
+                         {"▼对子顶卖出": [19], "▼豹子顶卖出": [20], "对子底": [20], "豹子底": [19]})
+        np.testing.assert_array_equal(np.flatnonzero(env["PT_SELL"]), [19, 20])
         _, adjusted = evaluate_formula(path, {**base, "TQFLAG": 1}, funcs, shape, source=marker + tail)
         self.assertFalse(any(np.any(values) for values in adjusted.values()))
+
+    def test_hard_top_ignores_earlier_signal_and_waits_for_sellable_open(self):
+        calendar = np.arange(1, 10)
+        # Session 5 is a suspension and session 6 is locked at limit down.
+        stock = {
+            "day": np.array([0, 1, 2, 3, 5, 6, 7, 8]),
+            "dates": np.array([1, 2, 3, 4, 6, 7, 8, 9]),
+            "down": np.array([False, False, False, False, True, False, False, False]),
+        }
+        # The top on entry day 4 counts; the top on day 2 does not.
+        result = price_top_exit_dates(stock, calendar, np.array([3, 4, 7, 9]), np.array([2, 4, 8]))
+        np.testing.assert_allclose(result, [7, 7, 9, np.nan])
+
+    def test_hard_top_blocks_rebuy_at_the_exit_open(self):
+        class Prices:
+            def at(self, symbol, date, *, opening, exact=False):
+                return 100
+
+        decisions = pd.DataFrame([
+            ("a", 1, 2, 3, True, -30),
+            ("a", 2, 3, 4, False, -30),
+            ("b", 2, 3, 4, False, -20),
+        ], columns=["symbol", "signal_date", "entry_date", "sell_any_exit",
+                    "block_reentry_on_exit", "bias_value"])
+        _, trades = simulate(Prices(), np.array([1, 2, 3, 4]), decisions, 1, "deepest")
+        self.assertEqual(trades.symbol.tolist(), ["a", "b"])
 
     def test_net_profit_uses_only_the_latest_available_period(self):
         with sqlite3.connect(":memory:") as db:

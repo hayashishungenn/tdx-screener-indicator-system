@@ -35,6 +35,7 @@ class Position:
     exit_date: int | None
     units: float
     cost: float
+    block_reentry_on_exit: bool = False
 
 
 class Prices:
@@ -80,6 +81,7 @@ def simulate(prices, dates, candidates, slots, order):
     for date in dates:
         if prev_date is not None:
             departing = [pos for pos in holdings.values() if pos.exit_date == date]
+            blocked_reentries = {pos.symbol for pos in departing if pos.block_reentry_on_exit}
             for pos in departing:
                 gross = pos.units * prices.at(pos.symbol, date, opening=True, exact=True)
                 net = gross * (1 - SELL_FEE)
@@ -97,7 +99,7 @@ def simulate(prices, dates, candidates, slots, order):
             for candidate in arrivals.get(date, ()):
                 if len(holdings) >= slots or cash < 0.01:
                     break
-                if candidate.symbol in holdings:
+                if candidate.symbol in holdings or candidate.symbol in blocked_reentries:
                     continue
                 if candidate.signal_date != prev_date:
                     raise ValueError("Portfolio candidate did not arrive on the next session")
@@ -109,6 +111,7 @@ def simulate(prices, dates, candidates, slots, order):
                     candidate.symbol, prev_date, date,
                     int(candidate.sell_any_exit) if pd.notna(candidate.sell_any_exit) else None,
                     cost / ((1 + BUY_FEE) * entry_open), cost,
+                    getattr(candidate, "block_reentry_on_exit", False),
                 )
                 cash -= cost
 

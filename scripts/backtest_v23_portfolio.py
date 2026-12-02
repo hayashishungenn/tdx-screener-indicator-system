@@ -5,14 +5,16 @@ import json
 from pathlib import Path
 import sqlite3
 
+import numpy as np
 import pandas as pd
 
-from backtest_v21 import market_calendar
+from backtest_v21 import exits, load_stock, market_calendar
 from backtest_v22_portfolio import INITIAL_CASH, Prices, nav_metrics, simulate
 
 
 # Each row chooses the signals available at the close, holding capacity, rank, and exit rule.
 CORE = ("XG1", "XG2")
+PRICE_TOPS = ("主图对子顶", "主图豹子顶")
 SCENARIOS = (
     ("v22", CORE, ":v22", 5, "deepest", "sell_any"),
     ("v22_moderate", CORE, ":v22", 5, "moderate", "sell_any"),
@@ -38,6 +40,37 @@ SCENARIOS = (
     ("xg1_v23_high_amount_pct10", ("XG1",), "", 5, "high_amount", "sell_pct10"),
     ("xg2_v23_moderate", ("XG2",), "", 5, "moderate", "sell_def"),
 )
+TOP_SCENARIOS = (
+    ("v23_chart_hard_top", CORE, "", 5, "deepest", "sell_def_top"),
+    ("v23_chart_hard_top_10", CORE, "", 10, "deepest", "sell_def_top"),
+)
+
+
+def price_top_exit_dates(stock, calendar, entry_dates, top_dates):
+    """After a held stock shows its first top, exit at the next sellable open."""
+    next_top = np.searchsorted(top_dates, entry_dates)
+    target_days = np.r_[np.searchsorted(calendar, top_dates) + 1, len(calendar)]
+    sell = exits(stock, target_days[next_top], len(calendar) - 1)
+    return np.where(sell >= 0, stock["dates"][sell], np.nan)
+
+
+def apply_price_top_exits(orders, tops, db, calendar, end):
+    hard_exit = pd.Series(np.nan, index=orders.index)
+    eligible = orders[orders.strategy.isin(CORE)]
+    groups = {symbol: np.sort(group.signal_date.unique()) for symbol, group in tops.groupby("symbol")}
+    for symbol, group in eligible[eligible.symbol.isin(groups)].groupby("symbol"):
+        identity = db.execute(
+            "SELECT symbol,code,name,board,active_status FROM stocks WHERE symbol=?",
+            (symbol,),
+        ).fetchone()
+        stock = load_stock(db, calendar, identity, end)
+        hard_exit.loc[group.index] = price_top_exit_dates(
+            stock, calendar, group.entry_date.to_numpy(), groups[symbol]
+        )
+    return orders.assign(
+        price_top_exit=hard_exit,
+        sell_def_top_exit=np.fmin(orders.sell_def_exit, hard_exit),
+    )
 
 
 def summarize_signals(ledger, recent_start):
@@ -80,12 +113,19 @@ def run(args):
                "signal_amount", "r20", "benchmark20", "profit_value", "profit_yoy", "sharp_drops_10",
                *sorted(exits)]
     chunks = pd.read_csv(args.events, usecols=columns, chunksize=100_000)
-    ledger = pd.concat((chunk[chunk["strategy"].isin(allowed)] for chunk in chunks), ignore_index=True)
+    records = pd.concat((chunk[chunk["strategy"].isin(allowed | set(PRICE_TOPS))]
+                         for chunk in chunks), ignore_index=True)
+    tops = records[records.strategy.isin(PRICE_TOPS)]
+    ledger = records[records.strategy.isin(allowed)]
     weighting, filters = summarize_signals(ledger, args.recent_start)
     orders = ledger[ledger["entry_state"].eq("filled")]
     with sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True) as db:
         calendar = market_calendar(db, end)
         prices = Prices(db, calendar, end)
+        scenarios = SCENARIOS
+        if not tops.empty:
+            orders = apply_price_top_exits(orders, tops, db, calendar, end)
+            scenarios += TOP_SCENARIOS
         market = pd.read_sql_query(
             "SELECT date, close_raw FROM index_daily WHERE symbol='sh000300' AND date BETWEEN ? AND ?",
             db, params=(start, end),
@@ -98,11 +138,22 @@ def run(args):
             key = {"strategy": "CSI300_price", "window": window}
             tables.append({**key, **nav_metrics(nav)})
             all_nav.append(nav.assign(**key))
-            for name, cores, suffix, slots, rank, exit_policy in SCENARIOS:
+            for name, cores, suffix, slots, rank, exit_policy in scenarios:
                 sources = [core + suffix for core in cores]
                 selected = orders[orders["strategy"].isin(sources) & (orders["signal_date"] >= since)]
                 candidates = selected.assign(sell_any_exit=selected[f"{exit_policy}_exit"])
+                if exit_policy == "sell_def_top":
+                    candidates = candidates.assign(block_reentry_on_exit=selected.price_top_exit.eq(
+                        selected.sell_def_top_exit
+                    ))
                 nav, fills = simulate(prices, dates, candidates, slots, rank)
+                if exit_policy == "sell_def_top":
+                    trigger = selected[selected.price_top_exit.eq(selected.sell_def_top_exit)]
+                    trigger = trigger[trigger.sell_def_exit.ne(trigger.sell_def_top_exit)]
+                    keys = ["symbol", "signal_date", "entry_date"]
+                    exits_by_top = trigger[keys + ["price_top_exit"]].drop_duplicates(keys)
+                    fills = fills.merge(exits_by_top, how="left", on=keys, validate="many_to_one")
+                    fills["price_top_forced_exit"] = fills.exit_date.eq(fills.price_top_exit)
                 returns = fills["return"].dropna()
                 losses = returns[returns < 0]
                 key = {"strategy": name, "window": window, "slots": slots, "rank": rank, "exit_policy": exit_policy}
