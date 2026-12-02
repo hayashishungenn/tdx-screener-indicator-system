@@ -25,6 +25,20 @@ EXTERNAL = tuple(name for names in SOURCES.values() for name in names)
 BULL = (20240924, 20260630)
 
 
+def baseline_orders(ledger):
+    filled = ledger[ledger.entry_state.eq("filled")]
+    core = filled[filled.strategy.isin(CORE)]
+    branches = filled[filled.strategy.eq("XG1:S_B3")]
+    keys = ["symbol", "signal_date", "entry_date"]
+    ranks = ["bias_value", "signal_amount"]
+    ranked_branches = branches.drop(columns=ranks).merge(
+        core.loc[core.strategy.eq("XG1"), keys + ranks], on=keys, how="left", validate="one_to_one",
+    )
+    if ranked_branches[ranks].isna().any().any():
+        raise ValueError("A filled S_B3 branch is missing its parent XG1 rank")
+    return pd.concat([core, ranked_branches], ignore_index=True)
+
+
 def archived_formulas():
     result = {}
     for filename, names in SOURCES.items():
@@ -84,7 +98,7 @@ def run(args):
                "指定牛市": BULL, "牛市后": (20260701, end)}
     ledger = pd.read_csv(args.events, usecols=["strategy", "symbol", "signal_date", "entry_date",
                                               "entry_state", "sell_def_exit", "bias_value", "signal_amount"])
-    baseline = ledger[ledger.strategy.isin((*CORE, "XG1:S_B3")) & ledger.entry_state.eq("filled")]
+    baseline = baseline_orders(ledger)
     baseline_groups = dict(tuple(baseline.groupby("symbol")))
     winners = pd.read_csv(args.winners, usecols=["symbol", "first_double"])
     if len(winners) != 500 or not winners.symbol.is_unique:

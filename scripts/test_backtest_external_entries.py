@@ -1,11 +1,23 @@
 import unittest
 
 import numpy as np
+import pandas as pd
 
-from backtest_external_entries import EXTERNAL, archived_formulas, execution, external_signals
+from backtest_external_entries import EXTERNAL, archived_formulas, baseline_orders, execution, external_signals
 
 
 class ExternalEntryTests(unittest.TestCase):
+    def test_branch_uses_the_rank_fields_from_its_parent_signal(self):
+        ledger = pd.DataFrame([
+            ("XG1", "a", 1, 2, "filled", -18.0, 50_000_000),
+            ("XG1:S_B3", "a", 1, 2, "filled", np.nan, np.nan),
+        ], columns=["strategy", "symbol", "signal_date", "entry_date", "entry_state",
+                    "bias_value", "signal_amount"])
+        branch = baseline_orders(ledger).iloc[1]
+        self.assertEqual((branch.bias_value, branch.signal_amount), (-18.0, 50_000_000))
+        with self.assertRaisesRegex(ValueError, "missing its parent XG1 rank"):
+            baseline_orders(ledger.iloc[1:])
+
     def test_archived_signals_do_not_change_when_future_bars_are_added(self):
         close = np.r_[np.full(65, 100.0), 92, 84, 76, 70, 74, 77, 85, 85, 90]
         opening = close * np.where(np.arange(len(close)) == 69, 0.98, 1.01)
