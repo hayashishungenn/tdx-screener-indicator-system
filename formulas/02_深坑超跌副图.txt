@@ -1,14 +1,13 @@
 {======================================================================
-  【副图1】深坑超跌副图（专管赛道B：空间超跌刻度与21日慢KDJ）
+  【副图1 V2.2】深坑超跌副图（空间超跌刻度 + 21日慢KDJ + 止盈/风控分级卖点）
   导入方式：通达信 Ctrl+F -> 技术指标公式 -> 新建 -> 画线方法选【副图】
-  纵坐标范围：固定百分比刻度（约 -30 ~ +100），绝不与成交量冲突
   看盘用法：
-    1) 白色平均乖离率跌破 -15(黄虚线)进入关注区，跌破 -20(红虚线)进入恐慌深坑区；
-    2) 结合21日慢KDJ(波/段)在20以下低位金叉，直观预判大底临近；
-    3) 底部脉冲柱直接标出：红柱★极底、洋红柱★启动、黄柱▲修复、绿柱慢KDJ组合E。
+    1) 白色平均乖离跌破 -15(黄虚线) 才满足 XG2 深坑波段底门槛，跌破 -20(红虚线) 进入恐慌深坑；
+    2) 底部脉冲柱标出：红柱★极底、洋红柱★启动、黄柱▲修复、绿柱慢KDJ优；
+    3) 顶部卖点区分：黄柱▼高抛(主动止盈)、亮绿▼顶背(主动止盈)、深绿▼破位(持仓风控)。
 ======================================================================}
 
-{--- 1. 6/24/32日三周期平均乖离率（放大2倍便于与0~100同窗显示）---}
+{--- 1. 6/24/32日三周期平均乖离率 ---}
 B6:=(CLOSE-MA(CLOSE,6))/MA(CLOSE,6)*100;
 B24:=(CLOSE-MA(CLOSE,24))/MA(CLOSE,24)*100;
 B32:=(CLOSE-MA(CLOSE,32))/MA(CLOSE,32)*100;
@@ -28,40 +27,36 @@ K21:=SMA(RSV21,3,1);
 超买80:80,COLOR888888,DOTLINE;
 
 {--- 4. 赛道B 四大高胜率大底信号脉冲柱 ---}
-{ B3: 神眼★抓底部(前6行) }
-BIAS13_N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
+B13N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
 RSV13:=((CLOSE-LLV(LOW,13))/(HHV(HIGH,13)-LLV(LOW,13)+0.0001))*100;
-K13_2:=SMA(SMA(RSV13,3,2),3,2);
-D13_2:=SMA(K13_2,5,1);
-SIG_B3:=REF(BIAS13_N,1)>=16 AND BIAS13_N>0 AND (REF(BIAS13_N,1)/BIAS13_N)>=1.23 AND CROSS(K13_2,D13_2);
+K13:=SMA(SMA(RSV13,3,2),3,2);
+D13:=SMA(K13,5,1);
+S_B3:=REF(B13N,1)>=16 AND B13N>0 AND (REF(B13N,1)/B13N)>=1.23 AND CROSS(K13,D13);
 
-{ B1: 启动加速(第72篇) }
 B_DEEP:=HHV(IF(平均乖离<=-20,10,0),10);
-SIG_B1:=B_DEEP>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
+S_B1:=B_DEEP>0 AND CROSS(MA(CLOSE,3),MA(CLOSE,5));
 
-{ B2: 三花聚鼎(迅速出击) }
 ZYG2:=MA((CLOSE-MA(CLOSE,13))/MA(CLOSE,13),3)*100;
 ZYG3:=MA((CLOSE-MA(CLOSE,34))/MA(CLOSE,34),3)*100;
-SIG_B2:=CROSS(ZYG2,0) AND SUM(IF(ZYG3<-15,10,0),8)>10;
+S_B2:=CROSS(ZYG2,0) AND SUM(IF(ZYG3<-15,10,0),8)>10;
 
-{ B4: 21日慢KDJ优化版(组合E：深跌>20% + 5日不破底 + 缩量) }
 RAW_KDJ:=FILTER(CROSS(波线,段线) AND 波线<20,10);
-KDJ_DEEP:=RAW_KDJ AND CLOSE<HHV(CLOSE,60)*0.80;
-SIG_B4:=REF(KDJ_DEEP,5) AND LLV(LOW,5)>=REF(LOW,5) AND CLOSE>REF(CLOSE,5)
-        AND VOL<MA(VOL,20)*0.70 AND AMOUNT>=30000000;
+KDJ_DP:=RAW_KDJ AND CLOSE<HHV(CLOSE,60)*0.80;
+S_B4:=REF(KDJ_DP,5) AND LLV(LOW,5)>=REF(LOW,5) AND CLOSE>REF(CLOSE,5)
+      AND VOL<MA(VOL,20)*0.70 AND AMOUNT>=30000000;
 
-{--- 5. 柱体与文字输出 ---}
-STICKLINE(SIG_B3,0,75,3,0),COLORRED;
-STICKLINE(SIG_B1,0,58,2.5,0),COLORMAGENTA;
-STICKLINE(SIG_B2,0,42,2,0),COLORYELLOW;
-STICKLINE(SIG_B4,0,30,2,0),COLOR00FF00;
+{--- 5. 底部柱体与文字输出 ---}
+STICKLINE(S_B3,0,75,3,0),COLORRED;
+STICKLINE(S_B1,0,58,2.5,0),COLORMAGENTA;
+STICKLINE(S_B2,0,42,2,0),COLORYELLOW;
+STICKLINE(S_B4,0,30,2,0),COLOR00FF00;
 
-DRAWTEXT(SIG_B3,78,'★极底'),COLORRED;
-DRAWTEXT(SIG_B1 AND NOT(SIG_B3),61,'★启动'),COLORMAGENTA;
-DRAWTEXT(SIG_B2 AND NOT(SIG_B1) AND NOT(SIG_B3),45,'▲修复'),COLORYELLOW;
-DRAWTEXT(SIG_B4,33,'●慢KDJ优'),COLOR00FF00;
+DRAWTEXT(S_B3,78,'★极底'),COLORRED;
+DRAWTEXT(S_B1 AND NOT(S_B3),61,'★启动'),COLORMAGENTA;
+DRAWTEXT(S_B2 AND NOT(S_B1) AND NOT(S_B3),45,'▲修复'),COLORYELLOW;
+DRAWTEXT(S_B4,33,'●慢KDJ优'),COLOR00FF00;
 
-{--- 6. 顶部三级卖点柱（与底部买点柱上下对称）---}
+{--- 6. 顶部三级卖点柱（主动止盈 vs 持仓风控）---}
 DIF_S:=EMA(CLOSE,12)-EMA(CLOSE,26);
 DEA_S:=EMA(DIF_S,9);
 MACD_S:=(DIF_S-DEA_S)*2;
@@ -75,5 +70,6 @@ SELL_BRK:=FILTER(EXIST(波线>=75,8) AND BRK_CONF,12);
 STICKLINE(SELL_HOT,82,95,2,0),COLORFFFF00;
 STICKLINE(SELL_DIV,80,100,2.5,0),COLOR00FF00;
 STICKLINE(SELL_BRK,75,100,3,0),COLOR00AA00;
-DRAWTEXT(SELL_BRK,72,'▼破位'),COLOR00FF00;
+DRAWTEXT(SELL_HOT AND NOT(SELL_DIV) AND NOT(SELL_BRK),78,'▼高抛'),COLORFFFF00;
 DRAWTEXT(SELL_DIV AND NOT(SELL_BRK),76,'▼顶背'),COLOR00FF00;
+DRAWTEXT(SELL_BRK,71,'▼风控'),COLOR00DD00;
