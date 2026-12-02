@@ -33,6 +33,19 @@ V22_VARIANTS = {
         "XG2:finance": ("BAVG<=-15 AND ",),
     },
 }
+V23_VARIANTS = {
+    name: {
+        f"{name}:v22": (("FIN_OK AND ", "FIN_22 AND "), "NO_CRS AND "),
+        f"{name}:profit": ("NO_CRS AND ",),
+        f"{name}:crash": (("FIN_OK AND ", "FIN_22 AND "),),
+        f"{name}:profit_amount": (("FIN_OK AND ", "NP_VAL>0 AND FIN_22 AND "),),
+    }
+    for name in ("XG1", "XG2")
+}
+VARIANT_NAMES = {label for version in (V22_VARIANTS, V23_VARIANTS)
+                 for variants in version.values() for label in variants}
+V23_EXITS = ("sell_def", "sell_own_def", "sell_pct10", "sell_pct08")
+PRICE_LABELS = ("对子顶", "豹子顶", "对子底", "豹子底")
 INDEX_SYMBOLS = ("sh000001", "sh000300", "sz399001", "sz399006", "sh000688")
 
 
@@ -114,16 +127,17 @@ def market_flags(raw, reference, dates, board, bar_age):
     return proxy, ~no_limit & (op >= up), ~no_limit & (op <= down)
 
 
-def profit_history(db, symbol, dates, end):
+def profit_history(db, symbol, dates, end, include_net=False):
+    net_columns = ", f095, f097" if include_net else ""
     reports = db.execute(
-        """SELECT avail_date, report_date, f184, f096 FROM financials
+        f"""SELECT avail_date, report_date, f184, f096{net_columns} FROM financials
            WHERE symbol=? AND avail_date>=report_date AND avail_date<=?
            ORDER BY avail_date,report_date""", (symbol, end),
     )
     disclosed = {}
-    direct, fallback = [], []
+    direct, fallback, net, net_fallback = [], [], [], []
     newest = 0
-    for available, period, growth, profit in reports:
+    for available, period, growth, profit, *extra in reports:
         disclosed[period] = profit
         if period < newest:
             continue
@@ -132,10 +146,18 @@ def profit_history(db, symbol, dates, end):
         derived = (profit - prior) / abs(prior) * 100 if prior and profit is not None else np.nan
         direct.append((available, np.nan if growth is None else growth))
         fallback.append((available, derived))
-    return asof(dates, direct), asof(dates, fallback)
+        if include_net:
+            total, minority = extra
+            net.append((available, np.nan if profit is None else profit))
+            parent_profit = total - minority if total is not None and minority is not None else np.nan
+            net_fallback.append((available, parent_profit))
+    series = [direct, fallback]
+    if include_net:
+        series.extend((net, net_fallback))
+    return tuple(asof(dates, values) for values in series)
 
 
-def load_stock(db, calendar, stock, end, v22=False):
+def load_stock(db, calendar, stock, end, v22=False, v23=False):
     symbol, code, name, board, status = stock
     rows = db.execute(
         """SELECT date,open_raw,high_raw,low_raw,close_raw,amount_yuan,volume_shares
@@ -192,15 +214,22 @@ def load_stock(db, calendar, stock, end, v22=False):
         "up": up, "down": down, "age": age, "rejected_bars": rejected,
         "invalid_events": invalid_events,
     }
-    if v22:
-        result["profit_growth"], result["profit_fallback"] = profit_history(db, symbol, dates, end)
+    if v22 or v23:
+        fields = ["profit_growth", "profit_fallback"]
+        if v23:
+            fields.extend(("profit_net", "profit_net_fallback"))
+        result.update(zip(fields, profit_history(db, symbol, dates, end, include_net=v23)))
+    if v23:
+        result["raw"] = raw
     return result
 
 
-def evaluate_formula(path, base, funcs, shape, variants=None):
+def evaluate_formula(path, base, funcs, shape, variants=None, source=None):
     env = dict(base)
     labels = {}
-    clean = re.sub(r"\{[^}]*\}", " ", path.read_text(encoding="utf-8-sig"))
+    if source is None:
+        source = path.read_text(encoding="utf-8-sig")
+    clean = re.sub(r"\{[^}]*\}", " ", source)
 
     def eval_expr(expression):
         parser = TDXParser(tokenize(expression.strip()), env, funcs, shape)
@@ -221,12 +250,15 @@ def evaluate_formula(path, base, funcs, shape, variants=None):
                 env[name] = base["PIT_CAP_YI"]
             else:
                 env[name.upper()] = eval_expr(formula)
+            if name == "FIN_OK" and variants is V23_VARIANTS:
+                env["FIN_22"] = eval_expr("IF(NP_YOY=0,1,NP_YOY>-20)")
             for label, removals in (variants or {}).get(name, {}).items():
                 output = formula
-                for condition in removals:
+                for change in removals:
+                    condition, replacement = (change, "") if isinstance(change, str) else change
                     if output.count(condition) != 1:
                         raise ValueError(f"Could not isolate {condition!r} in {path}")
-                    output = output.replace(condition, "", 1)
+                    output = output.replace(condition, replacement, 1)
                 env[label] = eval_expr(output)
         elif expression.upper().startswith("DRAWTEXT("):
             condition, _, label = split_top_level_commas(expression[9:-1])
@@ -236,7 +268,19 @@ def evaluate_formula(path, base, funcs, shape, variants=None):
     return env, labels
 
 
-def evaluate_batch(batch, paths, v22=False):
+def variable_count(values, length):
+    """Count true bars including today. A window of zero counts all history."""
+    matches = np.isfinite(values) & (values != 0)
+    prefix = np.vstack((np.zeros((1, matches.shape[1]), dtype=int), np.cumsum(matches, axis=0)))
+    right = np.arange(1, len(prefix))[:, None]
+    window = np.nan_to_num(length, nan=0).astype(int)
+    left = np.where(window > 0, np.maximum(right - window, 0), 0)
+    return np.where(np.isfinite(length), prefix[1:] - np.take_along_axis(prefix, left, axis=0), 0)
+
+
+def evaluate_batch(batch, paths, v22=False, v23=False):
+    is_financial = v22 or v23
+    variants = V23_VARIANTS if v23 else V22_VARIANTS if v22 else None
     shape = (max(len(s["day"]) for s in batch), len(batch))
     codes = [s["code"] for s in batch]
     names = [s["name"] or "" for s in batch]
@@ -252,9 +296,15 @@ def evaluate_batch(batch, paths, v22=False):
     base.update(VOL=pack("volume") / 100, AMOUNT=pack("amount"), PIT_CAP_YI=pack("cap"), DRAWNULL=np.nan)
     proxy = pack("proxy")
     holders = np.nan_to_num(pack("holders"), nan=0)
-    if v22:
-        profit_growth = pack("profit_growth")
-        profit_fallback = pack("profit_fallback")
+    def financial_array(key):
+        return np.nan_to_num(pack(key), nan=0, posinf=0, neginf=0)
+
+    if is_financial:
+        profit_growth = financial_array("profit_growth")
+        profit_fallback = financial_array("profit_fallback")
+    if v23:
+        profit_net = financial_array("profit_net")
+        net_fallback = financial_array("profit_net_fallback")
     funcs = build_func_table(shape, codes, names, pack("age") + 1)
 
     def ref(values, length):
@@ -272,8 +322,10 @@ def evaluate_batch(batch, paths, v22=False):
         return pd.DataFrame(to_arr(values, shape)).ewm(alpha=alpha, adjust=False, ignore_na=True).mean().to_numpy()
 
     def finvalue(field):
-        if v22 and field == 184:
-            return np.nan_to_num(profit_growth, nan=0, posinf=0, neginf=0)
+        if is_financial and field == 184:
+            return profit_growth
+        if v23 and field == 96:
+            return profit_net
         if field != 242:
             raise ValueError(f"Unsupported FINVALUE field {field}")
         return holders
@@ -283,21 +335,35 @@ def evaluate_batch(batch, paths, v22=False):
                  NAMELIKE=lambda prefix: proxy if prefix == "ST" else np.zeros(shape))
 
     def finance(field):
-        if field != 43:
-            raise ValueError(f"Unsupported FINANCE field {field}")
-        return np.nan_to_num(profit_fallback, nan=0, posinf=0, neginf=0)
+        if field == 43:
+            return profit_fallback
+        if v23 and field == 30:
+            return net_fallback
+        raise ValueError(f"Unsupported FINANCE field {field}")
 
-    if v22:
+    if is_financial:
         funcs["FINANCE"] = finance
+    if v23:
+        scalar_count = funcs["COUNT"]
+        funcs["COUNT"] = lambda x, n: (scalar_count(x, n) if np.isscalar(n)
+                                      else variable_count(to_arr(x, shape), n))
     result = {}
     for path in paths:
-        env, labels = evaluate_formula(path, base, funcs, shape, V22_VARIANTS if v22 else None)
         slot = path.name[:2]
+        source = None
+        if v23 and slot == "01":
+            source, start, price_tail = path.read_text(encoding="utf-8-sig").partition("PT_OK:=")
+        env, labels = evaluate_formula(path, base, funcs, shape, variants, source)
+        if v23 and slot == "01" and start:
+            raw_base = {**base, "HIGH": pack("raw", 1), "LOW": pack("raw", 2),
+                        "CLOSE": pack("raw", 3), "PERIOD": 5, "TQFLAG": 0}
+            _, price_labels = evaluate_formula(path, raw_base, funcs, shape, source=start + price_tail)
+            labels.update(price_labels)
         if slot in ("04", "05", "06"):
             xg = SIGNAL_NAMES[int(slot) - 4]
             result[xg] = env[xg]
-            if v22:
-                result.update({key: env[key] for key in V22_VARIANTS[xg]})
+            if variants:
+                result.update({key: env[key] for key in variants[xg]})
                 visible = (base["VOL"] > 0)
                 if not np.array_equal((env[xg] > 0) & visible, result[xg + "_badge"] & visible):
                     raise ValueError(f"Main chart badges disagree with {xg}")
@@ -316,10 +382,15 @@ def evaluate_batch(batch, paths, v22=False):
             result[xg + "_unrestricted"] = ungated[xg]
         elif slot == "01":
             result.update({"主图" + label: value for label, value in labels.items()})
-            if v22:
+            if is_financial:
                 result["XG1_badge"] = (labels["★极底[选]"] > 0) | (labels["★启动[选]"] > 0)
                 result["XG2_badge"] = labels["★波段底[选]"] > 0
                 result["profit_yoy"] = env["NP_YOY"]
+            if v23:
+                result["profit_value"] = env["NP_VAL"]
+                result["crash_ok"] = env["NO_CRS"]
+                result["sharp_drops"] = funcs["COUNT"](base["CLOSE"] <= ref(base["CLOSE"], 1) * 0.905, 10)
+                result["SELL_DEF"] = env["SELL_DEF"]
             result.update({k: env[k] for k in ("SELL_HOT", "SELL_DIV", "SELL_BRK")})
             result["MA60_below"] = base["CLOSE"] < env["MA60"]
             result["defense"] = env["防守线"]
@@ -359,7 +430,7 @@ def exits(stock, target, end_day):
     return out
 
 
-def trade_details(stock, mask, metrics, calendar, kind, v22=False):
+def trade_details(stock, mask, metrics, calendar, kind, v22=False, v23=False):
     signals = np.flatnonzero(mask)
     if not len(signals):
         return None
@@ -385,7 +456,8 @@ def trade_details(stock, mask, metrics, calendar, kind, v22=False):
         traded = np.flatnonzero(filled)[ok]
         frame[label] = np.nan
         frame.loc[traded, label] = op[sell[ok]] / op[buy[ok]] * NET_FACTOR - 1
-        if label in ("r60", "sell_any", "sell_brk", "sell_hot_div", "defense", "sell_no_hot", "sell_half_hot"):
+        if label in ("r60", "sell_any", "sell_brk", "sell_hot_div", "defense", "sell_no_hot",
+                     "sell_half_hot", *V23_EXITS):
             frame[label + "_exit"] = np.nan
             frame[label + "_hold"] = np.nan
             frame[label + "_unresolved_delisted"] = False
@@ -397,8 +469,7 @@ def trade_details(stock, mask, metrics, calendar, kind, v22=False):
 
     for h in HORIZONS:
         record(f"r{h}", day[buy] + h)
-    variants_with_exits = {name for group in V22_VARIANTS.values() for name in group}
-    if kind not in SIGNAL_NAMES and not (v22 and kind in variants_with_exits):
+    if kind not in SIGNAL_NAMES and kind not in VARIANT_NAMES:
         return frame
 
     deadline = day[buy] + 60
@@ -428,10 +499,21 @@ def trade_details(stock, mask, metrics, calendar, kind, v22=False):
     for i, (s, b) in enumerate(zip(sig, buy)):
         stop = min(np.searchsorted(day, day[s] + 11), len(day))
         defense = metrics["defense"][b:stop]
-        broken = np.flatnonzero(close[b:stop] < defense * 0.97)
+        broken = np.flatnonzero(close[b:stop] < defense * (1 if v23 else 0.97))
         if broken.size:
             defense_targets[i] = min(defense_targets[i], day[b + broken[0]] + 1)
     record("defense", defense_targets)
+    if v23:
+        record("sell_def", first_target(variants["sell_any"] | metrics["SELL_DEF"].astype(bool)))
+        for label, levels in (("sell_own_def", low[sig] * 0.97),
+                              ("sell_pct10", op[buy] * 0.90), ("sell_pct08", op[buy] * 0.92)):
+            targets = first_target(variants["sell_any"])
+            for i, (s, b, level) in enumerate(zip(sig, buy, levels)):
+                end = s + 21 if label == "sell_own_def" else np.searchsorted(day, deadline[i])
+                breaches = np.flatnonzero(close[b:end] < level)
+                if breaches.size:
+                    targets[i] = min(targets[i], day[b + breaches[0]] + 1)
+            record(label, targets)
     frame["bias_le_m15"] = np.asarray(metrics["bias"])[signals] <= -15
     frame["kdj_lt25"] = np.asarray(metrics["KDJ"])[signals] < 25
     frame["flow_ge0"] = np.asarray(metrics["flow"])[signals] >= 0
@@ -440,7 +522,7 @@ def trade_details(stock, mask, metrics, calendar, kind, v22=False):
     frame["cap_yi"] = stock["cap"][signals]
     frame["holders"] = stock["holders"][signals]
     frame["st5_proxy"] = stock["proxy"][signals]
-    if v22:
+    if v22 or v23:
         frame["bias_value"] = metrics["bias"][signals]
         frame["profit_yoy"] = metrics["profit_yoy"][signals]
         raw_growth = stock["profit_growth"][signals]
@@ -449,6 +531,11 @@ def trade_details(stock, mask, metrics, calendar, kind, v22=False):
             np.isfinite(raw_growth) & (raw_growth != 0), "f184",
             np.where(np.isfinite(derived), "derived_finance43", "zero_or_missing"),
         )
+    if v23:
+        frame["signal_amount"] = stock["amount"][signals]
+        frame["profit_value"] = metrics["profit_value"][signals]
+        frame["crash_ok"] = metrics["crash_ok"][signals].astype(bool)
+        frame["sharp_drops_10"] = metrics["sharp_drops"][signals]
     frame["fixed60_mae"] = np.nan
     frame["sell_any_mae"] = np.nan
     filled_rows = np.flatnonzero(filled)
@@ -498,10 +585,11 @@ def summarize(events):
     by_filters = []
     paired = []
     names = ("r60", "sell_any", "sell_brk", "sell_hot_div", "sell_no_hot", "sell_half_hot", "defense")
+    names += tuple(label for label in V23_EXITS if label in events.columns)
     for name, group in events.groupby("strategy", sort=True):
         core = name in SIGNAL_NAMES
         grouped = [("all", "all", group)]
-        variant = name in {label for labels in V22_VARIANTS.values() for label in labels}
+        variant = name in VARIANT_NAMES
         if core or variant or name.endswith("_BSE"):
             grouped += [("year", k, v) for k, v in group.groupby(group["signal_date"] // 10000)]
             grouped += [("board", k, v) for k, v in group.groupby("board")]
@@ -605,7 +693,8 @@ def event_masks(result, stock, col, active):
         if ":" in key:
             masks[key] = active & value.astype(bool)
         elif key.startswith(("主图", "深坑", "量价", "SELL_")):
-            masks[key] = technical & value.astype(bool)
+            scope = active if key in ("SELL_DEF", "主图▼破防守") or key[2:] in PRICE_LABELS else technical
+            masks[key] = scope & value.astype(bool)
     masks["SELL_ANY"] = technical & (
         metrics["SELL_HOT"].astype(bool) | metrics["SELL_DIV"].astype(bool) | metrics["SELL_BRK"].astype(bool)
     )
@@ -613,16 +702,17 @@ def event_masks(result, stock, col, active):
 
 
 def scan_batch(job):
-    db_uri, universe, calendar, start, end, formula_paths, v22 = job
+    db_uri, universe, calendar, start, end, formula_paths, version = job
+    v22, v23 = version == "2.2", version == "2.3"
     with sqlite3.connect(db_uri, uri=True) as db:
-        batch = [load_stock(db, calendar, stock, end, v22=v22) for stock in universe]
+        batch = [load_stock(db, calendar, stock, end, v22=v22, v23=v23) for stock in universe]
     batch = [stock for stock in batch if stock is not None]
     rows, parts, counts = [], [], Counter()
     totals = {(scope, h): np.zeros((2, len(calendar))) for scope in ("ALL30", "SHSZ30", "SHSZ50")
               for h in HORIZONS}
     if not batch:
         return rows, None, counts, totals
-    result = evaluate_batch(batch, formula_paths, v22=v22)
+    result = evaluate_batch(batch, formula_paths, v22=v22, v23=v23)
     for col, stock in enumerate(batch):
         board = stock["board"]
         active = stock["dates"] >= (max(start, BSE_OPEN) if board == "BSE" else start)
@@ -643,7 +733,7 @@ def scan_batch(job):
         update_benchmark(stock, active, totals)
         masks, metrics = event_masks(result, stock, col, active)
         for name, mask in masks.items():
-            frame = trade_details(stock, mask, metrics, calendar, name, v22=v22)
+            frame = trade_details(stock, mask, metrics, calendar, name, v22=v22, v23=v23)
             if frame is not None:
                 parts.append(frame)
     return rows, pd.concat(parts, ignore_index=True) if parts else None, counts, totals
@@ -654,9 +744,9 @@ def run(args):
     formula_paths = sorted((formulas_root / "formulas").glob("0[1-6]_*.txt"))
     index_paths = sorted((formulas_root / "index_timing").glob("0[12]_*.txt"))
     slots = [path.name[:2] for path in formula_paths]
-    version = args.version or ("2.1" if "06" in slots else "2.2")
-    v22 = version == "2.2"
-    expected_slots = ["01", "02", "03", "04", "05"] + ([] if v22 else ["06"])
+    detected = "2.1" if "06" in slots else "2.3" if any(p.stem.endswith("V23") for p in formula_paths) else "2.2"
+    version = args.version or detected
+    expected_slots = ["01", "02", "03", "04", "05"] + (["06"] if version == "2.1" else [])
     if slots != expected_slots or len(index_paths) != 2:
         raise ValueError(f"Unexpected formula files for version {version}")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -681,7 +771,7 @@ def run(args):
         universe = universe[:args.limit]
     rows, parts, counts, totals = [], [], Counter(), {}
     jobs = [
-        (db_uri, universe[offset:offset + args.batch_size], calendar, args.start, end, formula_paths, v22)
+        (db_uri, universe[offset:offset + args.batch_size], calendar, args.start, end, formula_paths, version)
         for offset in range(0, len(universe), args.batch_size)
     ]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
@@ -739,7 +829,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", choices=("2.1", "2.2"), help="Override formula snapshot detection")
+    parser.add_argument("--version", choices=("2.1", "2.2", "2.3"), help="Override formula snapshot detection")
     parser.add_argument("--formulas-root", type=Path, help="Read a separate versioned formula snapshot")
     parser.add_argument("--start", type=int, default=20151201)
     parser.add_argument("--end", type=int)

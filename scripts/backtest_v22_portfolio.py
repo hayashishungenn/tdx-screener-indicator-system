@@ -63,8 +63,17 @@ def simulate(prices, dates, candidates, slots, order):
     holdings = {}
     marks, completed = [], []
     prev_date = None
-    keys = ["bias_value", "symbol"] if order == "deepest" else ["symbol"]
-    ranked = candidates.sort_values(keys, kind="stable").drop_duplicates(["entry_date", "symbol"])
+    if order == "moderate":
+        candidates = candidates.assign(bias_distance=(candidates["bias_value"] + 20).abs())
+    keys, ascending = {
+        "deepest": (["bias_value", "symbol"], [True, True]),
+        "code_order": (["symbol"], [True]),
+        "moderate": (["bias_distance", "symbol"], [True, True]),
+        "high_amount": (["signal_amount", "symbol"], [False, True]),
+    }[order]
+    ranked = candidates.sort_values(keys, ascending=ascending, kind="stable").drop_duplicates(
+        ["entry_date", "symbol"]
+    )
     arrivals = {int(date): list(g.itertuples(index=False))
                 for date, g in ranked.groupby("entry_date", sort=False)}
 
