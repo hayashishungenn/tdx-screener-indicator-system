@@ -61,6 +61,8 @@ def run(args):
             "AND (last_date>=? OR last_date IS NULL) ORDER BY symbol", (end, start),
         ).fetchall()
         parts, symbols, bars = [], 0, 0
+        allowed_boards = {"SH_MAIN", "SZ_MAIN", "CHINEXT"}
+        boards = {row[0]: row[3] for row in identities}
         for offset in range(0, len(identities), 96):
             batch = [load_stock(db, calendar, identity, end, v23=True)
                      for identity in identities[offset:offset + 96]]
@@ -97,26 +99,42 @@ def run(args):
             raise ValueError("Missing reference signals")
         candidates = pd.concat(parts, ignore_index=True)
         prices = Prices(db, calendar, end)
-        summary, trades = [], []
+        summary, trades, cash_curves, rejected = [], [], [], []
         windows = {"全期": (start, end), "2015–2020": (start, 20201231), "2021–2023": (20210101, 20231231),
                    "2024至今": (20240101, end), "指定牛市": (20240924, 20260630), "牛市后": (20260701, end)}
         for window, (first, last) in windows.items():
             days = calendar[(calendar >= first) & (calendar <= last)]
-            for lookback in (10, 20, 40):
+            cases = ((20, 5),) if args.paper_cash is not None else ((10, 10), (20, 10), (40, 10))
+            for lookback, slots in cases:
                 orders = candidates[candidates.pool_date.ge(first) & candidates.entry_date.le(last)
                                     & candidates.pool_age.le(lookback)]
-                nav, fills = simulate(prices, days, orders, 10, "deepest")
+                skipped = []
+                if args.paper_cash is not None:
+                    orders = orders[orders.symbol.map(boards).isin(allowed_boards)]
+                nav, fills = simulate(prices, days, orders, slots, "deepest", paper_cash=args.paper_cash,
+                                      rejections=skipped)
                 if not fills.empty:
                     fields = ["symbol", "signal_date", "entry_date"]
                     fills = fills.merge(orders[fields + ["pool_date"]], on=fields, validate="one_to_one")
-                key = {"window": window, "pool_sessions": lookback}
-                summary.append({**key, **nav_metrics(nav), **trade_summary(fills), "eligible_entries": len(orders),
-                                "avg_utilization": nav.utilization.mean(), "open_positions": nav.positions.iloc[-1]})
+                key = {"window": window, "pool_sessions": lookback, "slots": slots}
+                record = {**key, **nav_metrics(nav), **trade_summary(fills), "eligible_entries": len(orders),
+                          "avg_utilization": nav.utilization.mean(), "open_positions": nav.positions.iloc[-1]}
+                if args.paper_cash is not None:
+                    fills["board"] = fills.symbol.map(boards)
+                    if not fills.board.isin(allowed_boards).all():
+                        raise ValueError("A fill falls outside account permissions")
+                    record.update(initial_cash=args.paper_cash, final_equity=nav.equity.iloc[-1], lot_skips=len(skipped), flat_sessions=int(nav.positions.eq(0).sum()))
+                    cash_curves.append(nav.assign(**key))
+                    rejected.append(pd.DataFrame(skipped, columns=["symbol", "entry_date", "budget", "raw_open"]).assign(**key))
+                summary.append(record)
                 trades.append(fills.assign(**key))
 
     args.output.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(summary).to_csv(args.output / "portfolio_summary.csv", index=False, encoding="utf-8-sig")
     pd.concat(trades, ignore_index=True).to_csv(args.output / "trades.csv", index=False, encoding="utf-8-sig")
+    if args.paper_cash is not None:
+        pd.concat(cash_curves, ignore_index=True).to_csv(args.output / "daily_equity.csv", index=False, encoding="utf-8-sig")
+        pd.concat(rejected, ignore_index=True).to_csv(args.output / "lot_skips.csv", index=False, encoding="utf-8-sig")
     (args.output / "run.json").write_text(json.dumps({"start": start, "end": end, "symbols": symbols, "bars": bars,
                                                        "verified_signals": counts}, ensure_ascii=False), encoding="utf-8")
 
@@ -125,7 +143,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("db", "events", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    run(parser.parse_args())
+    parser.add_argument("--paper-cash", type=int, help="Initial cash for the main-board and ChiNext whole-lot simulation")
+    args = parser.parse_args()
+    if args.paper_cash is not None and args.paper_cash <= 0:
+        parser.error("--paper-cash must be positive")
+    run(args)
 
 
 if __name__ == "__main__":

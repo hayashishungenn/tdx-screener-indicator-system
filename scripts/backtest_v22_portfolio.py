@@ -58,9 +58,25 @@ class Prices:
             raise ValueError(f"Missing execution bar: {symbol} {date}")
         return float(adjusted[i, 0 if opening and dates[i] == date else 3])
 
+    def raw_open(self, symbol, date):
+        row = self.db.execute("SELECT open_raw FROM daily_prices WHERE symbol=? AND date=?", (symbol, int(date))).fetchone()
+        if row is None or row[0] <= 0:
+            raise ValueError(f"Missing raw execution price: {symbol} {date}")
+        return row[0] / 100
 
-def simulate(prices, dates, candidates, slots, order):
-    cash = INITIAL_CASH
+
+def paper_fee(gross, date, selling):
+    stamp = (0.001 if date < 20230828 else 0.0005) if selling else 0
+    return max(5.0, gross * BUY_FEE) + gross * stamp
+
+
+def paper_shares(budget, raw_open):
+    gross_budget = max(0.0, min(budget - 5.0, budget / (1 + BUY_FEE)))
+    return int(gross_budget / (100 * raw_open)) * 100
+
+
+def simulate(prices, dates, candidates, slots, order, *, paper_cash=None, rejections=None):
+    cash = INITIAL_CASH if paper_cash is None else paper_cash
     holdings = {}
     marks, completed = [], []
     prev_date = None
@@ -84,7 +100,7 @@ def simulate(prices, dates, candidates, slots, order):
             blocked_reentries = {pos.symbol for pos in departing if pos.block_reentry_on_exit}
             for pos in departing:
                 gross = pos.units * prices.at(pos.symbol, date, opening=True, exact=True)
-                net = gross * (1 - SELL_FEE)
+                net = gross * (1 - SELL_FEE) if paper_cash is None else max(0, gross - paper_fee(gross, date, True))
                 cash += net
                 completed.append({
                     "symbol": pos.symbol, "signal_date": pos.signal_date, "entry_date": pos.entry_date,
@@ -105,12 +121,24 @@ def simulate(prices, dates, candidates, slots, order):
                     raise ValueError("Portfolio candidate did not arrive on the next session")
                 if pd.notna(candidate.sell_any_exit) and candidate.sell_any_exit <= date:
                     raise ValueError("Portfolio order would sell on or before its entry date")
-                cost = min(cash, target)
+                budget = min(cash, target)
                 entry_open = prices.at(candidate.symbol, date, opening=True, exact=True)
+                cost = budget
+                units = cost / ((1 + BUY_FEE) * entry_open)
+                if paper_cash is not None:
+                    raw_open = prices.raw_open(candidate.symbol, date)
+                    shares = paper_shares(budget, raw_open)
+                    if not shares:
+                        if rejections is not None:
+                            rejections.append((candidate.symbol, int(date), budget, raw_open))
+                        continue
+                    gross = shares * raw_open
+                    cost = gross + paper_fee(gross, date, False)
+                    units = gross / entry_open
                 holdings[candidate.symbol] = Position(
                     candidate.symbol, prev_date, date,
                     int(candidate.sell_any_exit) if pd.notna(candidate.sell_any_exit) else None,
-                    cost / ((1 + BUY_FEE) * entry_open), cost,
+                    units, cost,
                     getattr(candidate, "block_reentry_on_exit", False),
                 )
                 cash -= cost
