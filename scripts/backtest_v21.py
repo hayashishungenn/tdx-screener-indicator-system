@@ -376,7 +376,7 @@ def evaluate_batch(batch, paths, v22=False, v23=False):
                 if not np.array_equal((env[xg] > 0) & visible, result[xg + "_badge"] & visible):
                     raise ValueError(f"Main chart badges disagree with {xg}")
             branches = {
-                "XG1": ("S_B3",) if v23 and "主图启动[观]" in result else ("S_B3", "S_B1", "S_WQ"),
+                "XG1": tuple(key for key in ("S_B3", "S_B1", "S_WQ") if key in env),
                 "XG2": ("S_BIAS", "S_BB"),
                 "XG3": ("S_A2", "S_WQ1"),
             }
@@ -391,12 +391,14 @@ def evaluate_batch(batch, paths, v22=False, v23=False):
         elif slot == "01":
             result.update({"主图" + label: value for label, value in labels.items()})
             if is_financial:
-                eye_only = v23 and "启动[观]" in labels
-                result["XG1_badge"] = labels["★极底[选]"] > 0
-                if not eye_only:
-                    result["XG1_badge"] |= labels["★启动[选]"] > 0
-                wave_badge = "波段底[观]" if eye_only else "★波段底[选]"
-                result["XG2_badge"] = labels[wave_badge] > 0
+                if "POOL1" in env:
+                    result["XG1_badge"] = env["POOL1"] > 0
+                    result["XG2_badge"] = env["POOL2"] > 0
+                    result["TECHBUY"] = env["TECHBUY"]
+                else:
+                    result["XG1_badge"] = (labels["★极底[选]"] > 0) | (labels.get("★启动[选]", 0) > 0)
+                    wave_badge = "波段底[观]" if "波段底[观]" in labels else "★波段底[选]"
+                    result["XG2_badge"] = labels[wave_badge] > 0
                 result["profit_yoy"] = env["NP_YOY"]
             if v23:
                 result["profit_value"] = env["NP_VAL"]

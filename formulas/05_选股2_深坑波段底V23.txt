@@ -1,4 +1,4 @@
-{波段底观察池，主图对应波段底[观]。现行组合入场使用选股1。}
+{波段底观察池。主图标记波段底[入池]，买卖时点看技术指标。}
 ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
 NOT_BJ:=NOT(CODELIKE('92') OR CODELIKE('8') OR CODELIKE('4'));
 CAP_YI:=CAPITAL*CLOSE/1000000;
