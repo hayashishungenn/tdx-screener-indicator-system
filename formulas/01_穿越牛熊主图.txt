@@ -1,9 +1,9 @@
 {======================================================================
-  【主图 V2.3】穿越牛熊主图（盈利双正 + 防崩盘 + 破防守止损 + 远航版涨跌停）
+  【主图 V2.3】穿越牛熊主图（防崩盘 + 破防守止损 + 远航版涨跌停）
   导入方式：通达信 Ctrl+F -> 技术指标公式 -> 新建 -> 画线方法选【主图叠加】
   严格无未来函数 | 经 2015-12-01~2026-12-01 无幸存者偏差(含退市股)消融验证
   V2.3 核心升级：
-    1) 盈利双正排雷：要求归母净利润>0 且 净利同比>0，加防崩盘下限(BAVG>=-32)；
+    1) 硬过滤门槛：非ST/非北交、流通市值15~500亿、股东<=15万、防崩盘下限(BAVG>=-32)；
     2) [入池]对应条件选股，▲启动买点对应技术确认，持仓按技术卖点退出；
     3) ▼破防守：极底、启动或波段底的原结构信号确立后，20日内收盘跌破其最低价*0.97即触发。
 ======================================================================}
@@ -27,15 +27,12 @@ STICKLINE(IS_ZB,OPEN,CLOSE,3.0,0),COLORFF33CC;
 STICKLINE(IS_DT,HIGH,LOW,0,0),COLORFF8800;
 STICKLINE(IS_DT,OPEN,CLOSE,3.0,0),COLORFF8800;
 
-{--- 2. V2.3 硬过滤与严格盈利双正排雷 ---}
+{--- 2. V2.3 硬过滤（非ST/非北交/流通15~500亿/股东<=15万）---}
 ST_OK:=NOT(NAMELIKE('ST') OR NAMELIKE('*ST') OR NAMELIKE('S'));
 NOT_BJ:=NOT(CODELIKE('92') OR CODELIKE('8') OR CODELIKE('4'));
 CAP_YI:=CAPITAL*CLOSE/1000000;
 CAP_OK:=CAP_YI>=15 AND CAP_YI<=500;
 GD_OK:=IF(FINVALUE(242)>0,FINVALUE(242)<=150000,1);
-NP_VAL:=IF(FINVALUE(96)<>0,FINVALUE(96),FINANCE(30));
-NP_YOY:=IF(FINVALUE(184)<>0,FINVALUE(184),FINANCE(43));
-FIN_OK:=NP_VAL>0 AND NP_YOY>0;
 
 {--- 3. 深坑重拳与启动形态 ---}
 B13N:=((CLOSE-MA(CLOSE,13))/MA(CLOSE,13))*-100;
@@ -58,8 +55,8 @@ MXY:=MA(OPEN*VOL,10);
 A006:=-1*(MXY-MXO*MYV)/MAX(STD(OPEN,10)*STD(VOL,10),0.0001);
 S_WQ:=A006>0.75 AND CLOSE<MA(CLOSE,20)*0.92 AND CLOSE>OPEN;
 
-BAD_FIN:=NOT(FIN_OK) OR NOT(NO_CRS);
-BASE_OK:=ST_OK AND NOT_BJ AND CAP_OK AND GD_OK AND FIN_OK AND NO_CRS AND VOL>0;
+BAD_FIN:=NOT(NO_CRS);
+BASE_OK:=ST_OK AND NOT_BJ AND CAP_OK AND GD_OK AND NO_CRS AND VOL>0;
 
 JIDI_RAW:=(S_B3 OR S_WQ) AND CLOSE<MA60;
 QID_RAW:=S_B1 AND CLOSE<MA60 AND NOT(JIDI_RAW);
