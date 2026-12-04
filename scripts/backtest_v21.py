@@ -301,7 +301,7 @@ def evaluate_batch(batch, paths, v22=False, v23=False):
         return result
 
     base = dict(zip(("OPEN", "HIGH", "LOW", "CLOSE"), (pack("price", i) for i in range(4))))
-    base.update(VOL=pack("volume") / 100, AMOUNT=pack("amount"), PIT_CAP_YI=pack("cap"), DRAWNULL=np.nan)
+    base.update(VOL=pack("volume") / 100, AMOUNT=pack("amount"), PIT_CAP_YI=pack("cap"), DRAWNULL=np.nan, PERIOD=5)
     proxy = pack("proxy")
     holders = np.nan_to_num(pack("holders"), nan=0)
     def financial_array(key):
