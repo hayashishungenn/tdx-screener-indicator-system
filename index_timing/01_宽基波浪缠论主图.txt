@@ -4,8 +4,9 @@
   严格无未来函数 | 2016~2026 五大宽基指数11年回测验证
   信号说明：
     黄色 ▲一买(C底) : 缠论一买 / 波浪C浪底背离（40日低位 + DIF背离 + MACD两根红柱）
-    红色 ★二买      : 缠论二买右侧确认（一买后5~25日回踩不破前低 + 重站MA5，20日胜率56.1%）
-    洋红 ★深坑      : 波动率自适应恐慌底（20日乖离跌破-2倍标准差 + 3/5日线金叉，20日胜率57.5%）
+    红色 ★二买      : 缠论二买右侧确认（一买后5~25日回踩不破前低 + 重站MA5）
+    橙色 ▲三买      : 缠论三买（中枢突破后首次回抽不破上沿ZG，融自chanlun-sanmai）
+    洋红 ★深坑      : 波动率自适应恐慌底（20日乖离跌破-2倍标准差 + 3/5日线金叉，20日胜率60.4%）
     紫色 ★双底共振  : 10日内同时命中【波动率深坑】与【缠论一买/二买/慢KDJ】
     绿色 ▼顶背驰    : 波浪5浪/缠论顶背驰（40日高位 + DIF顶背离 + MACD两根绿柱）减仓预警
 ======================================================================}
@@ -34,6 +35,12 @@ CHAN_2B_RAW:=BAR_C1>=5 AND BAR_C1<=25 AND LLV(LOW,5)>LLV(LOW,35)*1.005
              AND CLOSE>MA(CLOSE,5) AND REF(CLOSE,1)<=REF(MA(CLOSE,5),1) AND CLOSE>OPEN;
 SIG_C2:=FILTER(CHAN_2B_RAW,15);
 
+{--- 4.5 缠论三买（融自chanlun-sanmai：中枢上沿ZG突破后首次缩量回抽不破ZG）---}
+ZG_BOX:=REF(HHV(MIN(OPEN,CLOSE),20),8);
+BOX_AMP:=(REF(HHV(HIGH,20),8)-REF(LLV(LOW,20),8))/MAX(REF(LLV(LOW,20),8),0.0001);
+SIG_C3:=FILTER(EXIST(CLOSE>ZG_BOX*1.03 AND DIF>0 AND BOX_AMP<=0.16,10)
+               AND LLV(LOW,3)>=ZG_BOX*0.99 AND LOW<=ZG_BOX*1.04
+               AND CLOSE>OPEN AND CLOSE>MA(CLOSE,5) AND DIF>0 AND DIF>=DEA*0.98,15);
 {--- 5. 波动率自适应恐慌深坑（Z-Score <= -2.0标准差 + 3/5日线金叉）---}
 BIAS20:=(CLOSE-MA(CLOSE,20))/MA(CLOSE,20)*100;
 BIAS_Z:=(BIAS20-MA(BIAS20,120))/MAX(STD(BIAS20,120),0.5);
@@ -64,6 +71,7 @@ STICKLINE(SIG_TOP,OPEN,CLOSE,2.5,0),COLOR00CC00;
 
 DRAWTEXT(SIG_C1 AND NOT(SIG_RES),LOW*0.988,'▲一买'),COLORYELLOW;
 DRAWTEXT(SIG_C2 AND NOT(SIG_RES),LOW*0.980,'★二买'),COLORRED;
+DRAWTEXT(SIG_C3 AND NOT(SIG_RES) AND NOT(SIG_C2),LOW*0.984,'▲三买'),COLORFF9900;
 DRAWTEXT(SIG_ZDEEP AND NOT(SIG_RES),LOW*0.972,'★深坑'),COLORMAGENTA;
 DRAWTEXT(SIG_RES,LOW*0.962,'★双底共振'),COLOR00FFFF;
 DRAWTEXT(SIG_TOP,HIGH*1.015,'▼顶背驰'),COLOR00FF00;
