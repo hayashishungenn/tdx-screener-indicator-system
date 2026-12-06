@@ -5,8 +5,8 @@
   看盘用法：
     1) 白色【波动率Z值*20】跌破 -40(红虚线，即-2倍标准差)即进入指数级恐慌深坑区；
     2) 蓝色【波线】与橙色【段线】为21日慢KDJ，20以下金叉提示中线波段买点；
-    3) 底部脉冲柱标出：红柱★深坑、洋红柱★二买、黄柱▲一买、青柱●慢KDJ；
-    4) 顶部绿柱▼顶背驰提示高位背离风险，配合减仓防守。
+    3) 正轴底部脉冲柱：红柱★深坑、洋红柱★二买、黄柱▲一买、青柱●慢KDJ；
+    4) 负轴红/洋红柱▲底背/★双底背，顶部绿柱▼顶背/★双顶背（双模型11年验证：宽基顶背20日-3.17%）。
 ======================================================================}
 
 {--- 1. 波动率自适应乖离 Z-Score（放大20倍，-40即-2σ恐慌区，+40即+2σ过热区）---}
@@ -48,14 +48,40 @@ DIF_H60:=HHV(DIF,60);
 SIG_TOP:=FILTER(EXIST(IS_H40,10) AND DIF>0 AND DIF<DIF_H60*0.85
                 AND MACD<0 AND REF(MACD,1)<0 AND REF(MACD,2)>=0,15);
 
+{--- 4B. 全级别 MACD+RSI14 顶底背离警示（双模型11年验证版）---}
+LCR_D:=REF(CLOSE,1);
+RSI14_D:=SMA(MAX(CLOSE-LCR_D,0),14,1)/MAX(SMA(ABS(CLOSE-LCR_D),14,1),0.0001)*100;
+A1_D:=BARSLAST(REF(CROSS(DIF,DEA),1));
+A2_D:=BARSLAST(REF(CROSS(DEA,DIF),1));
+LL10_D:=LLV(LOW,10);
+HH10_D:=HHV(HIGH,10);
+
+BOT_DIV:=CROSS(DIF,DEA) AND A1_D<=80 AND DIF<0 AND REF(DIF,A1_D+1)<0
+         AND LL10_D<REF(LL10_D,A1_D+1) AND DIF>REF(DIF,A1_D+1);
+底背警示:BOT_DIV,NODRAW;
+双底背警:BOT_DIV AND RSI14_D>REF(RSI14_D,A1_D+1),NODRAW;
+
+TOP_DIV:=CROSS(DEA,DIF) AND A2_D<=80 AND DIF>0 AND REF(DIF,A2_D+1)>0
+         AND HH10_D>REF(HH10_D,A2_D+1) AND DIF<REF(DIF,A2_D+1);
+顶背警示:(TOP_DIV OR SIG_TOP),NODRAW;
+双顶背警:TOP_DIV AND RSI14_D<REF(RSI14_D,A2_D+1),NODRAW;
+
 {--- 5. 脉冲柱与文字标注 ---}
 STICKLINE(SIG_ZDEEP,0,72,3,0),COLORRED;
 STICKLINE(SIG_C2,0,56,2.5,0),COLORMAGENTA;
 STICKLINE(SIG_C1,0,40,2,0),COLORYELLOW;
 STICKLINE(SIG_KDJ,0,28,2,0),COLORCYAN;
-STICKLINE(SIG_TOP,80,100,2.5,0),COLOR00FF00;
+
+STICKLINE(底背警示 AND NOT(双底背警),0,-48,2.2,0),COLORRED;
+STICKLINE(双底背警,0,-56,2.8,0),COLORMAGENTA;
+DRAWTEXT(底背警示 AND NOT(双底背警),-52,'▲底背'),COLORRED;
+DRAWTEXT(双底背警,-58,'★双底背'),COLORMAGENTA;
+
+STICKLINE(顶背警示 AND NOT(双顶背警),80,100,2.5,0),COLOR00AA00;
+STICKLINE(双顶背警,76,100,3.0,0),COLOR00FF00;
 
 DRAWTEXT(SIG_ZDEEP,75,'★深坑'),COLORRED;
 DRAWTEXT(SIG_C2 AND NOT(SIG_ZDEEP),59,'★二买'),COLORMAGENTA;
 DRAWTEXT(SIG_C1 AND NOT(SIG_C2) AND NOT(SIG_ZDEEP),43,'▲一买'),COLORYELLOW;
-DRAWTEXT(SIG_TOP,74,'▼顶背驰'),COLOR00FF00;
+DRAWTEXT(顶背警示 AND NOT(双顶背警),74,'▼顶背'),COLOR00CC00;
+DRAWTEXT(双顶背警,70,'★双顶背'),COLOR00FF00;

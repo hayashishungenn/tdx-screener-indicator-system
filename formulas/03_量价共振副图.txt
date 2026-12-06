@@ -5,7 +5,8 @@
   看盘用法：
     1) 零轴上方红柱代表右侧资金净动能转强，下方绿柱代表资金偏弱；
     2) 零轴上方绿色圆点代表【地量缩量】(VOL < 0.7 * 20日均量)，辅助左侧企稳确认；
-    3) 紫色高亮高柱代表 5 日内【赛道B超跌 + 赛道A右侧】多维共振，共振格数越高越强。
+    3) 紫色高亮高柱代表 5 日内【赛道B超跌 + 赛道A右侧】多维共振，共振格数越高越强；
+    4) 【全级别顶底背离警示】零轴下方红/洋红柱 ▲底背/★双底背；顶部亮绿悬垂柱 ▼顶背/★双顶背（个股/宽基/ETF、5F~月线全适用）。
 ======================================================================}
 
 {--- 1. 归一化右侧资金动能柱（沿用A2游资主力进场核心算法，除以20日均量归一化）---}
@@ -60,3 +61,31 @@ DRAWTEXT(SIG_A2,48,'●主力进场'),COLORCYAN;
 STICKLINE(FILTER(DUAL_RES,5),0,SCORE_5D,3,0),COLORFF00FF;
 DRAWTEXT(FILTER(DUAL_RES,5),SCORE_5D+4,'★双轨共振'),COLOR00FFFF;
 零轴:0,COLORGRAY;
+
+{--- 4. 全级别 MACD+RSI14 顶底背离警示（个股/宽基/ETF、5F~月线通用）---}
+LCR_D:=REF(CLOSE,1);
+RSI14_D:=SMA(MAX(CLOSE-LCR_D,0),14,1)/MAX(SMA(ABS(CLOSE-LCR_D),14,1),0.0001)*100;
+A1_D:=BARSLAST(REF(CROSS(DIF_A,DEA_A),1));
+A2_D:=BARSLAST(REF(CROSS(DEA_A,DIF_A),1));
+LL10_D:=LLV(LOW,10);
+HH10_D:=HHV(HIGH,10);
+
+BOT_DIV:=CROSS(DIF_A,DEA_A) AND A1_D<=80 AND DIF_A<0 AND REF(DIF_A,A1_D+1)<0
+         AND LL10_D<REF(LL10_D,A1_D+1) AND DIF_A>REF(DIF_A,A1_D+1);
+底背警示:BOT_DIV,NODRAW;
+双底背警:BOT_DIV AND RSI14_D>REF(RSI14_D,A1_D+1),NODRAW;
+
+TOP_DIV:=CROSS(DEA_A,DIF_A) AND A2_D<=80 AND DIF_A>0 AND REF(DIF_A,A2_D+1)>0
+         AND HH10_D>REF(HH10_D,A2_D+1) AND DIF_A<REF(DIF_A,A2_D+1);
+顶背警示:TOP_DIV,NODRAW;
+双顶背警:TOP_DIV AND RSI14_D<REF(RSI14_D,A2_D+1),NODRAW;
+
+STICKLINE(底背警示 AND NOT(双底背警),0,-58,2.5,0),COLORRED;
+STICKLINE(双底背警,0,-68,3.0,0),COLORMAGENTA;
+DRAWTEXT(底背警示 AND NOT(双底背警),-62,'▲底背'),COLORRED;
+DRAWTEXT(双底背警,-72,'★双底背'),COLORMAGENTA;
+
+STICKLINE(顶背警示 AND NOT(双顶背警),82,100,2.5,0),COLOR00AA00;
+STICKLINE(双顶背警,78,100,3.0,0),COLOR00FF00;
+DRAWTEXT(顶背警示 AND NOT(双顶背警),74,'▼顶背'),COLOR00CC00;
+DRAWTEXT(双顶背警,70,'★双顶背'),COLOR00FF00;
