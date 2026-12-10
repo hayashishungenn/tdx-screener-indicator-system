@@ -60,3 +60,21 @@ tdx-screener-indicator-system/
 1. **导入个股与 ETF / 指数指标**：通达信 `Ctrl + F` → 技术指标公式 → 新建，分别导入 `01_个股与ETF指标/`（4 个 `.txt`，先建 `BYPF` 副图）与 `02_指数指标/`（2 个 `.txt`）。
 2. **导入选股策略**：通达信 `Ctrl + F` → 条件选股公式 → 新建，导入 `03_选股策略/` 内 4 个 `.txt`。
 3. **日常执行**：盯 **选股 1 (`XG1`) + 选股 2 (`XG2`)**（共振日出手最稳），周末用 **选股 3 (`XG`)** 建观察池，急杀反包看 **选股 4 (`XG4`)**；看盘时在 `03_个股量价共振副图`（个股/ETF）或 `02_指数自适应深坑副图`（指数）上直接观察 **`▲底背` / `▼顶背`** 警示与分级卖点。
+
+---
+
+## English
+
+A Tongdaxin (TDX) formula library and research repository: 4 stock/ETF indicators, 2 index indicators and 4 stock screeners (10 formulas total, all free of future functions).
+
+The backtest covers 2015-12-04 to 2026-12-04 (11 years) on a local adjusted daily database including delisted stocks and historical ST names, so there is no survivorship bias. Signals fire at the close and fill at the next open, with 0.20% round-trip cost and slippage.
+
+Highlights (20-day holding, next-open entry):
+
+- `XG1` deep-pit heavy punch: 4,991 samples, +16.75% 20-day mean, 86.5% win rate.
+- `XG2` deep-pit swing bottom: 7,462 samples, +10.58% 20-day mean, 71.9% win rate.
+- `XG4` sharp-drop reversal: 57,605 samples, +5.52% 20-day mean, 54.7% win rate.
+
+Import the `.txt` formulas through TDX `Ctrl+F` -> Technical Indicators / Conditional Stock Screening. Reports under `reports/` document the methodology and the 11-year results.
+
+For research only; not investment advice.
