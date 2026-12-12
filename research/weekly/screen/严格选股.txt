@@ -1,0 +1,2 @@
+{日线，先建立 HJCM}
+XG:HJCM.入池>0 AND HJCM.长上影=0 AND HJCM.滞涨=0;
