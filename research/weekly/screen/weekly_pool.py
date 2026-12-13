@@ -16,9 +16,11 @@ def parse_args():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--mode", choices=["weekly", "oversold", "strict", "twice"], default="weekly")
     p.add_argument("--limit", type=int, default=50)
-    p.add_argument("--cap", type=float, default=150, help="float market cap ceiling in CNY 100m")
-    p.add_argument("--holders", type=int, default=100000)
+    p.add_argument("--cap", type=float, default=None, help="float market cap ceiling in CNY 100m")
+    p.add_argument("--holders", type=int, default=None)
     args = p.parse_args()
+    if args.cap is None: args.cap = 300 if args.mode=="weekly" else 150
+    if args.holders is None: args.holders = 120000 if args.mode=="weekly" else 100000
     if min(args.limit, args.cap, args.holders) <= 0:
         p.error("limit, cap and holders must be positive")
     return args
@@ -111,7 +113,7 @@ def scan(con, args):
         up = d.clip(lower=0); dn = -d.clip(upper=0)
         au = up.ewm(alpha=1/n, adjust=False).mean()
         ad = dn.ewm(alpha=1/n, adjust=False).mean()
-        rs = au/(ad.replace(0, np.nan))
+        rs = au/ad
         return (100-100/(1+rs)).fillna(50).values
 
     rows = []
@@ -153,10 +155,11 @@ def scan(con, args):
         amt = g["amount_yuan"].values
         last = len(g)-1
         price = float(c_raw[last])
-        ma5 = pd.Series(c_raw).rolling(5).mean().values
-        ma10 = pd.Series(c_raw).rolling(10).mean().values
-        ma20 = pd.Series(c_raw).rolling(20).mean().values
-        ma60 = pd.Series(c_raw).rolling(60).mean().values
+        if legacy and (price<3 or g.volume_shares.iloc[-1]<=0): continue
+        ma5 = pd.Series(c).rolling(5).mean().values
+        ma10 = pd.Series(c).rolling(10).mean().values
+        ma20 = pd.Series(c).rolling(20).mean().values
+        ma60 = pd.Series(c).rolling(60).mean().values
         if np.isnan(ma20[last]) or np.isnan(ma60[last]):
             continue
         avg20_amt = float(np.mean(amt[last-19:last+1]))
@@ -213,11 +216,11 @@ def scan(con, args):
         spread = (max(m5,m10,m20)-min(m5,m10,m20))/min(m5,m10,m20)*100 if min(m5,m10,m20) > 0 else 99
         if spread <= 8:
             forms.append("均线粘合")
-        recent_low = float(np.min(l_raw[last-9:last+1]))
+        recent_low = float(np.min(g["l"].values[last-9:last+1]))
         if (abs(recent_low-m20)/m20*100 <= 3.0) and (price >= m20*0.98) and (abs(dist_ma20) <= 15):
             forms.append("回踩20日线")
-        m20_5ago = float(ma20[last-5])
-        if (m5>m10>m20) and (m20>m20_5ago) and (price>m60) and ((price/m60-1)*100 <= 30):
+        m20_prior = float(ma20[last-1])
+        if (m5>m10>m20) and (m20>m20_prior) and (price>m60) and ((price/m60-1)*100 <= 30):
             forms.append("老鸭头")
         tech = 0
         tech += 8 if price > m20 else 3
@@ -247,7 +250,7 @@ def scan(con, args):
         if dist_high <= -50:
             bot = 20
         elif dist_high <= -25:
-            bot = 10 + int(((-25-dist_high)/25)*10)
+            bot = int(np.floor(-dist_high*0.4+0.5))
         else:
             bot = 0
         if rise20 <= -10:
@@ -296,12 +299,12 @@ def scan(con, args):
         bonus = min(bonus, 10)
         total = tech + bot + holder_score + bonus
         rows.append(dict(symbol=sym, code=lookup.loc[sym, "code"], name=lookup.loc[sym, "name"],
-            price=round(price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=round(dist_high, 1),
+            price=round(price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=dist_high,
             rise20=round(rise20, 1), rsi=round(float(rsi), 1), vol_ratio=round(vol_ratio, 2), avg20_yi=round(avg20_amt/1e8, 2),
             circ_yi=round(circ_mv/1e8, 1), tech=tech, bottom=bot, holder=holder_score, bonus=bonus, total=total,
             holder_mom=round(mom, 1) if mom is not None else None, streak=streak,
             holder_last=(float(f['f242'].iloc[-1]) if len(f) >= 1 else None), forms="/".join(forms),
-            low_raw=round(float(l_raw[last]), 2), day_pct=round(day_pct, 1), n_pullback=n_pullback))
+            prefer=bool(mom is not None and mom<0 and -5<=dist_ma20<=2 and ("均线粘合" in forms or "回踩20日线" in forms)), rankkey=total+min(1,-dist_high/100)*0.5, low_raw=round(float(l_raw[last]), 2), day_pct=round(day_pct, 1), n_pullback=n_pullback))
 
 
     if not rows:

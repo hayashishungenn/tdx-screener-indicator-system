@@ -12,7 +12,7 @@ python "$src/screen/weekly_pool.py" --db market.db --mode oversold --out oversol
 python "$src/live.py" --db market.db --input oversold.csv --out review.csv
 ~~~
 
-weekly 是原110分观察池，oversold 单独选户数下降且 RSI14≤35 或低于20日均线至少8%的前50。live 再检查同比营收、归母净利润和经营现金流，资料不足单列，三项均未报警才标为通过财务。可用 --themes 市场因子.csv.gz 附加题材信息。扫描器的 strict 模式指形态过滤，与财务检查独立。历史回测保留后来退市股票，实时扫描按当前状态过滤，名单可能有差异。
+weekly 是统一 BYPF 110分观察池（300亿、12万户、3元起，最多50只），oversold 单独选户数下降且 RSI14≤35 或低于20日均线至少8%的前50。live 再检查同比营收、归母净利润和经营现金流，资料不足单列，三项均未报警才标为通过财务。可用 --themes 市场因子.csv.gz 附加题材信息。扫描器的 strict 模式指形态过滤，与财务检查独立。历史回测保留后来退市股票，实时扫描按当前状态过滤，名单可能有差异。
 
 ## 什么时点胜率最高
 
