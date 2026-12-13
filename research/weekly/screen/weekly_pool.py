@@ -15,15 +15,52 @@ def parse_args():
     p.add_argument("--asof", type=int, help="YYYYMMDD; defaults to last available bar")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--mode", choices=["weekly", "oversold", "strict", "twice"], default="weekly")
+    p.add_argument("--margin", type=Path, help="weekly only: dated margin CSV (date,symbol or date,code)")
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--cap", type=float, default=None, help="float market cap ceiling in CNY 100m")
     p.add_argument("--holders", type=int, default=None)
     args = p.parse_args()
+    if args.mode == "weekly" and (not args.margin or args.limit != 50):
+        p.error("weekly requires --margin and a fixed limit of 50")
     if args.cap is None: args.cap = 300 if args.mode=="weekly" else 150
     if args.holders is None: args.holders = 120000 if args.mode=="weekly" else 100000
     if min(args.limit, args.cap, args.holders) <= 0:
         p.error("limit, cap and holders must be positive")
     return args
+
+
+def margin_snapshot(path, asof):
+    src = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
+    day = src.date.str.strip().str[:10].str.replace("-", "", regex=False)
+    day = pd.to_datetime(day, format="%Y%m%d").dt.strftime("%Y%m%d").astype(int)
+    known = day[day <= asof]
+    if known.empty:
+        raise ValueError("No margin snapshot on or before the requested date")
+    latest = int(known.max())
+    data = src[day == latest]
+    if "symbol" in data:
+        symbols = data.symbol.str.lower().str.strip()
+    else:
+        codes = data.code.str.strip().str.zfill(6)
+        exchanges = codes.str[0].map({"0":"sz","3":"sz","6":"sh","4":"bj","8":"bj","9":"bj"})
+        symbols = exchanges + codes
+    symbols = set(symbols[symbols.str.fullmatch(r"(?:sz|sh)\d{6}", na=False)])
+    if not symbols:
+        raise ValueError("No Shanghai/Shenzhen symbols found in margin snapshot")
+    return latest, symbols
+
+
+def weekly_rank(frame):
+    if len(frame) < 50:
+        raise ValueError(f"Only {len(frame)} eligible stocks after both fallback tiers")
+    ranked = frame.sort_values(
+        ["tier", "margin", "float_yuan", "total", "dist_high", "symbol"],
+        ascending=[True, True, True, False, True, True],
+    ).head(50).copy()
+    if ranked.symbol.nunique() != 50:
+        raise ValueError("Expected 50 distinct stocks")
+    ranked.insert(0, "rank", range(1, 51))
+    return ranked
 
 
 def continuous(g, events):
@@ -55,6 +92,9 @@ def scan(con, args):
     CIRC_MAX = args.cap * 1e8
     HOLDER_MAX = args.holders
     legacy = args.mode == "weekly"
+    if legacy:
+        margin_date, margin_codes = margin_snapshot(args.margin, ASOF)
+        print("margin snapshot", margin_date, len(margin_codes))
     events = {}
     if not legacy:
         for sym, day, m, cash in con.execute(
@@ -167,8 +207,6 @@ def scan(con, args):
             continue
         win_h = h[last-249:last+1].max()
         dist_high = (c[last]/win_h-1)*100
-        if legacy and dist_high > -25:
-            continue
         c20 = c[last-20]
         rise20 = (c[last]/c20-1)*100
         if legacy and rise20 > 20:
@@ -209,8 +247,7 @@ def scan(con, args):
             rows.append(dict(symbol=sym, name=lookup.at[sym,"name"], total=points, dist_high=round(dist_high,1),
                              holder_mom=mom, twice=twice, rsi=rs, dist_ma20=dev, stale=stale, n_pullback=n_pullback))
             continue
-        if stale or n_pullback >= 2:
-            continue
+        tier = 2 if stale or n_pullback >= 2 else int(dist_high > -25)
         m5, m10, m20, m60 = float(ma5[last]), float(ma10[last]), float(ma20[last]), float(ma60[last])
         forms = []
         spread = (max(m5,m10,m20)-min(m5,m10,m20))/min(m5,m10,m20)*100 if min(m5,m10,m20) > 0 else 99
@@ -252,7 +289,7 @@ def scan(con, args):
         elif dist_high <= -25:
             bot = int(np.floor(-dist_high*0.4+0.5))
         else:
-            bot = 0
+            bot = 10
         if rise20 <= -10:
             bot += 10
         elif rise20 <= 0:
@@ -301,12 +338,15 @@ def scan(con, args):
         rows.append(dict(symbol=sym, code=lookup.loc[sym, "code"], name=lookup.loc[sym, "name"],
             price=round(price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=dist_high,
             rise20=round(rise20, 1), rsi=round(float(rsi), 1), vol_ratio=round(vol_ratio, 2), avg20_yi=round(avg20_amt/1e8, 2),
-            circ_yi=round(circ_mv/1e8, 1), tech=tech, bottom=bot, holder=holder_score, bonus=bonus, total=total,
+            tier=tier, supplement=tier > 0, stale=stale, margin_date=margin_date, margin=sym in margin_codes,
+            float_yuan=circ_mv, circ_yi=round(circ_mv/1e8, 1), tech=tech, bottom=bot, holder=holder_score, bonus=bonus, total=total,
             holder_mom=round(mom, 1) if mom is not None else None, streak=streak,
             holder_last=(float(f['f242'].iloc[-1]) if len(f) >= 1 else None), forms="/".join(forms),
-            prefer=bool(mom is not None and mom<0 and -5<=dist_ma20<=2 and ("均线粘合" in forms or "回踩20日线" in forms)), rankkey=total+min(1,-dist_high/100)*0.5, low_raw=round(float(l_raw[last]), 2), day_pct=round(day_pct, 1), n_pullback=n_pullback))
+            prefer=bool(tier==0 and mom is not None and mom<0 and -5<=dist_ma20<=2 and ("均线粘合" in forms or "回踩20日线" in forms)), rankkey=total+min(1,-dist_high/100)*0.5, low_raw=round(float(l_raw[last]), 2), day_pct=round(day_pct, 1), n_pullback=n_pullback))
 
 
+    if legacy:
+        return weekly_rank(pd.DataFrame(rows).assign(date=ASOF))
     if not rows:
         return pd.DataFrame(columns=["date", "symbol", "name", "total", "dist_high"])
     df = pd.DataFrame(rows)
