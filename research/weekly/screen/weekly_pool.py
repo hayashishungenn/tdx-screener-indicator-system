@@ -1,4 +1,4 @@
-"""Weekly main-board shortlists. Use a point-in-time database for historical scans."""
+"""Fixed weekly watchlists. Use a point-in-time database for historical scans."""
 import argparse
 from contextlib import closing
 from datetime import datetime
@@ -8,6 +8,8 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
+from weekly_labels import require_week_end, annotate_pool
+
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
@@ -16,12 +18,18 @@ def parse_args():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--mode", choices=["weekly", "oversold", "strict", "twice"], default="weekly")
     p.add_argument("--margin", type=Path, help="weekly only: dated margin CSV (date,symbol or date,code)")
+    p.add_argument("--board", choices=["main", "chinext"], default="main", help="weekly board; never mix boards")
+    p.add_argument("--calendar", type=Path, help="optional complete date,is_trading calendar for holiday-shortened weeks")
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--cap", type=float, default=None, help="float market cap ceiling in CNY 100m")
     p.add_argument("--holders", type=int, default=None)
     args = p.parse_args()
-    if args.mode == "weekly" and (not args.margin or args.limit != 50):
-        p.error("weekly requires --margin and a fixed limit of 50")
+    if args.mode != "weekly" and (args.board != "main" or args.calendar):
+        p.error("--board chinext and --calendar are only for weekly")
+    if args.mode == "weekly" and args.limit != 50:
+        p.error("weekly requires a fixed limit of 50")
+    if args.mode == "weekly" and args.board == "main" and not args.margin:
+        p.error("weekly main board requires a main-board margin snapshot")
     if args.cap is None: args.cap = 300 if args.mode=="weekly" else 150
     if args.holders is None: args.holders = 120000 if args.mode=="weekly" else 100000
     if min(args.limit, args.cap, args.holders) <= 0:
@@ -92,9 +100,19 @@ def scan(con, args):
     CIRC_MAX = args.cap * 1e8
     HOLDER_MAX = args.holders
     legacy = args.mode == "weekly"
+    board = args.board
     if legacy:
-        margin_date, margin_codes = margin_snapshot(args.margin, ASOF)
-        print("margin snapshot", margin_date, len(margin_codes))
+        require_week_end(con, ASOF, args.calendar)
+        margin_date, margin_codes = (None, None)
+        if args.margin:
+            margin_date, margin_codes = margin_snapshot(args.margin, ASOF)
+            in_board = (lambda sym: sym.startswith(("sz300", "sz301"))) if board == "chinext" else (
+                lambda sym: sym.startswith(("sh60", "sz00")))
+            if not any(in_board(sym) for sym in margin_codes):
+                raise ValueError(f"Margin snapshot has no {board} coverage")
+            print("margin snapshot", margin_date, len(margin_codes))
+        else:
+            print("margin: unknown for all ChiNext stocks; not used for sorting")
     events = {}
     if not legacy:
         for sym, day, m, cash in con.execute(
@@ -105,11 +123,11 @@ def scan(con, args):
     SELECT s.symbol, s.code, s.name, s.board
     FROM stocks s
     WHERE s.active_status='active'
-      AND s.board IN ('SH_MAIN','SZ_MAIN')
+      AND ((?='main' AND s.board IN ('SH_MAIN','SZ_MAIN')) OR (?='chinext' AND s.board='CHINEXT'))
       AND s.name NOT LIKE '%ST%'
       AND s.name NOT LIKE '%退%'
-    """, con)
-    print("universe", len(uni))
+    """, con, params=[board, board])
+    print("universe", board, len(uni))
 
     cal = pd.read_sql_query(f"SELECT date FROM trading_calendar WHERE date<={ASOF} AND is_trading=1 ORDER BY date DESC LIMIT 300", con)
     dates = sorted(cal["date"].tolist())
@@ -133,7 +151,7 @@ def scan(con, args):
     if not legacy:
         d0 = 20160101
     if not syms:
-        raise ValueError("no eligible main-board stocks")
+        raise ValueError(f"no eligible {board} stocks")
     px = load_prices(syms, d0, d1) if legacy else None
 
 
@@ -338,7 +356,7 @@ def scan(con, args):
         rows.append(dict(symbol=sym, code=lookup.loc[sym, "code"], name=lookup.loc[sym, "name"],
             price=round(price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=dist_high,
             rise20=round(rise20, 1), rsi=round(float(rsi), 1), vol_ratio=round(vol_ratio, 2), avg20_yi=round(avg20_amt/1e8, 2),
-            tier=tier, supplement=tier > 0, stale=stale, margin_date=margin_date, margin=sym in margin_codes,
+            tier=tier, supplement=tier > 0, stale=stale, margin_date=margin_date, margin=(sym in margin_codes if margin_codes is not None else None),
             float_yuan=circ_mv, circ_yi=round(circ_mv/1e8, 1), tech=tech, bottom=bot, holder=holder_score, bonus=bonus, total=total,
             holder_mom=round(mom, 1) if mom is not None else None, streak=streak,
             holder_last=(float(f['f242'].iloc[-1]) if len(f) >= 1 else None), forms="/".join(forms),
@@ -346,7 +364,8 @@ def scan(con, args):
 
 
     if legacy:
-        return weekly_rank(pd.DataFrame(rows).assign(date=ASOF))
+        result = weekly_rank(pd.DataFrame(rows).assign(date=ASOF, board=board))
+        return annotate_pool(result, px, dates, ASOF)
     if not rows:
         return pd.DataFrame(columns=["date", "symbol", "name", "total", "dist_high"])
     df = pd.DataFrame(rows)

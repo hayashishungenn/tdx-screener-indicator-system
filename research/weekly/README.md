@@ -4,15 +4,18 @@
 
 ## 日常使用
 
+每周仅在最后一个交易日收盘后更新观察池，不逐日换名单。主板非 ST 与创业板非 ST 分别导出各 50 只；不将两个板块拼进同一名单。日线金叉与完整周线只写观察列，不更改名单、补位条件及排名。固定 ETF 清单不由此命令管理。
+
 在独立数据目录运行，以下用 $src 表示本目录的绝对路径。装有 Python 3.12、numpy、pandas 即可。文件名为示例。
 
 ~~~powershell
-python "$src/screen/weekly_pool.py" --db market.db --mode weekly --margin margin.csv --out weekly.csv
+python "$src/screen/weekly_pool.py" --db market.db --mode weekly --board main --margin margin.csv --out weekly-main.csv
+python "$src/screen/weekly_pool.py" --db market.db --mode weekly --board chinext --out weekly-chinext.csv
 python "$src/screen/weekly_pool.py" --db market.db --mode oversold --out oversold.csv
 python "$src/live.py" --db market.db --input oversold.csv --out review.csv
 ~~~
 
-weekly 需要提供截至筛选日的两融名单，先正式再补位，层内按非两融优先、流通市值升序、分数降序排列。weekly 是统一 BYPF 110分观察池（300亿、12万户、3元起，最多50只），oversold 单独选户数下降且 RSI14≤35 或低于20日均线至少8%的前50。live 再检查同比营收、归母净利润和经营现金流，资料不足单列，三项均未报警才标为通过财务。可用 --themes 市场因子.csv.gz 附加题材信息。扫描器的 strict 模式指形态过滤，与财务检查独立。历史回测保留后来退市股票，实时扫描按当前状态过滤，名单可能有差异。
+主板 weekly 需要提供截至筛选日的主板两融名单；创业板未给本板两融快照时标为未知且不据此排序。主板周池先正式再补位，层内按非两融优先、流通市值升序、分数降序排列。weekly 是统一 BYPF 110分观察池（300亿、12万户、3元起，单板固定50只），oversold 单独选户数下降且 RSI14≤35 或低于20日均线至少8%的前50。live 再检查同比营收、归母净利润和经营现金流，资料不足单列，三项均未报警才标为通过财务。可用 --themes 市场因子.csv.gz 附加题材信息。扫描器的 strict 模式指形态过滤，与财务检查独立。历史回测保留后来退市股票，实时扫描按当前状态过滤，名单可能有差异。
 
 ## 什么时点胜率最高
 

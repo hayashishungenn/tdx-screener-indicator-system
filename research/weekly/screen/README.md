@@ -1,6 +1,6 @@
 # 周末观察池与股东户数下降筛选
 
-每周最后一个交易日收盘并更新财报后运行。weekly 固定选出50只，先取满足全部条件的股票，不足时先放宽距250日最高价回撤，仍不足再放宽两项量价风控。其余三种模式仍按分数、回撤、代码排序，未达到上限时只列实际数量。所有版本都是待观察名单。
+每周最后一个交易日收盘并更新财报后运行，周内不重筛。weekly 每次只处理一个板块，固定选出50只，先取满足全部条件的股票，不足时先放宽距250日最高价回撤，仍不足再放宽两项量价风控。其余三种模式仍按分数、回撤、代码排序，未达到上限时只列实际数量。所有版本都是待观察名单。
 
 [固定50只历史复测](融合周池复测.md) · [分组统计](对比.csv)
 
@@ -9,21 +9,22 @@
 使用 Python 3.12、NumPy 与 pandas。示例中的 market.db 为使用者准备的 SQLite 行情库，脚本以只读方式打开。文件名自行指定，已有结果文件受保护，另选新文件名即可再次运行。
 
 ```powershell
-uv run --no-project --python 3.12 --with numpy --with pandas python weekly_pool.py --db market.db --mode weekly --margin margin.csv --out weekly.csv
+uv run --no-project --python 3.12 --with numpy --with pandas python weekly_pool.py --db market.db --mode weekly --board main --margin margin.csv --out weekly-main.csv
+uv run --no-project --python 3.12 --with numpy --with pandas python weekly_pool.py --db market.db --mode weekly --board chinext --out weekly-chinext.csv
 uv run --no-project --python 3.12 --with numpy --with pandas python weekly_pool.py --db market.db --mode oversold --out oversold.csv
 ```
 
-默认截止日为最新行情日。可加 --asof YYYYMMDD 指定有行情的交易日。weekly 固定50只，其余模式用 --limit 控制数量上限，--cap 为流通市值上限（亿元），--holders 为户数上限。股票状态与名称取库内当前值，前复权行情和财报可能在日后修订，历史复核需使用当时留存的数据库。
+默认截止日为最新行情日。周池模式要求该日为已确认的本周最后一个交易日；周中或数据库不能确认后续休市时，程序拒绝导出。节假日提前收周，可通过 `--calendar calendar.csv` 补交官方日历，字段 `date,is_trading`，明确标出后续工作日是否开市。只应在当日收盘、数据库更新完整后运行，本程序不负责判断盘中数据是否已收盘。可加 --asof YYYYMMDD 指定有行情的交易日。weekly 固定50只，其余模式用 --limit 控制数量上限，--cap 为流通市值上限（亿元），--holders 为户数上限。股票状态与名称取库内当前值，前复权行情和财报可能在日后修订，历史复核需使用当时留存的数据库。
 
 ## 两融名单及排序
 
-weekly 必须提供 --margin。使用完整的沪深两融快照 CSV（UTF-8），包含 date、symbol（例如 sh600000）或 date、code（例如 600000）。日期支持 YYYYMMDD 和 YYYY-MM-DD，可带时分秒。程序选取不晚于信号日的最近一份快照，记录 margin_date。没有符合日期的快照时报错。名单未命中按非两融近似处理，若用融资交易明细代理资格名单、名单存在遗漏或沿用旧快照，会有误判。
+主板 weekly 必须提供 --margin，且须覆盖主板。创业板没有覆盖创业板的两融快照时不要传入主板快照；留空时创业板两融状态为未知，不按两融分优先级。使用完整的沪深两融快照 CSV（UTF-8），包含 date、symbol（例如 sh600000）或 date、code（例如 600000）。日期支持 YYYYMMDD 和 YYYY-MM-DD，可带时分秒。程序选取不晚于信号日的最近一份快照，记录 margin_date。没有符合日期的快照时报错。名单未命中按非两融近似处理，若用融资交易明细代理资格名单、名单存在遗漏或沿用旧快照，会有误判。
 
 按 tier 从小到大取满50只。0 为严格入围，1 为仅年高回撤不足25%，2 为出现放量滞涨或反复冲高回落且不限制回撤。其余门槛始终保留。每组依次按非两融优先、流通市值由低到高、总分由高到低、距年高回撤由深到浅、代码升序排列。排序使用未按亿元取整的 float_yuan。输出的 rank 为最终序号，margin 为是否在两融名单，supplement 为是否经任一档补位。三组总数仍不足50只则报告错误，避免输出不完整名单。prefer 仅在严格组保留 BYPF 优选标签，补位股一律为 False，rankkey 只保留为旧评分参考。
 
 ## 四种筛选方式
 
-共同范围为沪深在市主板、简称不含 ST 或退、至少260根日线、股东户数为正、20日平均成交额至少5000万元。
+默认范围为沪深在市主板，weekly 可显式切换至在市创业板、分别运行；均要求简称不含 ST 或退、至少260根日线、股东户数为正、20日平均成交额至少5000万元。
 
 - weekly 为统一 BYPF 周池，流通市值≤300亿元，户数≤12万，股价≥3元。保留 PREFER 优选标记。严格组距250日最高价回撤至少25%，补位组不设回撤下限，20日涨幅不超过20%，RSI14不超过75。严格组和第一补位组排除成交额达到20日均额1.5倍但涨幅低于3%的股票，以及20日内至少两次最高价比收盘价高4%以上的股票。技术40分、底部30分、户数30分、形态10分。取最近300个市场交易日，前复权计算均线，前复权计算回撤、涨幅及RSI。按可用日不晚于截止日取最近正户数报告，允许跨季，只有一期时给12分。
 - oversold、twice、strict 独立研究组沿用150亿元和10万户。oversold 要求连续两个报告季度的户数环比下降，且 RSI14≤35 或收盘低于20日均线至少8%。保留放量滞涨和反复冲高回落标签。降幅30分、连降10分、RSI低位25分、负乖离15分、收阳上穿5日线10分、放量收阳上涨10分。成交量达到5日均量即视为放量。
@@ -38,12 +39,22 @@ weekly 必须提供 --margin。使用完整的沪深两融快照 CSV（UTF-8）�
 
 |表|所需字段|
 |---|---|
-|stocks|symbol, code, name, board（SH_MAIN、SZ_MAIN）, active_status（active）|
+|stocks|symbol, code, name, board（SH_MAIN、SZ_MAIN、CHINEXT）, active_status（active）|
 |trading_calendar|date, is_trading|
 |daily_prices|symbol, date, open_raw, high_raw, low_raw, close_raw, open_qfq, high_qfq, low_qfq, close_qfq（价格为分）, amount_yuan, volume_shares|
 |share_capital|symbol, date, float_a_shares, total_shares（股）|
 |financials|symbol, report_date, avail_date, f242（户）, f314（公告日 YYMMDD）|
 |adjust_events|symbol, date, m_factor, c_amount（每股现金，元，后三种模式使用）|
+
+## 观察标记
+
+先按原规则固定入池与排名，再添加以下栏位，不增删股票、不改变序号：
+
+- `daily_macd_cross_5d`、`daily_kdj_cross_5d`：最近五个市场交易日内各自是否上穿；`daily_double_cross_5d` 要求两项都发生且截至收盘仍在多头，不要求同日。
+- `weekly_strengthening`：已收盘的周线 K>D 且 DIF−DEA 差值比上一根周线扩大；另附日期、K、D、MACD 差值和变化。少于 35 根有效周线时周线标记留空，不以补值冒充已核验。日线与周线均用 MACD(12,26,9) 和 KDJ(9,3,3)，由本地行情计算，不保证与客户端初始化数值完全一致。
+- 这些字段不是入池条件或交易指令。固定 ETF 清单仍独立。导出只支持观察，不会自动下单或改变已有名单。
+
+本地单元测试：`python -m unittest discover -s research/weekly/screen -p test_weekly_pool.py`（从仓库根目录运行）。
 
 ## 通达信
 
