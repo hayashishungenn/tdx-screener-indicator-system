@@ -90,6 +90,28 @@ def quarter(date):
     return date // 10000 * 4 + (date // 100 % 100) // 3
 
 
+def announcement_date(series):
+    """财报公告日 f314（YYMMDD）转 YYYYMMDD；未知、0 与 991231 哨兵返回 NaN。"""
+    v = pd.to_numeric(series, errors="coerce")
+    valid = (v > 0) & (v < 991231)
+    dt = pd.to_datetime((20000000 + v.where(valid, 0).astype(int)).astype(str),
+                        format="%Y%m%d", errors="coerce")
+    return dt.dt.strftime("%Y%m%d").astype(float).where(valid)
+
+
+def visible_financials(fin, asof, legacy):
+    """按截止日实际可见口径筛选财报；legacy 模式同时要求公告日不晚于截止日。"""
+    fin = fin.sort_values(["symbol", "report_date"]).copy()
+    fin = fin[(fin.avail_date > 0) & (fin.avail_date <= asof)]
+    fin["ann"] = announcement_date(fin.f314)
+    if legacy:
+        known = np.maximum(fin.ann.fillna(0), fin.avail_date)
+        fin = fin[known <= asof].copy()
+    else:
+        fin = fin[fin.avail_date < asof].copy()
+    return fin
+
+
 def scan(con, args):
     ASOF = args.asof or con.execute("select max(date) from daily_prices").fetchone()[0]
     if not ASOF:
@@ -160,11 +182,7 @@ def scan(con, args):
     print("cap symbols", len(cap))
 
     fin = pd.read_sql_query(f"SELECT symbol, report_date, avail_date, f242, f314 FROM financials WHERE avail_date<={ASOF} AND f242 IS NOT NULL AND f242>0", con)
-    fin = fin.sort_values(["symbol","report_date"])
-    if not legacy:
-        fin = fin[(fin.avail_date>0)&(fin.avail_date<ASOF)].copy()
-        fin["ann"] = pd.to_datetime((20000000+fin.f314.fillna(0).astype(int)).astype(str), format="%Y%m%d", errors="coerce").dt.strftime("%Y%m%d").astype(float)
-    fin = dict(tuple(fin.groupby("symbol")))
+    fin = dict(tuple(visible_financials(fin, ASOF, legacy).groupby("symbol")))
 
     def rsi_wilder(c, n=14):
         d = pd.Series(c).diff()

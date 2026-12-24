@@ -1,0 +1,21 @@
+metric,value,note
+signal_date,20261218,信号日收盘形成名单
+entry_date,20261221,次一交易日开盘买入
+exit_date,20261223,第 3 日收盘退出
+overnight_gap_mean_pct,-0.0250,入场开盘相对信号日收盘
+overnight_gap_median_pct,0.0000,
+overnight_gap_positive,19,共 50 只
+overnight_gap_min_pct,-0.7377,
+overnight_gap_max_pct,0.7234,
+entry_to_exit_gross_mean_pct,-0.2897,开盘买入至第 3 日收盘
+entry_to_exit_net_mean_pct,-0.3897,扣 0.10 个百分点
+signal_close_to_exit_gross_mean_pct,-0.3154,假设信号日收盘买入的对照
+signal_close_to_exit_net_mean_pct,-0.4154,扣 0.10 个百分点
+entry_close_to_exit_gross_mean_pct,-0.7896,入场日收盘至退出日收盘
+max_high_excursion_mean_pct,2.1758,第 2、3 日最高价相对入场开盘
+max_high_excursion_max_pct,9.7236,最高 sz002582 9.72%
+max_low_excursion_mean_pct,-1.7645,第 2、3 日最低价相对入场开盘
+max_low_excursion_min_pct,-7.8883,
+take_profit_triggers,0,无个股触及 +10%
+unfilled,0,无开盘涨停
+suspended,0,名单内 5 个交易日均无停牌缺行

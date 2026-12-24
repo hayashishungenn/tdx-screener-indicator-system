@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 
 import bars as cl
+import simulate as sim
 import waves as sw
 
 ABOVE = {"中枢上方", "中枢上方(远端)"}
@@ -53,16 +54,32 @@ def is_B(d, w, ma):
     return w["chan"]["active_pos"] in GOOD_ZONE
 
 
-def limit_runs(raw, window=180):
-    """检测最近 window 个交易日内连续>=2个涨停（主板非ST 10%涨停：收盘=最高且涨幅>=9.5%）。"""
+def limit_runs(raw, window=180, events=None):
+    """检测最近 window 根有效日K内连续>=2个涨停（主板非ST 10%：按除权参考价与四舍五入涨停价）。"""
     sub = raw[-window:]
+    if len(sub) < 2:
+        return []
+    events = sorted(events or [])
+    before = raw[-window - 1] if len(raw) > window else None
     idx = {r["date"]: i for i, r in enumerate(sub)}
+    j = 0
     ups = []
-    for i in range(1, len(sub)):
-        r = sub[i]
-        pc = sub[i - 1]["cr"]
-        if pc and r["hr"] and r["cr"] >= r["hr"] and (r["cr"] / pc - 1) * 100 >= 9.5:
-            ups.append((r["date"], round((r["cr"] / pc - 1) * 100, 2)))
+    for i, r in enumerate(sub):
+        base_date = before["date"] if i == 0 and before else (sub[i - 1]["date"] if i > 0 else None)
+        base_close = before["cr"] if i == 0 and before else (sub[i - 1]["cr"] if i > 0 else None)
+        if base_close is None:
+            continue
+        applied = []
+        while j < len(events) and events[j][0] <= base_date:
+            j += 1
+        while j < len(events) and events[j][0] <= r["date"]:
+            applied.append((events[j][1], events[j][2]))
+            j += 1
+        ref = sim.ex_rights_reference(base_close, applied) if applied else base_close
+        if i == 0:
+            continue
+        if ref and r["hr"] and r["cr"] >= r["hr"] and r["cr"] >= sim.limit_price(ref, up=True):
+            ups.append((r["date"], round((r["cr"] / ref - 1) * 100, 2)))
     runs = []
     if ups:
         cur = [ups[0]]
@@ -119,6 +136,14 @@ def cutoff_date(day):
     return d.replace(year=d.year-2, day=28 if (d.month,d.day)==(2,29) else d.day).strftime('%Y%m%d')
 
 
+def latest_holder(con, symbol, day):
+    """截止日实际可见（avail_date 与财报公告日 f314 均不晚于 day）的最新正股东户数。"""
+    return con.execute("""SELECT f242 FROM financials
+        WHERE symbol=? AND avail_date>0 AND avail_date<=? AND f242>0
+          AND (f314 IS NULL OR f314<=0 OR f314>=991231 OR 20000000+CAST(f314 AS INTEGER)<=?)
+        ORDER BY report_date DESC LIMIT 1""", (symbol, day, day)).fetchone()
+
+
 def candidates(con, day, snap, cj):
     cutoff = cutoff_date(day)
     starts = {}
@@ -132,7 +157,7 @@ def candidates(con, day, snap, cj):
     for st in stocks:
         sym,code=st['symbol'],st['code']
         cap=con.execute('select float_a_shares from share_capital where symbol=? and date<=? order by date desc limit 1',(sym,day)).fetchone()
-        holder=con.execute('select f242 from financials where symbol=? and avail_date<=? and f242>0 order by report_date desc limit 1',(sym,day)).fetchone()
+        holder=latest_holder(con, sym, day)
         if not cap or not cap[0] or not holder or holder[0]>100000:
             continue
         raw = con.execute(
@@ -146,7 +171,12 @@ def candidates(con, day, snap, cj):
         if not rows or rows[-1]["date"] != day or len(rows) < 260:
             continue
         mv=rows[-1]['cr']/100*cap[0]
-        if rows[-1]['cr']<300 or not 0<mv<=300e8 or limit_runs(rows):
+        if rows[-1]['cr']<300 or not 0<mv<=300e8:
+            continue
+        ev_lo = rows[-181]['date'] if len(rows) > 180 else rows[0]['date']
+        events = con.execute("""SELECT date,m_factor,c_amount FROM adjust_events
+            WHERE symbol=? AND date>? AND date<=? ORDER BY date,seq""", (sym, ev_lo, day)).fetchall()
+        if limit_runs(rows, events=[tuple(x) for x in events]):
             continue
         wk=cl.build_weekly(rows)
         if wk[0]['start_date']>starts.get(wk[0]['week'],wk[0]['start_date']):
