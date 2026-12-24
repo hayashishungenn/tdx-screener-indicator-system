@@ -59,7 +59,7 @@ def limit_runs(raw, window=180, events=None):
     sub = raw[-window:]
     if len(sub) < 2:
         return []
-    events = sorted(events or [])
+    events = sorted(events or [], key=lambda item: item[0])  # 按日期稳定排序，保留同日 seq 顺序
     before = raw[-window - 1] if len(raw) > window else None
     idx = {r["date"]: i for i, r in enumerate(sub)}
     j = 0

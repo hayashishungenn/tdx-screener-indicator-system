@@ -13,7 +13,7 @@ from tdx_engine import build_func_table, fn_barslast
 
 class V23Tests(unittest.TestCase):
     def test_raw_daily_price_labels_require_new_extreme_and_exclude_zero(self):
-        path = next((Path(__file__).resolve().parents[1] / "formulas").glob("01_*.txt"))
+        path = Path(__file__).resolve().parents[1] / "01_个股与ETF指标" / "01_个股穿越牛熊主图.txt"
         _, marker, tail = path.read_text(encoding="utf-8-sig").partition("PT_OK:=")
         high = np.array([12] * 19 + [12.11, 13.33, 13.22, 14.00])[:, None]
         low = np.array([6] * 19 + [5.55, 4.22, 4.33, 4.00])[:, None]

@@ -93,11 +93,24 @@ def fn_ma(x, n):
         return x.copy()
     return fn_sum(x, n) / float(n)
 
+def _window_n(n):
+    """窗口参数：非法值回退 1，负值按 1，0 表示从首个有效值开始，其余封顶 250。"""
+    val = float(np.nanmedian(n)) if isinstance(n, np.ndarray) else float(n)
+    if not np.isfinite(val):
+        return 1
+    k = int(round(val))
+    if k == 0:
+        return 0
+    return min(250, max(1, k))
+
 def fn_hhv(x, n):
-    n = _to_int(n, 1, 250)
+    n = _window_n(n)
+    x0 = np.where(np.isfinite(x), x, -np.inf)
+    if n == 0:
+        res = np.maximum.accumulate(x0, axis=0)
+        return np.where(np.isfinite(res), res, np.nan)
     if n == 1:
         return x.copy()
-    x0 = np.where(np.isfinite(x), x, -1e30)
     res = x0.copy()
     blk = x0.copy()
     offset = 1
@@ -116,16 +129,16 @@ def fn_hhv(x, n):
                 nxt[blk_len:] = np.maximum(blk[blk_len:], blk[:-blk_len])
             blk = nxt
             blk_len <<= 1
-    return np.where(res <= -1e29, np.nan, res)
+    return np.where(np.isfinite(res), res, np.nan)
 
 def fn_llv(x, n):
     return -fn_hhv(-x, n)
 
-def fn_std(x, n):
+def fn_std(x, n, ddof=1):
     n = _to_int(n, 2, 250)
     m = fn_ma(x, n)
     m2 = fn_ma(x * x, n)
-    var = np.maximum(0.0, m2 - m * m) * (n / (n - 1.0))
+    var = np.maximum(0.0, m2 - m * m) * (n / (n - float(ddof)))
     return np.sqrt(var)
 
 def fn_avedev(x, n):
@@ -189,7 +202,7 @@ def fn_dma(x, a):
     return out
 
 def fn_wma(x, n):
-    n = max(1, int(round(float(np.nanmedian(n)))) if isinstance(n, np.ndarray) else int(round(float(n))))
+    n = _to_int(n, 1, 250)
     w = np.arange(1, n + 1, dtype=np.float64)
     w_sum = w.sum()
     T, S = x.shape
@@ -200,6 +213,20 @@ def fn_wma(x, n):
     for k in range(n):
         acc += x[k:T - n + 1 + k] * w[k]
     out[n - 1:] = acc / w_sum
+    return out
+
+def fn_round2(x, d=2, shape=None):
+    xa = to_arr(x, shape) if shape is not None else np.asarray(x, dtype=np.float64)
+    if np.isscalar(d) or (isinstance(d, np.ndarray) and d.ndim == 0):
+        val = float(d)
+        digits = 2 if not np.isfinite(val) else int(np.clip(round(val), 0, 10))
+        return np.round(xa, digits)
+    da = to_arr(d, xa.shape)
+    digits = np.where(np.isfinite(da), np.clip(np.round(da), 0, 10), 2).astype(int)
+    out = np.full(xa.shape, np.nan, dtype=np.float64)
+    for k in np.unique(digits):
+        mask = digits == k
+        out[mask] = np.round(xa[mask], int(k))
     return out
 
 def fn_cross(a, b):
@@ -568,8 +595,8 @@ def build_func_table(shape, code_arr, name_arr, barscount_arr):
         "HHVBARS": lambda x, n: fn_hhvbars(to_arr(x, shape), n),
         "LLVBARS": lambda x, n: fn_llvbars(to_arr(x, shape), n),
         "SUM": lambda x, n: fn_sum(to_arr(x, shape), n),
-        "STD": lambda x, n: fn_std(to_arr(x, shape), n),
-        "STDP": lambda x, n: fn_std(to_arr(x, shape), n),
+        "STD": lambda x, n: fn_std(to_arr(x, shape), n, ddof=1),
+        "STDP": lambda x, n: fn_std(to_arr(x, shape), n, ddof=0),
         "AVEDEV": lambda x, n: fn_avedev(to_arr(x, shape), n),
         "SLOPE": lambda x, n: fn_slope(to_arr(x, shape), n),
         "FORCAST": lambda x, n: fn_forcast(to_arr(x, shape), n),
@@ -601,7 +628,7 @@ def build_func_table(shape, code_arr, name_arr, barscount_arr):
         "INTPART": lambda x: np.trunc(to_arr(x, shape)),
         "FRACPART": lambda x: to_arr(x, shape) - np.trunc(to_arr(x, shape)),
         "ROUND": lambda x: np.round(to_arr(x, shape)),
-        "ROUND2": lambda x, d=2: np.round(to_arr(x, shape), int(d)),
+        "ROUND2": lambda x, d=2: fn_round2(to_arr(x, shape), d, shape),
         "CEILING": lambda x: np.ceil(to_arr(x, shape)),
         "FLOOR": lambda x: np.floor(to_arr(x, shape)),
         "MOD": lambda x, y: np.mod(to_arr(x, shape), y),
@@ -616,7 +643,6 @@ def build_func_table(shape, code_arr, name_arr, barscount_arr):
         "ZTPRICE": _ztprice,
         "DTPRICE": _dtprice,
         "DRAWNULL": lambda: np.full(shape, np.nan, dtype=np.float64),
-        "CONST": lambda x: np.broadcast_to(to_arr(x, shape)[-1:], shape).copy(),
         "RGB": lambda *args: 0.0,
         "STRCAT": lambda *args: "",
         "VAR2STR": lambda *args: "",
@@ -628,8 +654,6 @@ def build_func_table(shape, code_arr, name_arr, barscount_arr):
         "DRAWNUMBER": lambda *args: np.zeros(shape, dtype=np.float64),
         "DRAWLINE": lambda *args: np.zeros(shape, dtype=np.float64),
         "DRAWBAND": lambda *args: np.zeros(shape, dtype=np.float64),
-        "TFILTER": lambda a, b, n=1: fn_filter(to_arr(a, shape), 5),
-        "SUMBARS": lambda x, a: np.full(shape, 10.0, dtype=np.float64),
     }
 
 def split_top_level_commas(s: str):
@@ -651,6 +675,20 @@ def split_top_level_commas(s: str):
     parts.append(s[start:].strip())
     return parts
 
+def _has_const_call(stmt: str) -> bool:
+    """检测语句中是否存在 CONST(...) 调用（忽略单引号字符串字面量）。"""
+    body = re.sub(r"'[^']*'", "''", stmt)
+    return re.search(r"\bCONST\s*\(", body, re.IGNORECASE) is not None
+
+# 本机通达信 TCalc.dll 内嵌帮助给出的语义：
+# CONST(A): 取 A 最后的值为常数；非绘图语句使用会读取未来值，因果回测由
+#          eval_formula_and_get_signal 显式拒绝并标注“含未来函数:CONST”。
+# TFILTER(买入条件,卖出条件,N): 过滤连续同向信号；N=1 仅买、N=2 仅卖、
+#          N=0 双向（买返回1、卖返回2），同一K线只能一个信号。
+# SUMBARS(X,A): 向前累加直到 >=A 的周期数；全样本不足 A 时返回总周期数。
+# TFILTER 与 SUMBARS 尚未实现可核验的向量化版本，故从函数表移除并由
+# TDXParser 抛出 Unsupported func，eval_formula_and_get_signal 标注“不支持函数”，
+# 不返回近似值。
 def eval_formula_and_get_signal(code: str, base_env: dict, funcs: dict, shape: tuple, mask26: np.ndarray):
     """执行通达信公式并提取最核心的离散买入信号"""
     clean = re.sub(r"\{[^}]*\}", " ", code)
@@ -670,7 +708,7 @@ def eval_formula_and_get_signal(code: str, base_env: dict, funcs: dict, shape: t
         st_up = st_clean.upper()
 
         # 跳过纯文本/CONST 装饰语句
-        if "CONST(" in st_up and ("DRAW" in st_up or "STICKLINE" in st_up):
+        if _has_const_call(st_clean) and ("DRAW" in st_up or "STICKLINE" in st_up):
             continue
 
         # 提取 DRAWTEXT / DRAWICON 里的条件表达式作为候选买点
@@ -698,6 +736,10 @@ def eval_formula_and_get_signal(code: str, base_env: dict, funcs: dict, shape: t
         if re.match(r"^(STICKLINE|DRAWLINE|DRAWBAND|DRAWKLINE|DRAWNUMBER|DRAWGBK|DRAWRECTREL|DRAWSL|POLYLINE|HORILINE|VERTLINE|DRAWTEXT_FIX|NOTEXT)\b", st_up):
             continue
 
+        # 非绘图语句使用 CONST 会读取最后值，属于未来函数，禁止进入因果回测。
+        if _has_const_call(st_clean):
+            return None, "含未来函数:CONST"
+
         # 识别赋值 := 或输出 :
         var_name = None
         is_output = False
@@ -722,6 +764,13 @@ def eval_formula_and_get_signal(code: str, base_env: dict, funcs: dict, shape: t
 
         try:
             val = TDXParser(tokenize(expr), env, funcs, shape).parse()
+        except ValueError as exc:
+            if str(exc).startswith("Unsupported func:"):
+                return None, "不支持函数:" + str(exc).split(":", 1)[1].strip()
+            # 如果是纯装饰/板块文字类输出失败，跳过该行不影响已算出的核心信号
+            if any(k in st_up for k in ("DRAW", "STICKLINE", "STRCAT", "HYBLOCK", "GNBLOCK", "DYBLOCK", "VAR2STR", "CON2STR")):
+                continue
+            raise
         except Exception:
             # 如果是纯装饰/板块文字类输出失败，跳过该行不影响已算出的核心信号
             if any(k in st_up for k in ("DRAW", "STICKLINE", "STRCAT", "HYBLOCK", "GNBLOCK", "DYBLOCK", "VAR2STR", "CON2STR")):
@@ -733,12 +782,11 @@ def eval_formula_and_get_signal(code: str, base_env: dict, funcs: dict, shape: t
 
         # 检查是否为候选离散买点
         if isinstance(val, np.ndarray):
-            # 判定是否布尔/0-1离散值（非连续价格/均线）
+            # 判定是否布尔/0-1离散值（非连续价格/均线）；全量检查，不能只采样前 50000 项。
             v_fin = val[np.isfinite(val)]
             if len(v_fin) == 0:
                 continue
-            u_vals = np.unique(v_fin[:50000])
-            is_bool_like = (len(u_vals) <= 3) and np.all((u_vals == 0) | (u_vals == 1))
+            is_bool_like = bool(np.all((v_fin == 0) | (v_fin == 1)))
             if is_bool_like:
                 b = (np.nan_to_num(val, nan=0.0) != 0)
                 nm = var_name or "OUTPUT"

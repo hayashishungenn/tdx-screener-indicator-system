@@ -136,17 +136,21 @@ def net_stats(nets):
 
 
 def nav_series(df, quotes, calendar, start, end, tp):
+    """每日盯市净值，仅遍历交易日历；退出日不在交易日历时以最后有效净值平仓。"""
+    window = [d for d in calendar if start <= d <= end]
     sub = df[(df.take_profit == tp) & (df.included == 1)]
     batches = []
     for signal, g in sub.groupby("signal", sort=True):
         pos = calendar.index(int(signal))
         days = calendar[pos + 1:]
+        if not days:
+            continue
         exits = [int(x) for x in g.exit if x]
         exit_max = max(exits) if exits else end
         batches.append((int(signal), g, days, days[0], exit_max))
-    window = [d for d in calendar if start <= d <= end]
     nav = {}
     base = 1.0
+    last_nav = 1.0
     bi = 0
     cur = None
     last_value = {}
@@ -157,10 +161,16 @@ def nav_series(df, quotes, calendar, start, end, tp):
         if cur is not None:
             signal, g, days, entry_day, exit_max = cur
             if d > exit_max:
-                base = nav[d - 1] if (d - 1) in nav else base
+                # 退出日不是交易日（周末、节假日或异常日期）：沿用最后有效交易日净值并释放批次。
+                base = last_nav
                 cur = None
                 bi += 1
-            elif entry_day <= d <= exit_max:
+                if bi < len(batches) and batches[bi][3] <= d:
+                    cur = batches[bi]
+                    last_value = {}
+        if cur is not None:
+            signal, g, days, entry_day, exit_max = cur
+            if entry_day <= d <= exit_max:
                 vals = []
                 for r in g.itertuples():
                     if r.status == "未买入" or not r.entry:
@@ -174,12 +184,14 @@ def nav_series(df, quotes, calendar, start, end, tp):
                     last_value[r.symbol] = v
                     vals.append(v)
                 nav[d] = base * sum(vals) / len(vals)
+                last_nav = nav[d]
                 if d == exit_max:
-                    base = nav[d]
+                    base = last_nav
                     cur = None
                     bi += 1
                 continue
         nav[d] = base
+        last_nav = base
     return pd.Series(nav, dtype=float)
 
 
@@ -194,13 +206,13 @@ def truncate_db(full, symbols, asof, path):
                     full.execute("SELECT date FROM trading_calendar WHERE is_trading=1 AND date<=? ORDER BY date", (asof,)).fetchall())
     con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER, open_qfq INTEGER,
         high_qfq INTEGER, close_qfq INTEGER, open_raw INTEGER, close_raw INTEGER,
-        low_raw INTEGER, volume_shares INTEGER)""")
+        low_raw INTEGER, volume_shares INTEGER, low_qfq INTEGER)""")
     con.execute("""CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT,
         seq INTEGER, m_factor REAL, c_amount REAL)""")
     for sym in symbols:
-        rows = full.execute("""SELECT date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,volume_shares
+        rows = full.execute("""SELECT date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,volume_shares,low_qfq
             FROM daily_prices WHERE symbol=? AND date<=? ORDER BY date""", (sym, asof)).fetchall()
-        con.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?)",
+        con.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?,?)",
                         [(sym,) + tuple(r) for r in rows])
         events = full.execute("""SELECT symbol,date,source,seq,m_factor,c_amount
             FROM adjust_events WHERE symbol=? AND date<=? ORDER BY date,seq""", (sym, asof)).fetchall()
@@ -431,11 +443,16 @@ def main():
         sig_holds.append(exit_close / sig_close - 1)
         entry_close_rets.append(exit_close / bars[entry_day][2] - 1)
         highs.append(max(bars[d][1] for d in (20261222, 20261223)) / entry_open - 1)
-        lows.append(min(bars[d][5] for d in (20261222, 20261223)) / bars[entry_day][3] - 1)
+        lows.append(min(bars[d][7] for d in (20261222, 20261223)) / entry_open - 1)
 
     def pct(x):
         return round(float(np.asarray(x).mean() * 100), 4)
 
+    high_sym = symbols[int(np.argmax(highs))]
+    tp_count = int(((xg3_df.take_profit == 10) & (xg3_df.status == "止盈")).sum())
+    base_rows = xg3_df[xg3_df.take_profit == 0]
+    unfilled_count = int((base_rows.status == "未买入").sum())
+    suspended_count = int((base_rows.reason == "停牌/无行情").sum())
     exec_rows = [
         ("signal_date", "20261218", "信号日收盘形成名单"),
         ("entry_date", "20261221", "次一交易日开盘买入"),
@@ -451,12 +468,13 @@ def main():
         ("signal_close_to_exit_net_mean_pct", f"{pct(sig_holds) - 0.1:.4f}", "扣 0.10 个百分点"),
         ("entry_close_to_exit_gross_mean_pct", f"{pct(entry_close_rets):.4f}", "入场日收盘至退出日收盘"),
         ("max_high_excursion_mean_pct", f"{pct(highs):.4f}", "第 2、3 日最高价相对入场开盘"),
-        ("max_high_excursion_max_pct", f"{float(np.max(highs) * 100):.4f}", "最高 sz002582 9.72%"),
-        ("max_low_excursion_mean_pct", f"{pct(lows):.4f}", "第 2、3 日最低价相对入场开盘"),
+        ("max_high_excursion_max_pct", f"{float(np.max(highs) * 100):.4f}",
+         f"最高 {high_sym} {float(np.max(highs) * 100):.2f}%"),
+        ("max_low_excursion_mean_pct", f"{pct(lows):.4f}", "第 2、3 日最低价相对入场开盘（前复权）"),
         ("max_low_excursion_min_pct", f"{float(np.min(lows) * 100):.4f}", ""),
-        ("take_profit_triggers", "0", "无个股触及 +10%"),
-        ("unfilled", "0", "无开盘涨停"),
-        ("suspended", "0", "名单内 5 个交易日均无停牌缺行"),
+        ("take_profit_triggers", str(tp_count), "止盈组第 2、3 日触及 +10% 笔数"),
+        ("unfilled", str(unfilled_count), "基准组未买入笔数（停牌或开盘涨停）"),
+        ("suspended", str(suspended_count), "基准组入场日停牌/无行情笔数"),
     ]
     pd.DataFrame(exec_rows, columns=["metric", "value", "note"]).to_csv(
         args.out / "xg3_signal_vs_execution.csv", index=False)

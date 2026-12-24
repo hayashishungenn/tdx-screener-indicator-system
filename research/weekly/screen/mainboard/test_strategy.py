@@ -18,11 +18,11 @@ def make_db(days, rows, events=(), with_events=True):
     con.executemany("INSERT INTO trading_calendar VALUES(?,1)", [(d,) for d in days])
     con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER,
         open_qfq INTEGER, high_qfq INTEGER, close_qfq INTEGER,
-        open_raw INTEGER, close_raw INTEGER, low_raw INTEGER, volume_shares INTEGER)""")
+        open_raw INTEGER, close_raw INTEGER, low_raw INTEGER, low_qfq INTEGER, volume_shares INTEGER)""")
     for sym, date, o, h, l, c in rows:
         con.execute("""INSERT INTO daily_prices
-            (symbol,date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,volume_shares)
-            VALUES(?,?,?,?,?,?,?,?,1000)""", (sym, date, o, h, c, o, c, l))
+            (symbol,date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,low_qfq,volume_shares)
+            VALUES(?,?,?,?,?,?,?,?,?,1000)""", (sym, date, o, h, c, o, c, l, l))
     if with_events:
         con.execute("""CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT,
             seq INTEGER, m_factor REAL, c_amount REAL)""")
@@ -60,6 +60,11 @@ class StrategyTest(unittest.TestCase):
         rows = [dict(date=i, cr=p, hr=p) for i, p in enumerate([1144, 1236, 1360])]
         self.assertFalse(strategy.limit_runs(rows))
         self.assertTrue(strategy.limit_runs(rows, events=[(1, 1.0, 0.2)]))
+
+    def test_limit_runs_same_day_event_order(self):
+        rows = [dict(date=i, cr=p, hr=p) for i, p in enumerate([1200, 1050, 1155])]
+        self.assertFalse(strategy.limit_runs(rows, events=[(1, 1.0, 0.5), (1, 1.2, 0.0)]))
+        self.assertTrue(strategy.limit_runs(rows, events=[(1, 1.2, 0.0), (1, 1.0, 0.5)]))
 
     def test_latest_holder_respects_announcement_date(self):
         con = sqlite3.connect(":memory:")

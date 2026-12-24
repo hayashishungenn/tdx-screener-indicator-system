@@ -138,7 +138,7 @@ def scan(con, args):
     events = {}
     if not legacy:
         for sym, day, m, cash in con.execute(
-            "select symbol,date,m_factor,c_amount from adjust_events where date<=? order by symbol,date", (ASOF,)
+            "select symbol,date,m_factor,c_amount from adjust_events where date<=? order by symbol,date,seq", (ASOF,)
         ):
             events.setdefault(sym, []).append((day, m, cash))
     uni = pd.read_sql_query("""

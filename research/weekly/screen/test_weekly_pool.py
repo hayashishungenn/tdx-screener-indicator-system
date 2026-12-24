@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 
 from weekly_labels import annotate_pool, require_week_end
 from weekly_pool import (announcement_date, continuous, margin_snapshot,
@@ -110,6 +111,17 @@ class WeeklyPoolTests(unittest.TestCase):
                                        check_exact=False, rtol=1e-12)
         pd.testing.assert_series_equal(pd.Series(h), pd.Series([10.0, 10.2, 10.6]),
                                        check_exact=False, rtol=1e-12)
+
+    def test_continuous_same_day_events_follow_given_order(self):
+        g = pd.DataFrame(dict(date=[20261217, 20261221, 20261222],
+                              c_raw=[12.0, 6.0, 6.3], h_raw=[12.0, 6.1, 6.4]))
+        seq0_first = continuous(g, [(20261221, 1.0, 0.5), (20261221, 1.2, 0.0)])
+        seq1_first = continuous(g, [(20261221, 1.2, 0.0), (20261221, 1.0, 0.5)])
+        expected_ref = (12.0 - 0.5) / 1.2
+        scaled = 12.0 / expected_ref
+        np.testing.assert_allclose(seq0_first[0], [12.0, 6.0 * scaled, 6.3 * scaled],
+                                   rtol=1e-12)
+        self.assertFalse(np.allclose(seq0_first[0], seq1_first[0]))
 
 
 if __name__ == "__main__":

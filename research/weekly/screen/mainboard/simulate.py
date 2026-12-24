@@ -95,7 +95,7 @@ def outcome(bars, days, tp, *, cost=DEFAULT_COST, slippage=0.0, legacy_limits=Fa
 
 def load_quotes(db, symbol, signal, asof):
     """读取信号日至截止日的有效日线并拼出除权调整后的前交易参考价。"""
-    rows = db.execute("""SELECT date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw
+    rows = db.execute("""SELECT date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,low_qfq
         FROM daily_prices WHERE symbol=? AND date BETWEEN ? AND ? AND volume_shares>0
         ORDER BY date""", (symbol, signal, asof)).fetchall()
     if not rows or rows[0][0] != signal:
@@ -117,7 +117,8 @@ def load_quotes(db, symbol, signal, asof):
             applied.append((events[ev_i][1], events[ev_i][2]))
             ev_i += 1
         ref = ex_rights_reference(prev[5], applied) if applied else prev[5]
-        quotes[cur[0]] = (*cur[1:], ref)
+        # 前 7 项保持 outcome 使用的字段顺序，第 8 项为前复权最低价供报告层使用。
+        quotes[cur[0]] = (cur[1], cur[2], cur[3], cur[4], cur[5], cur[6], ref, cur[7])
         prev = cur
     return quotes
 
