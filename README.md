@@ -1,11 +1,29 @@
-# TDX Screener & Indicator System（通达信选股策略、指标体系与 11 年全市场实证总库）
+# 通达信选股策略与指标体系
+
+简体中文 | [English](README.en.md)
+
+面向本地A股数据的通达信公式、历史回测与主板周观察池研究库。4个个股/ETF指标、2个指数指标、4个条件选股公式及 Python 研究工具。只生成研究结果，不连接券商或执行交易。
+
+## 当前研究
+
+- [周研究](research/weekly/README.md) · [主板周池、日周图集、三日纸面模拟](research/weekly/screen/mainboard/README.md) · [旧周池历史对照](research/weekly/screen/README.md)
+- 当前复选沪深主板非ST、流通市值≤300亿元、股东≤10万户、非两融优先。以主板模块详细规则为准，缺数据停止。
+- 2026-12-24 已修正复权因子、NAV退出及公式引擎口径。旧收益表是历史结果，不代表修正后已重新验证，更不构成收益承诺。历史回算必须注意时点名单、财务数据、停牌涨跌停和费用；使用当前上市状态存在偏差。
+
+## 快速使用
+
+通达信 Ctrl+F 公式管理器导入 [个股与ETF指标](01_个股与ETF指标/)、[指数指标](02_指数指标/)、[选股策略](03_选股策略/)，先建立 BYPF。Python 3.12+、NumPy 的字段、命令见[主板模块](research/weekly/screen/mainboard/README.md)。真实行情数据库与输出保存在仓库外。
+
+## 历史研究档案
+
+以下为旧阶段原始研究与验证记录，不代表当前版本已经复验。
 
 [2026-12-11 新增研究版 · 周末50只、户数下降与超卖、财务过滤、买点和近期复核](research/weekly/README.md)。下文保留此前版本的公式和统计。
 
 **当前周池入口**　[XG3 主板复选、日周缠论波浪图集与三日模拟](research/weekly/screen/mainboard/README.md)。沪深主板非 ST，流通市值最多 300 亿元，股东最多 10 万户，非两融优先。下方旧公式和[原周池](research/weekly/screen/README.md)保留用于历史复现。
 
 > 集成：**个股与ETF指标（4个） + 指数指标（2个） + 选股策略（4个）**（共 10 个通达信公式，全部严格零未来函数，0 语法错误）。
-> 全部数据经 **`D:\stockdata\a_share_prices.db`（2015-12-04 ～ 2026-12-04，11 年，含退市与历史 ST，无幸存者偏差）** 与 **`D:\jiuyan-industry-library`（韭研公社 32 个申万一级产业库，1,017 个概念）** 双模型（Hydrogen + `gpt-6.2-sol`）实测校准。
+> 全部数据经 **`D:\stockdata\a_share_prices.db`（2015-12-04 ～ 2026-12-04，11 年，含退市与历史 ST，原报告声称无幸存者偏差（现行研究需单独复核））** 与 **`D:\jiuyan-industry-library`（韭研公社 32 个申万一级产业库，1,017 个概念）** 双模型（Hydrogen + `gpt-6.2-sol`）实测校准。
 
 ## 一、仓库与本地同步结构（三套独立目录）
 
@@ -30,7 +48,7 @@ tdx-screener-indicator-system/
 
 ## 二、真实 11 年全市场回测成绩（2015-12-04 ～ 2026-12-04）
 
-> 统一口径：**T 日收盘出信号 → T+1 开盘买入**（一字涨停跳过），双边费用+滑点 **0.20%**；无幸存者偏差（含 344 只已退市/暂停上市股与全部历史 ST）。详情见 [29_v24_jiuyan_11year_retest_20261206.md](reports/29_v24_jiuyan_11year_retest_20261206.md)。
+> 统一口径：**T 日收盘出信号 → T+1 开盘买入**（一字涨停跳过），双边费用+滑点 **0.20%**；原报告声称无幸存者偏差（现行研究需单独复核）（含 344 只已退市/暂停上市股与全部历史 ST）。详情见 [29_v24_jiuyan_11year_retest_20261206.md](reports/29_v24_jiuyan_11year_retest_20261206.md)。
 
 ### 1. 信号层独立表现（T+1 开盘买入）
 
@@ -57,28 +75,10 @@ tdx-screener-indicator-system/
 | `XG1+XG2` 全天候无挑日机械轮动 | -78.5% | -12.98% | -85.2% | -0.28 | 30.3% | -19.1% |
 | `XG4` 全天候机械轮动 | -99.9% | -49.13% | -100.0% | -1.19 | 27.3% | -20.8% |
 
-> **实战结论**：`XG1` 在系统性共振日（全市场 >= 10 只）最稳；优化后的 **`XG2_opt`**（`BAVG<=-18 + RSI14<32 + VOL>0.8*MA5 + C>=3`）在 11 年全天候 5 槽组合中实现 **+197.23%（20日到期）~ +273.53%（20日或四级卖点先到，回撤仅 29.76%）**，且三个历史阶段年化全正；优化后的 **`XG4_opt`** 也彻底消除原版归零风险（详情见 [31_screener_opt_dual_model_verification_20261206.md](reports/31_screener_opt_dual_model_verification_20261206.md)）。
+> **旧版回测报告结论（不作为当前交易建议）**：`XG1` 在系统性共振日（全市场 >= 10 只）最稳；优化后的 **`XG2_opt`**（`BAVG<=-18 + RSI14<32 + VOL>0.8*MA5 + C>=3`）在 11 年全天候 5 槽组合中实现 **+197.23%（20日到期）~ +273.53%（20日或四级卖点先到，回撤仅 29.76%）**，且三个历史阶段年化全正；优化后的 **`XG4_opt`** 也彻底消除原版归零风险（详情见 [31_screener_opt_dual_model_verification_20261206.md](reports/31_screener_opt_dual_model_verification_20261206.md)）。
 
 ## 三、快速上手
 
 1. **导入个股与 ETF / 指数指标**：通达信 `Ctrl + F` → 技术指标公式 → 新建，分别导入 `01_个股与ETF指标/`（4 个 `.txt`，先建 `BYPF` 副图）与 `02_指数指标/`（2 个 `.txt`）。
 2. **导入选股策略**：通达信 `Ctrl + F` → 条件选股公式 → 新建，导入 `03_选股策略/` 内 4 个 `.txt`。
 3. **日常执行**：盯 **选股 1 (`XG1`) + 选股 2 (`XG2`)**（共振日出手最稳），周末用 **选股 3 (`XG3_POOL`)** 建观察池，急杀反包看 **选股 4 (`XG4`)**；看盘时在 `03_个股量价共振副图`（个股/ETF）或 `02_指数自适应深坑副图`（指数）上直接观察 **`▲底背` / `▼顶背`** 警示与分级卖点。
-
----
-
-## English
-
-A Tongdaxin (TDX) formula library and research repository: 4 stock/ETF indicators, 2 index indicators and 4 stock screeners (10 formulas total, all free of future functions).
-
-The backtest covers 2015-12-04 to 2026-12-04 (11 years) on a local adjusted daily database including delisted stocks and historical ST names, so there is no survivorship bias. Signals fire at the close and fill at the next open, with 0.20% round-trip cost and slippage.
-
-Highlights (20-day holding, next-open entry):
-
-- `XG1` deep-pit heavy punch: 4,991 samples, +16.75% 20-day mean, 86.5% win rate.
-- `XG2` deep-pit swing bottom: 7,462 samples, +10.58% 20-day mean, 71.9% win rate.
-- `XG4` sharp-drop reversal: 57,605 samples, +5.52% 20-day mean, 54.7% win rate.
-
-Import the `.txt` formulas through TDX `Ctrl+F` -> Technical Indicators / Conditional Stock Screening. Reports under `reports/` document the methodology and the 11-year results.
-
-For research only; not investment advice.
