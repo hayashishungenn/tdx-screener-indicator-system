@@ -1,8 +1,16 @@
 
 """Input checks and non-ranking indicator labels for a completed weekly pool."""
 from datetime import datetime, timedelta
+from pathlib import Path
+import sys
+
+_WEEKLY_DIR = Path(__file__).resolve().parents[1]
+if str(_WEEKLY_DIR) not in sys.path:
+    sys.path.insert(0, str(_WEEKLY_DIR))
 
 import pandas as pd
+
+from market_calendar import is_known_closure, warn_known_closure
 
 
 def require_week_end(con, asof, calendar=None):
@@ -14,6 +22,11 @@ def require_week_end(con, asof, calendar=None):
     sessions = dict(con.execute(
         "SELECT date,is_trading FROM trading_calendar WHERE date BETWEEN ? AND ?", (asof, days[-1])
     ))
+    for known_day in list(sessions):
+        if is_known_closure(known_day):
+            if sessions[known_day] == 1:
+                warn_known_closure(known_day, "weekly_labels.require_week_end")
+            sessions[known_day] = 0
     if sessions.get(asof) != 1:
         raise ValueError("The requested date is not a confirmed trading session")
     if calendar is not None:
@@ -52,6 +65,7 @@ def annotate_pool(ranked, prices, market_dates, asof):
     """Annotate only the already-ranked names, preserving membership and order."""
     selected = set(ranked.symbol)
     labels = {}
+    market_dates = [d for d in market_dates if not is_known_closure(d)]
     cutoff = market_dates[-5] if len(market_dates) >= 5 else asof
     for symbol, g in prices[prices.symbol.isin(selected)].groupby("symbol"):
         g = g.loc[(g.date <= asof) & (g.volume_shares > 0), ["date", "h", "l", "c"]]

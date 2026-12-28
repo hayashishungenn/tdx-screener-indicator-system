@@ -1,7 +1,9 @@
 import sqlite3
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 import strategy
 from simulate import ex_rights_reference, limit_price, outcome, simulate
@@ -40,6 +42,79 @@ def make_root(tmp, signals):
         (folder / f"{sig}_主板日周双向上非ST_{len(syms)}只.csv").write_text(
             "\n".join(lines) + "\n", encoding="utf-8")
     return root
+
+
+def _weekdays_ending(end, count):
+    days = []
+    cur = date(int(str(end)[:4]), int(str(end)[4:6]), int(str(end)[6:8]))
+    while len(days) < count:
+        if cur.weekday() < 5:
+            days.append(int(cur.strftime("%Y%m%d")))
+        cur -= timedelta(days=1)
+    return sorted(days)
+
+
+def make_full_db(rows, events=(), extra_stock=None, financials=None, capitals=None):
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE trading_calendar(date INTEGER PRIMARY KEY, is_trading INTEGER)")
+    con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER,
+        open_raw INTEGER, high_raw INTEGER, low_raw INTEGER, close_raw INTEGER,
+        open_qfq INTEGER, high_qfq INTEGER, low_qfq INTEGER, close_qfq INTEGER,
+        volume_shares INTEGER, amount_yuan REAL)""")
+    con.execute("""CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT,
+        seq INTEGER, m_factor REAL, c_amount REAL)""")
+    con.execute("CREATE TABLE stocks(symbol TEXT, code TEXT, name TEXT, board TEXT, active_status TEXT)")
+    con.execute("CREATE TABLE share_capital(symbol TEXT, date INTEGER, float_a_shares INTEGER)")
+    con.execute("CREATE TABLE financials(symbol TEXT, report_date INTEGER, avail_date INTEGER, f314 REAL, f242 REAL)")
+    days = sorted({r[1] for r in rows})
+    con.executemany("INSERT INTO trading_calendar VALUES(?,1)", [(d,) for d in days])
+    for sym, d, o, h, l, c in rows:
+        # Deliberately poisoned affine qfq columns: the causal loader must ignore them.
+        con.execute("""INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (sym, d, o, h, l, c, -1, -1, -1, -1, 1000, 100_000_000.0))
+    for ev in events:
+        if len(ev) == 5:
+            sym, d, factor, cash, seq = ev
+        else:
+            sym, d, factor, cash = ev
+            seq = 0
+        con.execute("INSERT INTO adjust_events VALUES(?,?, 'test', ?, ?, ?)",
+                    (sym, d, seq, factor, cash))
+    if extra_stock:
+        con.execute("INSERT INTO stocks VALUES(?,?,?,?,?)", extra_stock)
+    for cap in (capitals or []):
+        con.execute("INSERT INTO share_capital VALUES(?,?,?)", cap)
+    for fin in (financials or []):
+        con.execute("INSERT INTO financials VALUES(?,?,?,?,?)", fin)
+    con.commit()
+    return con
+
+
+def copy_prefix(con, asof):
+    clone = sqlite3.connect(":memory:")
+    clone.executescript("""
+        CREATE TABLE trading_calendar(date INTEGER PRIMARY KEY, is_trading INTEGER);
+        CREATE TABLE daily_prices(symbol TEXT, date INTEGER, open_raw INTEGER, high_raw INTEGER,
+            low_raw INTEGER, close_raw INTEGER, open_qfq INTEGER, high_qfq INTEGER,
+            low_qfq INTEGER, close_qfq INTEGER, volume_shares INTEGER, amount_yuan REAL);
+        CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT, seq INTEGER,
+            m_factor REAL, c_amount REAL);
+    """)
+    clone.executemany("INSERT INTO trading_calendar VALUES(?,1)",
+                      con.execute("SELECT date FROM trading_calendar WHERE date<=? ORDER BY date", (asof,)).fetchall())
+    clone.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                      con.execute("SELECT * FROM daily_prices WHERE date<=? ORDER BY symbol,date", (asof,)).fetchall())
+    clone.executemany("INSERT INTO adjust_events VALUES(?,?,?,?,?,?)",
+                      con.execute("SELECT * FROM adjust_events WHERE date<=? ORDER BY symbol,date,seq", (asof,)).fetchall())
+    clone.commit()
+    return clone
+
+
+class _FakeChan:
+    def analyze(self, bars, tf):
+        n = len(bars)
+        return dict(trend="盘整", active_pos="中枢上方", active_zs=None, bis=[], segs=[], zs=[],
+                    zs_seg=[], bp=[], dif=[0.0] * n, dea=[0.0] * n, hist=[0.0] * n)
 
 
 class StrategyTest(unittest.TestCase):
@@ -88,6 +163,29 @@ class StrategyTest(unittest.TestCase):
         chan['active_pos'] = '中枢下方'
         self.assertFalse(strategy.is_B(d, d, dict(ok=True)))
 
+    def test_limit_runs_detects_first_window_bar(self):
+        prices = [1000] * 182
+        prices[2], prices[3] = 1100, 1210
+        rows = [dict(date=i, cr=p, hr=p) for i, p in enumerate(prices)]
+        self.assertEqual(strategy.limit_runs(rows), [[(2, 10.0), (3, 10.0)]])
+
+    def test_is_B_none_trend(self):
+        d = dict(chan=dict(trend=None, active_pos="中枢上方"))
+        w = dict(chan=dict(trend=None, active_pos="中枢上方"))
+        self.assertTrue(strategy.is_B(d, w, dict(ok=True)))
+
+    def test_latest_holder_parses_1999_f314_and_unknown_sentinels(self):
+        con = sqlite3.connect(":memory:")
+        con.execute("CREATE TABLE financials(symbol TEXT, report_date INTEGER, avail_date INTEGER, f314 REAL, f242 REAL)")
+        con.executemany("INSERT INTO financials VALUES(?,?,?,?,?)", [
+            ("a", 19981231, 19990430, 990428, 70000),
+            ("b", 20251231, 20260430, 991231, 60000),
+            ("c", 20251231, 20260430, 0, 50000),
+        ])
+        self.assertEqual(strategy.latest_holder(con, "a", 19990501)[0], 70000)
+        self.assertEqual(strategy.latest_holder(con, "b", 20260501)[0], 60000)
+        self.assertEqual(strategy.latest_holder(con, "c", 20260501)[0], 50000)
+
     def test_margin_dates(self):
         with tempfile.TemporaryDirectory() as root:
             p = Path(root) / 'snap.csv'
@@ -104,6 +202,70 @@ class StrategyTest(unittest.TestCase):
         self.assertEqual(outcome(p, [1, 2, 3, 4], 0)[:2], ('顺延', 4))
         self.assertEqual(outcome({}, [1], 0)[0], '未买入')
         self.assertEqual(outcome({}, [], 0)[0], '待开盘')
+
+
+class CausalAdjustmentIntegrationTests(unittest.TestCase):
+    def test_simulate_uses_raw_plus_events_and_is_future_dividend_invariant(self):
+        days = [20261218, 20261221, 20261222, 20261223, 20261224, 20261225]
+        rows = [
+            ("sz000001", 20261218, 2000, 2000, 2000, 2000),
+            ("sz000001", 20261221, 2000, 2050, 1980, 2100),
+            ("sz000001", 20261222, 1100, 1150, 1080, 1100),  # 10送10 ex-date
+            ("sz000001", 20261223, 1100, 1150, 1090, 1100),
+            ("sz000001", 20261224, 1110, 1120, 1100, 1110),
+            ("sz000001", 20261225, 1110, 1120, 1100, 1110),
+        ]
+        # The last event is after asof and would make the affine reference negative.
+        events = [("sz000001", 20261222, 2.0, 0.0, 0), ("sz000001", 20261225, 1.0, 50.0, 0)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_root(tmp, {20261218: ["sz000001"]})
+            con = make_full_db(rows, events)
+            got = list(simulate(con, root, 20261224))
+            self.assertEqual(len(got), 2)
+            base = [r for r in got if r["take_profit"] == 0][0]
+            self.assertEqual(base["status"], "到期")
+            self.assertAlmostEqual(base["net_pct"], (2200 / 2000 - 1) * 100 - 0.1, places=9)
+            prefix = copy_prefix(con, 20261224)
+            got_prefix = list(simulate(prefix, root, 20261224))
+            self.assertEqual(got, got_prefix)
+            con.close(); prefix.close()
+
+    def test_candidates_uses_causal_adjustment_and_prefix_invariance(self):
+        end = 20261225
+        days = _weekdays_ending(end, 320)
+        rows = []
+        for i, d in enumerate(days):
+            close = 1000 + (i % 5)
+            rows.append(("sh600000", d, close, close + 5, close - 5, close))
+        future = []
+        for d in _weekdays_ending(20270108, 12)[-5:]:
+            future.append(("sh600000", d, 500, 505, 495, 500))
+        events = [("sh600000", 20261228, 2.0, 50.0, 0)]
+        full = make_full_db(rows + future, events, extra_stock=("sh600000", "600000", "测试", "SH_MAIN", "active"),
+                            capitals=[("sh600000", 20261225, 50_000_000)],
+                            financials=[("sh600000", 20251231, 20260430, 260428.0, 50000.0)])
+        prefix = copy_prefix(full, end)
+        for drop in ("stocks", "share_capital", "financials"):
+            full.execute(f"DELETE FROM {drop}")
+        full.execute("INSERT INTO stocks VALUES('sh600000','600000','测试','SH_MAIN','active')")
+        full.execute("INSERT INTO share_capital VALUES('sh600000',20261225,50000000)")
+        full.execute("INSERT INTO financials VALUES('sh600000',20251231,20260430,260428.0,50000.0)")
+        prefix.execute("CREATE TABLE stocks(symbol TEXT, code TEXT, name TEXT, board TEXT, active_status TEXT)")
+        prefix.execute("CREATE TABLE share_capital(symbol TEXT, date INTEGER, float_a_shares INTEGER)")
+        prefix.execute("CREATE TABLE financials(symbol TEXT, report_date INTEGER, avail_date INTEGER, f314 REAL, f242 REAL)")
+        prefix.execute("INSERT INTO stocks VALUES('sh600000','600000','测试','SH_MAIN','active')")
+        prefix.execute("INSERT INTO share_capital VALUES('sh600000',20261225,50000000)")
+        prefix.execute("INSERT INTO financials VALUES('sh600000',20251231,20260430,260428.0,50000.0)")
+        full.row_factory = sqlite3.Row
+        prefix.row_factory = sqlite3.Row
+        wave = dict(status="impulse_abc", main=dict(up=True, end_date=str(end)))
+        with mock.patch.object(strategy.sw, "strict_wave", return_value=wave):
+            got_full = list(strategy.candidates(full, end, {"sh600000"}, _FakeChan()))
+            got_prefix = list(strategy.candidates(prefix, end, {"sh600000"}, _FakeChan()))
+        self.assertEqual(len(got_full), 1)
+        self.assertEqual(got_full, got_prefix)
+        self.assertAlmostEqual(got_full[0]["close"], 10.04, places=2)
+        full.close(); prefix.close()
 
 
 class SimulationBoundaryTests(unittest.TestCase):
@@ -291,6 +453,40 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertAlmostEqual(base - higher, 0.2)
         _, _, slipped = outcome(p, [1, 2, 3], 0, cost=0.1, slippage=0.01)
         self.assertAlmostEqual(slipped, 100 * (110 * 0.99 / 101 - 1) - 0.1)
+
+    def test_slippage_does_not_raise_take_profit_trigger(self):
+        p = {1: bar(100, 100, 100), 2: bar(105, 110, 109), 3: bar(109, 109, 108)}
+        state, day, net = outcome(p, [1, 2, 3], 10, cost=0.1, slippage=0.01)
+        self.assertEqual((state, day), ("止盈", 2))
+        self.assertAlmostEqual(net, (110 * 0.99 / (100 * 1.01) - 1) * 100 - 0.1)
+
+    def test_nonpositive_entry_is_rejected(self):
+        for open_adj in (0, -1):
+            with self.subTest(open_adj=open_adj):
+                p = {1: bar(open_adj, 100, 100), 2: bar(100, 100, 100), 3: bar(100, 100, 100)}
+                with self.assertRaisesRegex(ValueError, "非正入场价"):
+                    outcome(p, [1, 2, 3], 0)
+
+    def test_st_five_percent_limit_option(self):
+        self.assertEqual(limit_price(1000, True, st=True), 1050)
+        self.assertEqual(limit_price(1000, False, st=True), 950)
+        p = {1: bar(1050, 1050, 1050, oraw=1050, craw=1050, lraw=1050, ref=1000),
+             2: bar(1049, 1050, 1049, oraw=1049, craw=1049, lraw=1049, ref=1000),
+             3: bar(1000, 1000, 950, oraw=1000, craw=950, lraw=950, ref=1000)}
+        self.assertEqual(outcome(p, [1, 2, 3], 0, st=True)[0], "未买入")
+        p[1] = bar(1049, 1050, 1049, oraw=1049, craw=1049, lraw=1049, ref=1000)
+        self.assertEqual(outcome(p, [1, 2, 3], 0, st=True)[0], "待退出")
+        self.assertEqual(outcome(p, [1, 2, 3], 0)[0], "到期")
+
+    def test_buy_slippage_clamped_at_limit_up_after_applying_slippage(self):
+        # Open at 1099 (1 cent below 1100 limit-up) with 1% slippage must clamp entry to 1100, not 1109.99.
+        p = {1: bar(1099, 1100, 1099, oraw=1099, craw=1099, lraw=1099, ref=1000),
+             2: bar(1100, 1100, 1100, oraw=1100, craw=1100, lraw=1100, ref=1099),
+             3: bar(1100, 1100, 1100, oraw=1100, craw=1100, lraw=1100, ref=1100)}
+        state, day, net = outcome(p, [1, 2, 3], 0, cost=0.0, slippage=0.01)
+        self.assertEqual((state, day), ("到期", 3))
+        # Entry clamped at 1100, exit at 1100 * 0.99 = 1089 -> net = (1089/1100 - 1)*100 = -1.0%
+        self.assertAlmostEqual(net, -1.0, places=6)
 
 
 if __name__ == '__main__':

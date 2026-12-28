@@ -2,9 +2,24 @@
 Thumbs.db
 *.log
 
+# Python caches and test caches (never commit __pycache__ / .pyc)
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary run outputs (keep docs/ acceptance evidence tracked)
+.tmp/
+tmp/
+_tmp_*/
+*.tmp
+
+# SQLite side files
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local proprietary data formats
 *.[tT][nN]6
-
 *.baiduyun.*
-

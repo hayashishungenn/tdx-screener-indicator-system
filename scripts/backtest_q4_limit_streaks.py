@@ -17,6 +17,13 @@ END = 20261201
 STRATEGIES = ("V2.3双核", "旧版XG3", "A2主力进场", "趋势突破", "量价确认")
 
 
+def streak_return(adjusted, last, quarter_first):
+    """Return from the close before quarter_first to the run's last close."""
+    if quarter_first <= 0:
+        return np.nan
+    return adjusted[last, 3] / adjusted[quarter_first - 1, 3] - 1
+
+
 def find_streaks(calendar, dates, sealed):
     """Group consecutive market sessions, retaining runs that overlap a quarter."""
     idx = np.flatnonzero(sealed)
@@ -72,6 +79,7 @@ def scan(db, calendar):
         for run, quarter in find_streaks(calendar, dates, sealed):
             first, quarter_first, last = run[0], quarter[0], quarter[-1]
             non_one = int((~one_price[quarter]).sum())
+            run_return = streak_return(adjusted, last, quarter_first)
             rows.append({
                 "year": int(dates[quarter_first] // 10000), "symbol": symbol, "code": code,
                 "name": name, "board": board, "boards": len(quarter),
@@ -80,7 +88,7 @@ def scan(db, calendar):
                 "quarter_first": int(dates[quarter_first]), "last": int(dates[last]),
                 "observed_full_run": len(run),
                 "continues_at_snapshot": bool(dates[run[-1]] == END),
-                "streak_return": adjusted[last, 3] / adjusted[quarter_first - 1, 3] - 1,
+                "streak_return": run_return,
             })
     return pd.DataFrame(rows)
 

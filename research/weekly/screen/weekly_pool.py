@@ -4,10 +4,18 @@ from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 import sqlite3
+import sys
+
+_WEEKLY_DIR = Path(__file__).resolve().parents[1]
+if str(_WEEKLY_DIR) not in sys.path:
+    sys.path.insert(0, str(_WEEKLY_DIR))
 
 import numpy as np
 import pandas as pd
 
+from adjustment import causal_adjust
+from market_calendar import load_trading_days
+from pit import known_financial_date, load_latest_share_capital, parse_f314_date
 from weekly_labels import require_week_end, annotate_pool
 
 
@@ -71,19 +79,49 @@ def weekly_rank(frame):
     return ranked
 
 
+def _adjusted_bars(g, events):
+    """Return causal multiplicative adjusted OHLC (yuan) and raw references."""
+    dates = [int(x) for x in g.date.to_numpy()]
+    closes = g.c_raw.to_numpy(dtype=float) * 100.0
+    highs = (g.h_raw.to_numpy(dtype=float) if "h_raw" in g else g.c_raw.to_numpy(dtype=float)) * 100.0
+    lows = (g.l_raw.to_numpy(dtype=float) if "l_raw" in g else g.c_raw.to_numpy(dtype=float)) * 100.0
+    opens = (g.o_raw.to_numpy(dtype=float) if "o_raw" in g else g.c_raw.to_numpy(dtype=float)) * 100.0
+    adj = causal_adjust(dates, opens, highs, lows, closes, events)
+    return {key: np.asarray(value, dtype=float) / 100.0 for key, value in adj.items()
+            if key in ("open_adj", "high_adj", "low_adj", "close_adj")}
+
+
 def continuous(g, events):
-    # Apply each ex-date to the previous traded close; carry through suspensions.
-    dates = g.date.to_numpy()
-    c = g.c_raw.to_numpy()
-    previous = np.roll(c, 1)
-    for day, factor, cash in events:
-        j = dates.searchsorted(day)
-        if 0 < j < len(c):
-            previous[j] = (previous[j] - cash) / factor
-    if np.any(previous[1:] <= 0):
-        raise ValueError("invalid adjusted previous close")
-    scale = np.cumprod(np.r_[1., c[:-1]/previous[1:]])
-    return c*scale, g.h_raw.to_numpy()*scale
+    # Causal multiplicative adjustment; apply each ex-date to the previous
+    # traded close (cent-rounded reference) and carry through suspensions.
+    adj = _adjusted_bars(g, events)
+    return adj["close_adj"], adj["high_adj"]
+
+
+def intraday_green(close_raw, open_raw):
+    """Same-unit candle direction check (never mix adjusted and raw prices)."""
+    return float(close_raw) > float(open_raw)
+
+
+def oversold_score(c, o_raw, c_raw, volumes, mom, twice, rs, dev):
+    """Pre-registered oversold/strict/twice score components.
+
+    ``green`` must compare raw close with raw open (or adjusted close with
+    adjusted open); mixing ``close_adj`` with ``open_raw`` inflates the score
+    after splits/dividends.  Returns ``(points, turn, lift)``.
+    """
+    c = np.asarray(c, dtype=float)
+    volumes = np.asarray(volumes, dtype=float)
+    last = len(c) - 1
+    green = intraday_green(c_raw[last], o_raw[last])
+    turn = bool(green and c[last] > c[last - 4:last + 1].mean()
+                and c[last - 1] <= c[last - 5:last].mean())
+    lift = bool(green and c[last] > c[last - 1]
+                and volumes[last] >= volumes[last - 4:last + 1].mean())
+    points = (min(30, -2 * mom) + 10 * int(twice)
+              + np.clip(45 - rs, 0, 25) + np.clip(-dev, 0, 15)
+              + 10 * int(turn) + 10 * int(lift))
+    return float(points), turn, lift
 
 
 def quarter(date):
@@ -92,23 +130,26 @@ def quarter(date):
 
 def announcement_date(series):
     """财报公告日 f314（YYMMDD）转 YYYYMMDD；未知、0 与 991231 哨兵返回 NaN。"""
-    v = pd.to_numeric(series, errors="coerce")
-    valid = (v > 0) & (v < 991231)
-    dt = pd.to_datetime((20000000 + v.where(valid, 0).astype(int)).astype(str),
-                        format="%Y%m%d", errors="coerce")
-    return dt.dt.strftime("%Y%m%d").astype(float).where(valid)
+    return pd.Series([float(parsed) if parsed is not None else np.nan
+                      for parsed in (parse_f314_date(v) for v in series)],
+                     index=series.index, dtype=float)
 
 
 def visible_financials(fin, asof, legacy):
-    """按截止日实际可见口径筛选财报；legacy 模式同时要求公告日不晚于截止日。"""
+    """按截止日实际可见口径筛选财报；legacy 模式要求 known 不晚于截止日，
+    非 legacy 模式要求 known 严格早于截止日，之后调用方再取 tail(3)。"""
     fin = fin.sort_values(["symbol", "report_date"]).copy()
-    fin = fin[(fin.avail_date > 0) & (fin.avail_date <= asof)]
+    fin = fin[fin.avail_date > 0].copy()
+    if "f314" not in fin.columns:
+        fin["f314"] = np.nan
     fin["ann"] = announcement_date(fin.f314)
+    fin["known"] = [known_financial_date(avail, ann if pd.notna(ann) else None)
+                    for avail, ann in zip(fin.avail_date, fin.ann)]
+    fin = fin[fin.known.notna()].copy()
     if legacy:
-        known = np.maximum(fin.ann.fillna(0), fin.avail_date)
-        fin = fin[known <= asof].copy()
+        fin = fin[fin.known <= asof].copy()
     else:
-        fin = fin[fin.avail_date < asof].copy()
+        fin = fin[fin.known < asof].copy()
     return fin
 
 
@@ -136,11 +177,10 @@ def scan(con, args):
         else:
             print("margin: unknown for all ChiNext stocks; not used for sorting")
     events = {}
-    if not legacy:
-        for sym, day, m, cash in con.execute(
-            "select symbol,date,m_factor,c_amount from adjust_events where date<=? order by symbol,date,seq", (ASOF,)
-        ):
-            events.setdefault(sym, []).append((day, m, cash))
+    for sym, day, m, cash in con.execute(
+        "select symbol,date,m_factor,c_amount from adjust_events where date<=? order by symbol,date,seq", (ASOF,)
+    ):
+        events.setdefault(sym, []).append((day, m, cash))
     uni = pd.read_sql_query("""
     SELECT s.symbol, s.code, s.name, s.board
     FROM stocks s
@@ -151,8 +191,8 @@ def scan(con, args):
     """, con, params=[board, board])
     print("universe", board, len(uni))
 
-    cal = pd.read_sql_query(f"SELECT date FROM trading_calendar WHERE date<={ASOF} AND is_trading=1 ORDER BY date DESC LIMIT 300", con)
-    dates = sorted(cal["date"].tolist())
+    trading_days = load_trading_days(con, end=ASOF, context="weekly_pool.scan")[-300:]
+    dates = sorted(int(x) for x in trading_days)
     d0, d1 = dates[0], dates[-1]
     print("window", d0, d1, len(dates))
 
@@ -165,8 +205,8 @@ def scan(con, args):
             b = syms[i:i+batch]
             ph = ",".join(["?"]*len(b))
             q = f"""SELECT symbol, date, open_raw/100.0 AS o_raw, high_raw/100.0 AS h_raw, low_raw/100.0 AS l_raw, close_raw/100.0 AS c_raw,
-               open_qfq/100.0 AS o, high_qfq/100.0 AS h, low_qfq/100.0 AS l, close_qfq/100.0 AS c,
-               amount_yuan, volume_shares FROM daily_prices WHERE date BETWEEN ? AND ? AND symbol IN ({ph}) ORDER BY symbol,date"""
+               amount_yuan, volume_shares FROM daily_prices WHERE date BETWEEN ? AND ? AND symbol IN ({ph})
+               AND volume_shares>0 ORDER BY symbol,date"""
             out.append(pd.read_sql_query(q, con, params=[d0, d1]+b))
         return pd.concat(out, ignore_index=True)
 
@@ -177,15 +217,24 @@ def scan(con, args):
     px = load_prices(syms, d0, d1) if legacy else None
 
 
-    cap = pd.read_sql_query(f"SELECT symbol, float_a_shares, total_shares, date FROM share_capital WHERE date<={ASOF}", con)
-    cap = cap.sort_values(["symbol","date"]).groupby("symbol").tail(1).set_index("symbol")
+    cap_map = load_latest_share_capital(con, ASOF)
+    cap = pd.DataFrame([
+        dict(symbol=symbol, float_a_shares=row["float_a_shares"],
+             total_shares=row["total_shares"], date=row["date"])
+        for symbol, row in cap_map.items()
+    ])
+    if len(cap):
+        cap = cap.set_index("symbol")
+    else:
+        cap = pd.DataFrame(columns=["float_a_shares", "total_shares", "date"]).set_axis([])
     print("cap symbols", len(cap))
 
     fin = pd.read_sql_query(f"SELECT symbol, report_date, avail_date, f242, f314 FROM financials WHERE avail_date<={ASOF} AND f242 IS NOT NULL AND f242>0", con)
     fin = dict(tuple(visible_financials(fin, ASOF, legacy).groupby("symbol")))
 
     def rsi_wilder(c, n=14):
-        d = pd.Series(c).diff()
+        c = np.asarray(c, dtype=float)
+        d = pd.Series(np.diff(c, prepend=c[0]))
         up = d.clip(lower=0); dn = -d.clip(upper=0)
         au = up.ewm(alpha=1/n, adjust=False).mean()
         ad = dn.ewm(alpha=1/n, adjust=False).mean()
@@ -225,12 +274,13 @@ def scan(con, args):
         if g["date"].iloc[-1] != ASOF:
             continue
         c_raw = g["c_raw"].values; h_raw = g["h_raw"].values; l_raw = g["l_raw"].values
-        c = g["c"].values; h = g["h"].values
-        if not legacy:
-            c,h = continuous(g,events.get(sym,[]))
+        o_raw = g["o_raw"].values
+        adj = _adjusted_bars(g, events.get(sym, []))
+        c = adj["close_adj"]; h = adj["high_adj"]; l = adj["low_adj"]
         amt = g["amount_yuan"].values
         last = len(g)-1
         price = float(c_raw[last])
+        adj_price = float(c[last])
         if legacy and (price<3 or g.volume_shares.iloc[-1]<=0): continue
         ma5 = pd.Series(c).rolling(5).mean().values
         ma10 = pd.Series(c).rolling(10).mean().values
@@ -259,27 +309,21 @@ def scan(con, args):
         if circ_mv > CIRC_MAX:
             continue
         vol_ratio = float(amt[last]/avg20_amt) if avg20_amt > 0 else 1.0
-        dist_ma20 = (price/float(ma20[last])-1)*100
-        prev_c = float(c_raw[last-1])
-        day_pct = (price/prev_c-1)*100
+        dist_ma20 = (adj_price/float(ma20[last])-1)*100
+        day_pct = (c[last]/c[last-1]-1)*100
         stale = (amt[last] >= 1.5*avg20_amt) and (day_pct < 3.0)
-        up_shadow = (h_raw[last-19:last+1]/c_raw[last-19:last+1]-1)*100
+        up_shadow = (h[last-19:last+1]/c[last-19:last+1]-1)*100
         n_pullback = int(np.sum(up_shadow >= 4.0))
         if not legacy:
             dev = 100*(c[-1]/np.mean(c[-20:])-1)
-            delta = pd.Series(np.diff(c,prepend=c[0]))
-            gain = delta.clip(lower=0).ewm(alpha=1/14,adjust=False).mean().iloc[-1]
-            move = delta.abs().ewm(alpha=1/14,adjust=False).mean().iloc[-1]
-            rs = 100*gain/move if move>0 else 50
+            rs = float(rsi)
             if rs>35 and dev>-8:
                 continue
             if args.mode=="strict" and (stale or n_pullback>=2):
                 continue
             mom = 100*(f.f242.iloc[-1]/f.f242.iloc[-2]-1)
-            green = price>g.o_raw.iloc[-1]
-            turn = green and c[-1]>c[-5:].mean() and c[-2]<=c[-6:-1].mean()
-            lift = green and c[-1]>c[-2] and g.volume_shares.iloc[-1]>=g.volume_shares.tail(5).mean()
-            points = min(30,-2*mom)+10*twice+np.clip(45-rs,0,25)+np.clip(-dev,0,15)+10*int(turn)+10*int(lift)
+            points, turn, lift = oversold_score(
+                c, o_raw, c_raw, g.volume_shares.values, mom, twice, rs, dev)
             rows.append(dict(symbol=sym, name=lookup.at[sym,"name"], total=points, dist_high=round(dist_high,1),
                              holder_mom=mom, twice=twice, rsi=rs, dist_ma20=dev, stale=stale, n_pullback=n_pullback))
             continue
@@ -289,14 +333,14 @@ def scan(con, args):
         spread = (max(m5,m10,m20)-min(m5,m10,m20))/min(m5,m10,m20)*100 if min(m5,m10,m20) > 0 else 99
         if spread <= 8:
             forms.append("均线粘合")
-        recent_low = float(np.min(g["l"].values[last-9:last+1]))
-        if (abs(recent_low-m20)/m20*100 <= 3.0) and (price >= m20*0.98) and (abs(dist_ma20) <= 15):
+        recent_low = float(np.min(l[last-9:last+1]))
+        if (abs(recent_low-m20)/m20*100 <= 3.0) and (adj_price >= m20*0.98) and (abs(dist_ma20) <= 15):
             forms.append("回踩20日线")
         m20_prior = float(ma20[last-1])
-        if (m5>m10>m20) and (m20>m20_prior) and (price>m60) and ((price/m60-1)*100 <= 30):
+        if (m5>m10>m20) and (m20>m20_prior) and (adj_price>m60) and ((adj_price/m60-1)*100 <= 30):
             forms.append("老鸭头")
         tech = 0
-        tech += 8 if price > m20 else 3
+        tech += 8 if adj_price > m20 else 3
         tech += 4 if m5 > m10 else 1
         tech += 3 if m10 > m20 else 0
         if -5 <= dist_ma20 <= 10:
@@ -372,7 +416,7 @@ def scan(con, args):
         bonus = min(bonus, 10)
         total = tech + bot + holder_score + bonus
         rows.append(dict(symbol=sym, code=lookup.loc[sym, "code"], name=lookup.loc[sym, "name"],
-            price=round(price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=dist_high,
+            price=round(adj_price, 2), ma20=round(float(ma20[last]), 2), dist_ma20=round(dist_ma20, 1), dist_high=dist_high,
             rise20=round(rise20, 1), rsi=round(float(rsi), 1), vol_ratio=round(vol_ratio, 2), avg20_yi=round(avg20_amt/1e8, 2),
             tier=tier, supplement=tier > 0, stale=stale, margin_date=margin_date, margin=(sym in margin_codes if margin_codes is not None else None),
             float_yuan=circ_mv, circ_yi=round(circ_mv/1e8, 1), tech=tech, bottom=bot, holder=holder_score, bonus=bonus, total=total,
@@ -383,7 +427,14 @@ def scan(con, args):
 
     if legacy:
         result = weekly_rank(pd.DataFrame(rows).assign(date=ASOF, board=board))
-        return annotate_pool(result, px, dates, ASOF)
+        adj_px = px[px.symbol.isin(set(result.symbol))].copy()
+        for sym, g in adj_px.groupby("symbol"):
+            ordered = g.sort_values("date")
+            adj = _adjusted_bars(ordered, events.get(sym, []))
+            adj_px.loc[ordered.index, "h"] = adj["high_adj"]
+            adj_px.loc[ordered.index, "l"] = adj["low_adj"]
+            adj_px.loc[ordered.index, "c"] = adj["close_adj"]
+        return annotate_pool(result, adj_px, dates, ASOF)
     if not rows:
         return pd.DataFrame(columns=["date", "symbol", "name", "total", "dist_high"])
     df = pd.DataFrame(rows)

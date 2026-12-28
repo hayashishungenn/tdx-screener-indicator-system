@@ -1,20 +1,28 @@
 """固定样本三日模拟真实性对照（只读实际库，输出本地 CSV/Markdown）。
 
-样本一：XG3 主板 20261218 名单，信号日 20261218，持有期 20261221 至 20261224。
-样本二：旧版周池历史固定 50 名单（51 周，2025-12-19 至 2026-12-11），用于补充
-执行边界覆盖与互不重叠的前后半段对照。两个样本均不重新选股、不覆盖既有结果。
+样本一：由输入 XG3 名单目录与 ``--asof`` 动态推导信号日、次一交易日入场
+日、第三日与截断序列。样本二：旧版周池历史固定 50 名单（51 周，2025-12-19
+至 2026-12-11），用于补充执行边界覆盖与互不重叠的前后半段对照。两个样本
+均不重新选股、不覆盖既有结果。
 """
 import argparse
 import csv
 import json
 import sqlite3
+import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
 
+_WEEKLY_DIR = Path(__file__).resolve().parents[2]
+if str(_WEEKLY_DIR) not in sys.path:
+    sys.path.insert(0, str(_WEEKLY_DIR))
+
 import numpy as np
 import pandas as pd
 
+from adjustment import causal_adjust
+from market_calendar import load_trading_days
 import simulate
 
 TP_LIST = (0, 10)
@@ -23,7 +31,9 @@ TEST_START = 20260618
 
 
 def connect_ro(path):
-    return sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+    con = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+    con.execute("PRAGMA query_only=ON")
+    return con
 
 
 def load_legacy_lists(path):
@@ -51,9 +61,40 @@ def collect_quotes(db, lists, asof):
             for sig, syms in lists}
 
 
+def signal_close_adjusted(db, symbol, signal, asof):
+    """Signal-day close converted through the same causal_adjust as quotes.
+
+    The signal day is the first bar of the adjustment window (scale 1.0), so
+    this returns the signal close in the exact same causal-adjusted basis as
+    ``simulate.load_quotes`` entry bars.  An ex-rights event on the entry day
+    therefore cannot create a spurious split-sized overnight gap.
+    """
+    rows = db.execute(
+        """SELECT date,open_raw,high_raw,low_raw,close_raw,volume_shares
+           FROM daily_prices WHERE symbol=? AND date BETWEEN ? AND ? AND volume_shares>0
+           ORDER BY date""", (symbol, signal, asof)).fetchall()
+    if not rows or rows[0][0] != signal:
+        raise ValueError(f"{symbol} 缺少信号日 {signal} 收盘价")
+    try:
+        events = db.execute(
+            """SELECT date,m_factor,c_amount FROM adjust_events
+               WHERE symbol=? AND date>? AND date<=? ORDER BY date,seq""",
+            (symbol, signal, asof)).fetchall()
+    except sqlite3.OperationalError as exc:
+        if "no such table" in str(exc):
+            raise ValueError("缺少 adjust_events 表，无法计算因果复权信号日收盘") from exc
+        raise
+    adj = causal_adjust(
+        [r[0] for r in rows],
+        [r[1] for r in rows], [r[2] for r in rows],
+        [r[3] for r in rows], [r[4] for r in rows],
+        [tuple(e) for e in events],
+    )
+    return float(adj["close_adj"][0])
+
+
 def calendar_upto(db, asof):
-    return [d for d, in db.execute(
-        "SELECT date FROM trading_calendar WHERE is_trading=1 AND date<=? ORDER BY date", (asof,))]
+    return load_trading_days(db, end=asof, context="backtest_truthfulness.calendar_upto")
 
 
 def run_cached(quotes, calendar, lists, asof, *, cost=0.1, slippage=0.0, legacy_limits=False):
@@ -105,6 +146,15 @@ def annotate_reasons(df, quotes, calendar, asof):
     return df.assign(reason=[one(r) for r in df.itertuples()])
 
 
+def _exit_value(value):
+    if value is None:
+        return None
+    text = str(value).strip()
+    if text in ("", "nan", "None"):
+        return None
+    return int(value)
+
+
 def batch_table(df):
     rows = []
     for (signal, tp), g in df.groupby(["signal", "take_profit"], sort=True):
@@ -112,7 +162,8 @@ def batch_table(df):
         pending = bool(g.status.str.startswith("待").any())
         net_full = float(g.batch_net_pct.dropna().iloc[0]) if g.batch_net_pct.notna().any() else None
         net_tradable = float(g.net_pct.mean()) if filled else None
-        exits = [int(x) for x in g.exit if x]
+        exits = [_exit_value(x) for x in g.exit]
+        exits = [x for x in exits if x is not None]
         rows.append(dict(
             signal=int(signal), take_profit=int(tp), included=int(g.included.iloc[0]),
             pending=pending, n_symbols=int(len(g)), filled=filled, unfilled=int(len(g) - filled),
@@ -145,8 +196,10 @@ def nav_series(df, quotes, calendar, start, end, tp):
         days = calendar[pos + 1:]
         if not days:
             continue
-        exits = [int(x) for x in g.exit if x]
-        exit_max = max(exits) if exits else end
+        pending = g["status"].astype(str).str.startswith("待").any()
+        exits = [_exit_value(x) for x in g.exit]
+        exits = [x for x in exits if x is not None]
+        exit_max = end if pending or not exits else max(exits)
         batches.append((int(signal), g, days, days[0], exit_max))
     nav = {}
     base = 1.0
@@ -176,7 +229,8 @@ def nav_series(df, quotes, calendar, start, end, tp):
                     if r.status == "未买入" or not r.entry:
                         vals.append(1.0)
                         continue
-                    if r.exit and d >= int(r.exit):
+                    exit_value = _exit_value(r.exit)
+                    if exit_value is not None and d >= exit_value:
                         vals.append(1.0 + (r.net_pct or 0) / 100)
                         continue
                     q = quotes[signal][r.symbol]
@@ -200,25 +254,124 @@ def describe_counts(values):
 
 
 def truncate_db(full, symbols, asof, path):
+    """Create a raw-price-only prefix database to verify causal adjustment.
+
+    Only raw OHLC and ``adjust_events`` up to ``asof`` are copied.  No stored
+    ``*_qfq`` column is included, so a match proves the replay uses raw prices
+    plus corporate actions and is invariant to later dividends/splits.
+    """
     con = sqlite3.connect(path)
     con.execute("CREATE TABLE trading_calendar(date INTEGER PRIMARY KEY, is_trading INTEGER)")
     con.executemany("INSERT INTO trading_calendar VALUES(?,1)",
                     full.execute("SELECT date FROM trading_calendar WHERE is_trading=1 AND date<=? ORDER BY date", (asof,)).fetchall())
-    con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER, open_qfq INTEGER,
-        high_qfq INTEGER, close_qfq INTEGER, open_raw INTEGER, close_raw INTEGER,
-        low_raw INTEGER, volume_shares INTEGER, low_qfq INTEGER)""")
+    con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER,
+        open_raw INTEGER, high_raw INTEGER, low_raw INTEGER, close_raw INTEGER,
+        volume_shares INTEGER)""")
     con.execute("""CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT,
         seq INTEGER, m_factor REAL, c_amount REAL)""")
     for sym in symbols:
-        rows = full.execute("""SELECT date,open_qfq,high_qfq,close_qfq,open_raw,close_raw,low_raw,volume_shares,low_qfq
+        rows = full.execute("""SELECT date,open_raw,high_raw,low_raw,close_raw,volume_shares
             FROM daily_prices WHERE symbol=? AND date<=? ORDER BY date""", (sym, asof)).fetchall()
-        con.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?,?)",
+        con.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?)",
                         [(sym,) + tuple(r) for r in rows])
         events = full.execute("""SELECT symbol,date,source,seq,m_factor,c_amount
             FROM adjust_events WHERE symbol=? AND date<=? ORDER BY date,seq""", (sym, asof)).fetchall()
         con.executemany("INSERT INTO adjust_events VALUES(?,?,?,?,?,?)", events)
     con.commit()
     return con
+
+
+def execution_alignment_rows(xg3_df, xg3_symbols, quotes, xg3_signal, xg3_days, sig_closes):
+    """Signal-date vs executable-return alignment, safe to suspended bars.
+
+    Missing entry bars skip the symbol for entry-based metrics; missing day-2
+    or day-3 bars skip only the affected metrics and are counted explicitly.
+    Notes never include raw stock codes.
+    """
+    entry_day, day2, exit_day = xg3_days[0], xg3_days[1], xg3_days[2]
+    gaps, rets, sig_holds, entry_close_rets, highs, lows = [], [], [], [], [], []
+    missing_entry = missing_day2 = missing_exit = 0
+    for sym in xg3_symbols:
+        bars = quotes[sym]
+        # R3-FIX-9: sig_closes must already be in the same causal-adjusted
+        # basis as bars[entry_day][0] (see signal_close_adjusted()).
+        sig_close = sig_closes[sym]
+        if entry_day not in bars:
+            missing_entry += 1
+            continue
+        entry_open = bars[entry_day][0]
+        gaps.append(entry_open / sig_close - 1)
+        if exit_day in bars:
+            exit_close = bars[exit_day][2]
+            rets.append(exit_close / entry_open - 1)
+            sig_holds.append(exit_close / sig_close - 1)
+            entry_close_rets.append(exit_close / bars[entry_day][2] - 1)
+        else:
+            missing_exit += 1
+        observed = [bars[d] for d in (day2, exit_day) if d in bars]
+        if day2 not in bars:
+            missing_day2 += 1
+        if observed:
+            highs.append(max(b[1] for b in observed) / entry_open - 1)
+            lows.append(min(b[7] for b in observed) / entry_open - 1)
+
+    def pct(x):
+        return round(float(np.asarray(x).mean() * 100), 4) if len(x) else None
+
+    def median_pct(x):
+        return round(float(np.median(x) * 100), 4) if len(x) else None
+
+    def fmt_pct(value):
+        return "" if value is None else f"{value:.4f}"
+
+    tp_count = int(((xg3_df.take_profit == 10) & (xg3_df.status == "止盈")).sum())
+    base_rows = xg3_df[xg3_df.take_profit == 0]
+    unfilled_count = int((base_rows.status == "未买入").sum())
+    suspended_count = int((base_rows.reason == "停牌/无行情").sum())
+    exec_rows = [
+        ("signal_date", str(xg3_signal), "信号日收盘形成名单"),
+        ("entry_date", str(entry_day), "次一交易日开盘买入"),
+        ("exit_date", str(exit_day), "第 3 日收盘退出"),
+        ("observed_symbols", str(len(gaps)), f"可观测入场样本；入场日停牌/缺失 {missing_entry} 只"),
+        ("missing_exit_day2", str(missing_day2), "第 2 日停牌/缺失笔数（安全跳过）"),
+        ("missing_exit_day3", str(missing_exit), "第 3 日停牌/缺失笔数（安全跳过）"),
+        ("overnight_gap_mean_pct", fmt_pct(pct(gaps)), "入场开盘相对信号日收盘(同口径因果复权)"),
+        ("overnight_gap_median_pct", fmt_pct(median_pct(gaps)), ""),
+        ("overnight_gap_positive", str(int((np.asarray(gaps) > 0).sum())) if gaps else "0",
+         f"共 {len(gaps)} 只可观测"),
+        ("overnight_gap_min_pct", fmt_pct(round(float(np.min(gaps) * 100), 4) if gaps else None), ""),
+        ("overnight_gap_max_pct", fmt_pct(round(float(np.max(gaps) * 100), 4) if gaps else None), ""),
+        ("entry_to_exit_gross_mean_pct", fmt_pct(pct(rets)), "开盘买入至第 3 日收盘"),
+        ("entry_to_exit_net_mean_pct", fmt_pct(None if pct(rets) is None else round(pct(rets) - 0.1, 4)),
+         "扣 0.10 个百分点"),
+        ("signal_close_to_exit_gross_mean_pct", fmt_pct(pct(sig_holds)), "假设信号日收盘买入的对照"),
+        ("signal_close_to_exit_net_mean_pct",
+         fmt_pct(None if pct(sig_holds) is None else round(pct(sig_holds) - 0.1, 4)),
+         "扣 0.10 个百分点"),
+        ("entry_close_to_exit_gross_mean_pct", fmt_pct(pct(entry_close_rets)), "入场日收盘至退出日收盘"),
+        ("max_high_excursion_mean_pct", fmt_pct(pct(highs)), "第 2、3 日可观测最高价相对入场开盘"),
+        ("max_high_excursion_max_pct",
+         fmt_pct(round(float(np.max(highs) * 100), 4) if highs else None),
+         "最高单只（已脱敏，不输出代码）"),
+        ("max_low_excursion_mean_pct", fmt_pct(pct(lows)), "第 2、3 日可观测最低价相对入场开盘（前复权）"),
+        ("max_low_excursion_min_pct",
+         fmt_pct(round(float(np.min(lows) * 100), 4) if lows else None), ""),
+        ("take_profit_triggers", str(tp_count), "止盈组第 2、3 日触及 +10% 笔数"),
+        ("unfilled", str(unfilled_count), "基准组未买入笔数（停牌或开盘涨停）"),
+        ("suspended", str(suspended_count), "基准组入场日停牌/无行情笔数"),
+    ]
+    return exec_rows, dict(observed=len(gaps), missing_entry=missing_entry,
+                           missing_day2=missing_day2, missing_exit=missing_exit)
+
+
+def split_nav_end(sub, end, asof):
+    """Evaluation end for a split, extending to asof while any position is pending."""
+    if end is not None:
+        return end
+    fixed = sub[sub.included == 1]
+    pending_any = bool(len(fixed) and fixed["status"].astype(str).str.startswith("待").any())
+    exits = [x for x in (_exit_value(v) for v in fixed.exit) if x is not None]
+    return asof if pending_any else (max(exits) if exits else asof)
 
 
 def main():
@@ -236,10 +389,20 @@ def main():
 
     xg3_lists = simulate.lists_from_root(args.xg3_root, asof)
     legacy_lists = load_legacy_lists(args.legacy_archive)
-    if len(xg3_lists) != 1 or xg3_lists[0][0] != 20261218 or len(xg3_lists[0][1]) != 50:
-        raise ValueError("XG3 固定样本应为 20261218 的 50 只名单")
+    if len(xg3_lists) != 1:
+        raise ValueError("XG3 样本应为单期名单")
+    xg3_signal, xg3_symbols = xg3_lists[0]
+    if not 0 < len(xg3_symbols) <= 50 or len(set(xg3_symbols)) != len(xg3_symbols):
+        raise ValueError("XG3 样品名单数量或唯一性异常")
+    if xg3_signal not in calendar:
+        raise ValueError(f"XG3 信号日 {xg3_signal} 不是交易日")
+    if not calendar or calendar[-1] != asof:
+        raise ValueError(f"截止日 {asof} 不是交易日")
     if len(legacy_lists) != 51:
         raise ValueError("旧版固定样本应为 51 周")
+    xg3_label = f"xg3_{xg3_signal}"
+    legacy_label = "legacy_51w"
+    legacy_start = min(signal for signal, _ in legacy_lists)
     legacy_meta = load_legacy_meta(args.legacy_archive)
 
     xg3_quotes = collect_quotes(db, xg3_lists, asof)
@@ -254,10 +417,10 @@ def main():
             raise AssertionError(f"{name} 缓存复算与 simulate 不一致")
 
     xg3_df = pd.DataFrame(run_cached(xg3_quotes, calendar, xg3_lists, asof, **base_cfg))
-    xg3_df["sample"] = "xg3_20261218"
+    xg3_df["sample"] = xg3_label
     xg3_df["split"] = "holdout"
     legacy_df = pd.DataFrame(run_cached(legacy_quotes, calendar, legacy_lists, asof, **base_cfg))
-    legacy_df["sample"] = "legacy_51w"
+    legacy_df["sample"] = legacy_label
     legacy_df["split"] = [split_of(int(x)) for x in legacy_df.signal]
     xg3_df = annotate_reasons(xg3_df, xg3_quotes, calendar, asof)
     legacy_df = annotate_reasons(legacy_df, legacy_quotes, calendar, asof)
@@ -268,8 +431,8 @@ def main():
 
     # 批次表与状态分布（基线）
     batch_frames = []
-    for label, df in (("xg3_20261218", xg3_df), ("legacy_51w", legacy_df)):
-        for split, g in (df.groupby("split") if label == "legacy_51w" else [("holdout", df)]):
+    for label, df in ((xg3_label, xg3_df), (legacy_label, legacy_df)):
+        for split, g in (df.groupby("split") if label == legacy_label else [("holdout", df)]):
             bt = batch_table(g)
             for row in bt:
                 row["sample"] = label
@@ -286,7 +449,7 @@ def main():
     per_batch.to_csv(args.out / "per_batch.csv", index=False)
 
     dist_rows = []
-    for label, df in (("xg3_20261218", xg3_df), ("legacy_51w", legacy_df)):
+    for label, df in ((xg3_label, xg3_df), (legacy_label, legacy_df)):
         for (split, tp, status, reason), g in df.groupby(["split", "take_profit", "status", "reason"]):
             dist_rows.append(dict(sample=label, split=split, take_profit=int(tp), status=status,
                                   reason=reason, count=len(g)))
@@ -301,16 +464,16 @@ def main():
     for kind, name, extra in configs:
         kwargs = {**base_cfg, **extra}
         runs = {
-            "xg3_20261218": ("holdout", pd.DataFrame(run_cached(xg3_quotes, calendar, xg3_lists, asof, **kwargs))),
+            xg3_label: ("holdout", pd.DataFrame(run_cached(xg3_quotes, calendar, xg3_lists, asof, **kwargs))),
             "legacy_51w_all": ("all", pd.DataFrame(run_cached(legacy_quotes, calendar, legacy_lists, asof, **kwargs))),
         }
         legacy_full = runs["legacy_51w_all"][1].assign(
             split=[split_of(int(x)) for x in runs["legacy_51w_all"][1].signal])
         for sample, split, df in (
-            ("xg3_20261218", "holdout", runs["xg3_20261218"][1]),
-            ("legacy_51w", "train", legacy_full[legacy_full.split == "train"]),
-            ("legacy_51w", "test", legacy_full[legacy_full.split == "test"]),
-            ("legacy_51w", "all", legacy_full),
+            (xg3_label, "holdout", runs[xg3_label][1]),
+            (legacy_label, "train", legacy_full[legacy_full.split == "train"]),
+            (legacy_label, "test", legacy_full[legacy_full.split == "test"]),
+            (legacy_label, "all", legacy_full),
         ):
             for tp in TP_LIST:
                 g = df[df.take_profit == tp]
@@ -340,19 +503,16 @@ def main():
     nav_rows = []
     nav_map = {}
     for label, df, quotes, splits in (
-        ("xg3_20261218", xg3_df, xg3_quotes, [("holdout", 20261218, asof)]),
-        ("legacy_51w", legacy_df, legacy_quotes, [("train", 20251219, None),
+        (xg3_label, xg3_df, xg3_quotes, [("holdout", xg3_signal, asof)]),
+        (legacy_label, legacy_df, legacy_quotes, [("train", legacy_start, None),
                                                    ("test", TEST_START, asof),
-                                                   ("all", 20251219, asof)]),
+                                                   ("all", legacy_start, asof)]),
     ):
         for split, start, end in splits:
             sub = df if split == "all" else df[df.split == split]
             if not len(sub):
                 continue
-            split_end = end
-            if split_end is None:
-                exits = [int(x) for x in sub[sub.included == 1].exit if x]
-                split_end = max(exits) if exits else asof
+            split_end = split_nav_end(sub, end, asof)
             for tp in TP_LIST:
                 s = nav_series(sub, quotes, calendar, start, split_end, tp)
                 nav_map[(label, split, tp)] = s
@@ -362,8 +522,8 @@ def main():
     pd.DataFrame(nav_rows).to_csv(args.out / "daily_nav.csv", index=False)
 
     risk_rows = []
-    for label, df in (("xg3_20261218", xg3_df), ("legacy_51w", legacy_df)):
-        splits = ["holdout"] if label == "xg3_20261218" else ["train", "test", "all"]
+    for label, df in ((xg3_label, xg3_df), (legacy_label, legacy_df)):
+        splits = ["holdout"] if label == xg3_label else ["train", "test", "all"]
         for split in splits:
             sub = df if split == "all" else df[df.split == split]
             for tp in TP_LIST:
@@ -393,13 +553,15 @@ def main():
     risk = pd.DataFrame(risk_rows)
     risk.to_csv(args.out / "risk_metrics.csv", index=False)
 
-    # 截断不变性与待处理状态（XG3 固定样本）
-    symbols = xg3_lists[0][1]
+    # 截断不变性与待处理状态（XG3 固定样本，动态截断序列）
+    xg3_pos = calendar.index(xg3_signal)
+    xg3_days = calendar[xg3_pos + 1:]
+    cut_days = [xg3_signal] + xg3_days
     trunc_rows = []
     with tempfile.TemporaryDirectory() as tmp:
-        for cut in (20261218, 20261221, 20261222, 20261223, 20261224):
+        for cut in cut_days:
             full_rows = list(simulate.simulate_lists(db, xg3_lists, cut, **base_cfg))
-            tcon = truncate_db(db, symbols, cut, str(Path(tmp) / f"t{cut}.db"))
+            tcon = truncate_db(db, xg3_symbols, cut, str(Path(tmp) / f"t{cut}.db"))
             try:
                 trunc_rows_raw = list(simulate.simulate_lists(tcon, xg3_lists, cut, **base_cfg))
             finally:
@@ -410,12 +572,12 @@ def main():
                 g = df[df.take_profit == tp]
                 pending = bool(g.status.str.startswith("待").any())
                 mtm = None
-                days = [d for d in calendar if d > 20261218]
-                if pending and cut >= days[0]:
+                days = xg3_days
+                if pending and days and cut >= days[0]:
                     entry = days[0]
                     ratios = []
-                    for sym in symbols:
-                        q = xg3_quotes[20261218][sym]
+                    for sym in xg3_symbols:
+                        q = xg3_quotes[xg3_signal][sym]
                         if entry in q and cut in q:
                             ratios.append(q[cut][2] / q[entry][0] - 1)
                     mtm = float(np.mean(ratios) * 100) if ratios else None
@@ -426,56 +588,13 @@ def main():
                     pending_mtm_pct=mtm, truncation_match=match))
     pd.DataFrame(trunc_rows).to_csv(args.out / "asof_truncation.csv", index=False)
 
-    # XG3 信号日与成交假设分离
-    q = xg3_quotes[20261218]
-    entry_day, exit_day = 20261221, 20261223
-    sig_closes = {s: db.execute(
-        "SELECT close_qfq FROM daily_prices WHERE symbol=? AND date=20261218", (s,)).fetchone()[0]
-        for s in symbols}
-    gaps, rets, sig_holds, entry_close_rets, highs, lows = [], [], [], [], [], []
-    for sym in symbols:
-        bars = q[sym]
-        sig_close = sig_closes[sym]
-        entry_open = bars[entry_day][0]
-        exit_close = bars[exit_day][2]
-        gaps.append(entry_open / sig_close - 1)
-        rets.append(exit_close / entry_open - 1)
-        sig_holds.append(exit_close / sig_close - 1)
-        entry_close_rets.append(exit_close / bars[entry_day][2] - 1)
-        highs.append(max(bars[d][1] for d in (20261222, 20261223)) / entry_open - 1)
-        lows.append(min(bars[d][7] for d in (20261222, 20261223)) / entry_open - 1)
-
-    def pct(x):
-        return round(float(np.asarray(x).mean() * 100), 4)
-
-    high_sym = symbols[int(np.argmax(highs))]
-    tp_count = int(((xg3_df.take_profit == 10) & (xg3_df.status == "止盈")).sum())
-    base_rows = xg3_df[xg3_df.take_profit == 0]
-    unfilled_count = int((base_rows.status == "未买入").sum())
-    suspended_count = int((base_rows.reason == "停牌/无行情").sum())
-    exec_rows = [
-        ("signal_date", "20261218", "信号日收盘形成名单"),
-        ("entry_date", "20261221", "次一交易日开盘买入"),
-        ("exit_date", "20261223", "第 3 日收盘退出"),
-        ("overnight_gap_mean_pct", f"{pct(gaps):.4f}", "入场开盘相对信号日收盘"),
-        ("overnight_gap_median_pct", f"{float(np.median(gaps) * 100):.4f}", ""),
-        ("overnight_gap_positive", str(int((np.asarray(gaps) > 0).sum())), "共 50 只"),
-        ("overnight_gap_min_pct", f"{float(np.min(gaps) * 100):.4f}", ""),
-        ("overnight_gap_max_pct", f"{float(np.max(gaps) * 100):.4f}", ""),
-        ("entry_to_exit_gross_mean_pct", f"{pct(rets):.4f}", "开盘买入至第 3 日收盘"),
-        ("entry_to_exit_net_mean_pct", f"{pct(rets) - 0.1:.4f}", "扣 0.10 个百分点"),
-        ("signal_close_to_exit_gross_mean_pct", f"{pct(sig_holds):.4f}", "假设信号日收盘买入的对照"),
-        ("signal_close_to_exit_net_mean_pct", f"{pct(sig_holds) - 0.1:.4f}", "扣 0.10 个百分点"),
-        ("entry_close_to_exit_gross_mean_pct", f"{pct(entry_close_rets):.4f}", "入场日收盘至退出日收盘"),
-        ("max_high_excursion_mean_pct", f"{pct(highs):.4f}", "第 2、3 日最高价相对入场开盘"),
-        ("max_high_excursion_max_pct", f"{float(np.max(highs) * 100):.4f}",
-         f"最高 {high_sym} {float(np.max(highs) * 100):.2f}%"),
-        ("max_low_excursion_mean_pct", f"{pct(lows):.4f}", "第 2、3 日最低价相对入场开盘（前复权）"),
-        ("max_low_excursion_min_pct", f"{float(np.min(lows) * 100):.4f}", ""),
-        ("take_profit_triggers", str(tp_count), "止盈组第 2、3 日触及 +10% 笔数"),
-        ("unfilled", str(unfilled_count), "基准组未买入笔数（停牌或开盘涨停）"),
-        ("suspended", str(suspended_count), "基准组入场日停牌/无行情笔数"),
-    ]
+    # XG3 信号日与成交假设分离（日期全部由输入名单与交易日历动态推导）
+    if len(xg3_days) < 3:
+        raise ValueError("XG3 样本不足三个交易日，无法计算执行边界")
+    q = xg3_quotes[xg3_signal]
+    sig_closes = {s: signal_close_adjusted(db, s, xg3_signal, asof) for s in xg3_symbols}
+    exec_rows, _alignment_counts = execution_alignment_rows(
+        xg3_df, xg3_symbols, q, xg3_signal, xg3_days, sig_closes)
     pd.DataFrame(exec_rows, columns=["metric", "value", "note"]).to_csv(
         args.out / "xg3_signal_vs_execution.csv", index=False)
 
@@ -499,7 +618,7 @@ def main():
     lines += ["", "## 旧版固定样本状态与原因分布（基线）", "",
               "| 分段 | 止盈 | 状态 | 原因 | 笔数 |", "|---|---:|---|---|---:|"]
     for row in dist_rows:
-        if row["sample"] == "legacy_51w":
+        if row["sample"] == legacy_label:
             lines.append(f"| {row['split']} | {row['take_profit']} | {row['status']} | {row['reason']} | {row['count']} |")
     lines += ["", "## 成本、滑点与阈值敏感性（纳入批次均值 %）", "",
               "| 样本 | 分段 | 配置 | 止盈 | 纳入批次 | 均值% | 累计% | 全部批次均值% | 可成交子集均值% | 未成交 |",

@@ -1,9 +1,13 @@
+import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from backtest_truthfulness import nav_series
+from backtest_truthfulness import nav_series, truncate_db
+import simulate
 
 
 def quote(open_, close):
@@ -65,6 +69,58 @@ class NavSeriesTests(unittest.TestCase):
         nav = nav_series(df, quotes, calendar, 20260105, 20260107, 0)
         np.testing.assert_allclose(nav.to_numpy(), [1.0, 1.05, 1.04])
         self.assertTrue((nav.to_numpy() > 0).all())
+
+    def test_partial_pending_batch_keeps_marking_to_market(self):
+        calendar = [20261218, 20261221, 20261222, 20261223, 20261224]
+        df = pd.DataFrame([
+            trade(20261218, "a", 0, 20261221, 20261223, 10.0, status="到期"),
+            trade(20261218, "b", 0, 20261221, None, None, status="待退出"),
+        ])
+        quotes = {20261218: {
+            "a": {20261221: quote(100, 100), 20261222: quote(100, 100),
+                  20261223: quote(100, 110), 20261224: quote(110, 110)},
+            "b": {20261221: quote(100, 100), 20261222: quote(90, 90),
+                  20261223: quote(90, 90), 20261224: quote(81, 81)},
+        }}
+        nav = nav_series(df, quotes, calendar, 20261218, 20261224, 0)
+        self.assertAlmostEqual(nav.loc[20261223], 1.0)
+        self.assertAlmostEqual(nav.loc[20261224], 0.955)
+
+
+class TruncateDbTests(unittest.TestCase):
+    def test_truncated_raw_prefix_matches_full_causal_adjustment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "full.db"
+            con = sqlite3.connect(path)
+            con.execute("CREATE TABLE trading_calendar(date INTEGER PRIMARY KEY, is_trading INTEGER)")
+            con.executemany("INSERT INTO trading_calendar VALUES(?,1)", [(1,), (2,), (3,), (4,)])
+            con.execute("""CREATE TABLE daily_prices(symbol TEXT, date INTEGER,
+                open_raw INTEGER, high_raw INTEGER, low_raw INTEGER, close_raw INTEGER,
+                open_qfq INTEGER, high_qfq INTEGER, low_qfq INTEGER, close_qfq INTEGER,
+                volume_shares INTEGER)""")
+            rows = [
+                ("a", 1, 2000, 2000, 2000, 2000),
+                ("a", 2, 2100, 2150, 2050, 2100),
+                ("a", 3, 1100, 1150, 1080, 1100),
+                ("a", 4, 1200, 1250, 1180, 1200),
+            ]
+            con.executemany("INSERT INTO daily_prices VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                            [(r[0], r[1], r[2], r[3], r[4], r[5], -1, -1, -1, -1, 1000)
+                             for r in rows])
+            con.execute("""CREATE TABLE adjust_events(symbol TEXT, date INTEGER, source TEXT,
+                seq INTEGER, m_factor REAL, c_amount REAL)""")
+            con.execute("INSERT INTO adjust_events VALUES('a',3,'test',0,2.0,0.0)")
+            con.execute("INSERT INTO adjust_events VALUES('a',4,'test',0,1.0,50.0)")
+            con.commit()
+            full = dict(simulate.load_quotes(con, "a", 1, 3))
+            cut = truncate_db(con, ["a"], 3, str(Path(tmp) / "cut.db"))
+            try:
+                prefix = dict(simulate.load_quotes(cut, "a", 1, 3))
+            finally:
+                cut.close()
+                con.close()
+            self.assertEqual(full, prefix)
+            self.assertAlmostEqual(full[3][2], 2200.0)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,16 @@ from datetime import datetime
 import importlib.util
 from pathlib import Path
 import sqlite3
+import sys
+
+_WEEKLY_DIR = Path(__file__).resolve().parents[2]
+if str(_WEEKLY_DIR) not in sys.path:
+    sys.path.insert(0, str(_WEEKLY_DIR))
+
+from adjustment import causal_adjust  # noqa: E402
+from market_calendar import is_trading_day, load_trading_days, warn_known_closure  # noqa: E402
+from pit import (known_financial_date, load_latest_share_capital,
+                 parse_f314_date)  # noqa: E402
 
 import bars as cl
 import simulate as sim
@@ -49,7 +59,9 @@ def is_A(d, w, cutoff):
 def is_B(d, w, ma):
     if not ma["ok"]:
         return False
-    if d["chan"]["trend"].startswith("下跌趋势") or w["chan"]["trend"].startswith("下跌趋势"):
+    d_trend = (d.get("chan", {}).get("trend") or "")
+    w_trend = (w.get("chan", {}).get("trend") or "")
+    if str(d_trend).startswith("下跌趋势") or str(w_trend).startswith("下跌趋势"):
         return False
     return w["chan"]["active_pos"] in GOOD_ZONE
 
@@ -76,8 +88,6 @@ def limit_runs(raw, window=180, events=None):
             applied.append((events[j][1], events[j][2]))
             j += 1
         ref = sim.ex_rights_reference(base_close, applied) if applied else base_close
-        if i == 0:
-            continue
         if ref and r["hr"] and r["cr"] >= r["hr"] and r["cr"] >= sim.limit_price(ref, up=True):
             ups.append((r["date"], round((r["cr"] / ref - 1) * 100, 2)))
     runs = []
@@ -137,46 +147,71 @@ def cutoff_date(day):
 
 
 def latest_holder(con, symbol, day):
-    """截止日实际可见（avail_date 与财报公告日 f314 均不晚于 day）的最新正股东户数。"""
-    return con.execute("""SELECT f242 FROM financials
-        WHERE symbol=? AND avail_date>0 AND avail_date<=? AND f242>0
-          AND (f314 IS NULL OR f314<=0 OR f314>=991231 OR 20000000+CAST(f314 AS INTEGER)<=?)
-        ORDER BY report_date DESC LIMIT 1""", (symbol, day, day)).fetchone()
+    """截止日实际可见（avail_date 与财报公告日 f314 统一 known 不晚于 day）的最新正股东户数。"""
+    rows = con.execute("""SELECT report_date,avail_date,f314,f242 FROM financials
+        WHERE symbol=? AND f242>0 ORDER BY report_date DESC, avail_date DESC""",
+        (symbol,)).fetchall()
+    for report_date, avail_date, f314, f242 in rows:
+        ann = parse_f314_date(f314, report_date)
+        known = known_financial_date(avail_date, ann)
+        if known is not None and known <= day:
+            return (f242,)
+    return None
+
+
+def latest_share_capital(con, symbol, day):
+    """Latest visible positive float-share row (gbbq only by default)."""
+    return load_latest_share_capital(con, day).get(symbol)
 
 
 def candidates(con, day, snap, cj):
+    con.execute("PRAGMA query_only=ON")
     cutoff = cutoff_date(day)
     starts = {}
-    for d, in con.execute("select date from trading_calendar where is_trading=1 and date<=? order by date",(day,)):
-        starts.setdefault(cl.week_key(d),d)
-    if not starts or not con.execute("select 1 from trading_calendar where date=? and is_trading=1",(day,)).fetchone() or not con.execute("select 1 from daily_prices where date=? limit 1",(day,)).fetchone():
+    for d in load_trading_days(con, end=day, context="strategy.candidates"):
+        starts.setdefault(cl.week_key(d), d)
+    if (not starts or not is_trading_day(con, day, context="strategy.candidates")
+            or not con.execute("select 1 from daily_prices where date=? limit 1", (day,)).fetchone()):
         raise ValueError("行情未齐")
     stocks = con.execute("""SELECT symbol,code,name,board FROM stocks
         WHERE active_status='active' AND board IN ('SH_MAIN','SZ_MAIN')
         AND name NOT LIKE '%ST%' AND name NOT LIKE '%退%' ORDER BY symbol""").fetchall()
+    cap_map = load_latest_share_capital(con, day)
     for st in stocks:
         sym,code=st['symbol'],st['code']
-        cap=con.execute('select float_a_shares from share_capital where symbol=? and date<=? order by date desc limit 1',(sym,day)).fetchone()
+        cap_row = cap_map.get(sym)
+        if not cap_row or not cap_row['float_a_shares'] or cap_row['float_a_shares'] <= 0:
+            continue
         holder=latest_holder(con, sym, day)
-        if not cap or not cap[0] or not holder or holder[0]>100000:
+        if not holder or holder[0]>100000:
             continue
         raw = con.execute(
-            """SELECT date,open_qfq,high_qfq,low_qfq,close_qfq,volume_shares,amount_yuan,close_raw,high_raw
+            """SELECT date,open_raw,high_raw,low_raw,close_raw,volume_shares,amount_yuan
                FROM daily_prices WHERE symbol=? AND date<=? AND volume_shares>0 ORDER BY date DESC LIMIT 2200""",
             (sym, day)).fetchall()[::-1]
-        rows = [dict(date=int(x["date"]), o=x["open_qfq"] / 100, h=x["high_qfq"] / 100,
-                     l=x["low_qfq"] / 100, c=x["close_qfq"] / 100,
-                     volume=float(x["volume_shares"] or 0), amount=float(x["amount_yuan"] or 0),
-                     cr=int(x["close_raw"] or 0), hr=int(x["high_raw"] or 0)) for x in raw]
+        if not raw or int(raw[-1]["date"]) != day:
+            continue
+        raw_dates = [int(x["date"]) for x in raw]
+        events = con.execute("""SELECT date,m_factor,c_amount FROM adjust_events
+            WHERE symbol=? AND date>? AND date<=? ORDER BY date,seq""",
+            (sym, raw_dates[0], day)).fetchall()
+        ev_list = [tuple(x) for x in events]
+        adj = causal_adjust(
+            raw_dates,
+            [x["open_raw"] for x in raw], [x["high_raw"] for x in raw],
+            [x["low_raw"] for x in raw], [x["close_raw"] for x in raw], ev_list,
+        )
+        rows = [dict(date=raw_dates[i], o=adj["open_adj"][i] / 100, h=adj["high_adj"][i] / 100,
+                     l=adj["low_adj"][i] / 100, c=adj["close_adj"][i] / 100,
+                     volume=float(raw[i]["volume_shares"] or 0), amount=float(raw[i]["amount_yuan"] or 0),
+                     cr=int(raw[i]["close_raw"] or 0), hr=int(raw[i]["high_raw"] or 0),
+                     ref=int(adj["ref_raw"][i])) for i in range(len(raw))]
         if not rows or rows[-1]["date"] != day or len(rows) < 260:
             continue
-        mv=rows[-1]['cr']/100*cap[0]
+        mv=rows[-1]['cr']/100*cap_row['float_a_shares']
         if rows[-1]['cr']<300 or not 0<mv<=300e8:
             continue
-        ev_lo = rows[-181]['date'] if len(rows) > 180 else rows[0]['date']
-        events = con.execute("""SELECT date,m_factor,c_amount FROM adjust_events
-            WHERE symbol=? AND date>? AND date<=? ORDER BY date,seq""", (sym, ev_lo, day)).fetchall()
-        if limit_runs(rows, events=[tuple(x) for x in events]):
+        if limit_runs(rows, events=ev_list):
             continue
         wk=cl.build_weekly(rows)
         if wk[0]['start_date']>starts.get(wk[0]['week'],wk[0]['start_date']):
@@ -221,6 +256,7 @@ def candidates(con, day, snap, cj):
 
 
 def select(con, day, snap, cj):
+    con.execute("PRAGMA query_only=ON")
     con.row_factory=sqlite3.Row
     ranked=sorted(candidates(con,day,snap,cj),key=lambda x:(x['margin'],x['float_yuan'],x['code']))[:50]
     for i,x in enumerate(ranked,1):
@@ -255,6 +291,7 @@ def main():
     spec.loader.exec_module(core)
     snap=margin_set(args.margin,args.asof)
     con=sqlite3.connect(args.db.resolve().as_uri()+'?mode=ro',uri=True)
+    con.execute("PRAGMA query_only=ON")
     try:
         data=select(con,args.asof,snap,core)
     finally:

@@ -10,10 +10,31 @@ from unittest import mock
 
 import pandas as pd
 
+from pit import parse_f314_date
 from risk_filter import flag, main
 
 
 class RiskFilterTest(unittest.TestCase):
+    def test_f314_century_and_sentinels(self):
+        self.assertEqual(parse_f314_date(990428), 19990428)
+        self.assertEqual(parse_f314_date(911231), 19911231)
+        self.assertIsNone(parse_f314_date(991231))
+        self.assertIsNone(parse_f314_date(0))
+        self.assertIsNone(parse_f314_date(None))
+
+    def test_avail_date_collision_prefers_disclosed_annual_report(self):
+        fin = pd.DataFrame([
+            ["a", 20231231, 20240430, 240320, 90, 9, 1],
+            ["a", 20240331, 20240430, 240415, 100, 10, 1],
+            ["a", 20241231, 20250430, 250320, 100, 10, 1],
+            ["a", 20250331, 20250430, 250515, 120, 12, 2],
+        ], columns="symbol report_date avail_date f314 f074 f096 f107".split())
+        events = pd.DataFrame({"date": [20250505, 20250516], "symbol": ["a", "a"]})
+        result = flag(events, fin)
+        self.assertEqual(result.report_date.tolist(), [20241231, 20250331])
+        self.assertEqual(result.valid.tolist(), [True, True])
+        self.assertEqual(result.risk.tolist(), [0, 0])
+
     def test_flag(self):
         fin = pd.DataFrame([
             ['a', 20240930, 20241031, 241025, 100, 10, 1],
