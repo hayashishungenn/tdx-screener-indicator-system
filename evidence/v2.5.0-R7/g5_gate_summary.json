@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-29 09:19:05",
+  "research_version": "v2.5.0-R7",
+  "status": "HOLD / Research Only",
+  "overall_verdict": "HOLD / Research Only",
+  "fail_closed_triggered": false,
+  "fail_closed_items": [],
+  "gates": {
+    "G0": "PASS",
+    "G1": "INSUFFICIENT_EVIDENCE",
+    "G2": "INSUFFICIENT_EVIDENCE_PAUSED",
+    "G3": "INSUFFICIENT_EVIDENCE_HOLD",
+    "G4": "INSUFFICIENT_EVIDENCE_HOLD"
+  },
+  "test_matrix": [
+    {
+      "id": "T01",
+      "name": "清单完整性校验",
+      "status": "PASS",
+      "evidence": "实测：acceptance 121/121、patched freeze 99/99、patched run 29/29、raw runs 29/29、10 公式 10/10；key_source 6 个补丁文件"
+    },
+    {
+      "id": "T02",
+      "name": "补丁差异语义检查",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": "实测：清单级差异6文件与原始/补丁运行输出差异；行级hunk因原始源码未留存未验；补丁说明遗漏 test_r3_cli.py，条件跳过守卫需复核"
+    },
+    {
+      "id": "T03",
+      "name": "合成回归复现",
+      "status": "PASS",
+      "evidence": "实测：19 项 test_r6_fixes 全部通过、skipped=0、rc=0"
+    },
+    {
+      "id": "T04",
+      "name": "冻结公式一致性",
+      "status": "PASS",
+      "evidence": "实测：4策略+6指标矩阵与R6 patched输出忽略generated_at后逐键一致；完整真实汇总重放未执行"
+    },
+    {
+      "id": "T05",
+      "name": "多截断日一致性",
+      "status": "PARTIAL",
+      "evidence": "实测：合成3截断日(20260731/20260930/20261215)零差异；真实库3截断日因资源门禁PAUSED；R6既有单截断真实子集零差异"
+    },
+    {
+      "id": "T06",
+      "name": "逐日资格表覆盖率",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": "实测：逐日覆盖率表与按年矩阵已产出；ST/两融/自由流通PIT覆盖0%，退市基本面覆盖极低，流通A股gbbq仅作代理"
+    },
+    {
+      "id": "T07",
+      "name": "退市上下界检验",
+      "status": "PASS_WITH_HOLD",
+      "evidence": "实测：R6 patched退市回收率1.0/0.5/0.0上下界、剔除对照与漏斗保留率已汇总；退市基本面缺口维持HOLD"
+    },
+    {
+      "id": "T08",
+      "name": "滚动前推隔离带检验",
+      "status": "PASS_WITH_CAVEAT",
+      "evidence": "实测：17折边界无重叠、purge_gap=40、test尾40日截断一致、逐行raw=evaluated+tail；参数冻结无训练期拟合；样本viewed_non_blind"
+    },
+    {
+      "id": "T09",
+      "name": "成本滑点与延迟扫描",
+      "status": "PARTIAL",
+      "evidence": "实测：7成本档位衰减曲线与limit乐观/保守及停牌/跌停顺延统计；t+1开盘/均价/收盘时间模式未实现，参数邻域扰动未执行；盈亏平衡多在测试档位外"
+    },
+    {
+      "id": "T10",
+      "name": "试验登记与 DSR/PBO 复核",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "evidence": "实测：25变体登记核对与DSR N=25..1000敏感性；历史试验时间戳/结果哈希不全，PBO缺逐日面板未算"
+    },
+    {
+      "id": "T11",
+      "name": "非 IID 自助法检验",
+      "status": "PARTIAL",
+      "evidence": "实测：R6真实稳健Bootstrap L=5/L=20输出块长敏感性汇总；固定种子合成AR(1)平稳/分块自助法对比；R7真实重抽样因资源门禁未跑"
+    },
+    {
+      "id": "T12",
+      "name": "禁网与只读回归检查",
+      "status": "PASS",
+      "evidence": "实测：静态扫描0外联/0实盘或部署命中；R6 273保护文件哈希未变；DB SHA-256未变且无侧文件；git HEAD/main/worktree未变；无__pycache__/pyc/临时目录"
+    }
+  ],
+  "insufficient_evidence_items": [
+    "G1/T02: 补丁前原始源码内容未留存，无法逐 hunk 审查；补丁说明遗漏 test_r3_cli.py，条件 skipUnless 守卫待主管复核",
+    "G2/T05: 真实只读库多截断日回放因资源门禁暂停（内存 <10GiB 或有其他重回测），R6 既有单截断真实子集零差异",
+    "G3/T06/T07: 历史逐日ST、官方两融、自由流通股本、退市股历史基本面/股本缺失或覆盖极低；退市状态无官方历史时间线",
+    "G4/T09: 调仓延迟 t+1 开盘/均价/收盘切换未实现，参数邻域扰动未执行（R6登记为not_performed_prohibited）",
+    "G4/T10: 真实有效独立试验次数N未知（历史登记不全），PBO缺逐日收益矩阵未计算",
+    "G4/T11: R7 自有真实日NAV重抽样未执行；仅有R6真实Bootstrap输出分析与合成方法检验",
+    "T04: 10公式矩阵基线一致性已实测；完整真实库全量汇总重放未执行（资源门禁暂停）"
+  ],
+  "untested_scope": [
+    "历史真实库多截断日（≥3）前视/截断复验",
+    "完整真实库 20261228 全量基线重跑与R6 patched输出逐文件哈希比对",
+    "t+1开盘/均价/收盘调仓延迟敏感性、核心参数邻域扰动、盈亏平衡精确成本",
+    "PBO/CSCV多配置矩阵过拟合概率",
+    "R7自有真实非IID自助法重抽样",
+    "通达信客户端公式编译（T6 HOLD）",
+    "历史逐日ST/两融/自由流通/退市基本面补齐"
+  ],
+  "protected_files": {
+    "count": 273,
+    "all_preserved": true,
+    "mismatches": []
+  },
+  "database": {
+    "sha256_unchanged": true,
+    "size_and_mtime_unchanged": true,
+    "side_files_empty": true
+  },
+  "workspace": {
+    "github_workflows": [],
+    "pycache_dirs": [],
+    "pyc_files": [],
+    "temp_dirs_remaining": [],
+    "evidence_files_count": 37,
+    "git_unmodified_vs_g0_head": true,
+    "branch_is_main": true,
+    "single_worktree": true
+  },
+  "final_statement": "历史PIT ST/两融/自由流通股本/退市基本面缺口未关闭，证据不足，维持 HOLD / Research Only。本轮未发现确定性故障闭锁项；补丁行级差异、真实多截断日复验、调仓延迟敏感性、PBO 与 R7 真实自助法重抽样未验。全部结果仅研究用途，不构成实盘依据、投资建议或收益证明。"
+}

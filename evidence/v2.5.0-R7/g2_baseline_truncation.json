@@ -1,0 +1,714 @@
+{
+  "generated_at": "2026-12-29 09:08:52",
+  "research_version": "v2.5.0-R7",
+  "status": "Research Only / HOLD",
+  "resource_start": {
+    "captured_at": "2026-12-29 09:08:52",
+    "threshold_gib": 10.0,
+    "source": "psutil",
+    "available_gib": 6.894,
+    "total_gib": 31.184,
+    "used_percent": 77.9,
+    "other_python_processes": [
+      {
+        "pid": 3532,
+        "name": "python.exe",
+        "rss_mb": 124.59,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 8000,
+        "name": "python.exe",
+        "rss_mb": 1.72,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 9624,
+        "name": "python.exe",
+        "rss_mb": 1.61,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 10724,
+        "name": "python.exe",
+        "rss_mb": 2.7,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 11196,
+        "name": "python.exe",
+        "rss_mb": 0.75,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 15124,
+        "name": "python.exe",
+        "rss_mb": 58.37,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 22028,
+        "name": "python.exe",
+        "rss_mb": 83.89,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 24160,
+        "name": "python.exe",
+        "rss_mb": 5.45,
+        "cmdline": "D:\\Projects\\sector-rotation\\.venv\\Scripts\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 26552,
+        "name": "python.exe",
+        "rss_mb": 6.65,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 28728,
+        "name": "python.exe",
+        "rss_mb": 1.19,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28992,
+        "name": "python.exe",
+        "rss_mb": 5.38,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 29376,
+        "name": "python.exe",
+        "rss_mb": 5.47,
+        "cmdline": "C:\\Users\\Hayas\\.local\\bin\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 30656,
+        "name": "python.exe",
+        "rss_mb": 5.52,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 33536,
+        "name": "python.exe",
+        "rss_mb": 58.56,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 36340,
+        "name": "python.exe",
+        "rss_mb": 1096.46,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 37716,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 38836,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 43912,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44016,
+        "name": "python.exe",
+        "rss_mb": 58.25,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44792,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44824,
+        "name": "python.exe",
+        "rss_mb": 65.14,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 51696,
+        "name": "python.exe",
+        "rss_mb": 49.98,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 51700,
+        "name": "python.exe",
+        "rss_mb": 0.69,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54000,
+        "name": "python.exe",
+        "rss_mb": 36.09,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54084,
+        "name": "python.exe",
+        "rss_mb": 1.57,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 54104,
+        "name": "python.exe",
+        "rss_mb": 0.77,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 57932,
+        "name": "python.exe",
+        "rss_mb": 2.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 58184,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 58916,
+        "name": "python.exe",
+        "rss_mb": 58.51,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62580,
+        "name": "python.exe",
+        "rss_mb": 4.92,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62980,
+        "name": "python.exe",
+        "rss_mb": 4.88,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 63336,
+        "name": "python.exe",
+        "rss_mb": 1.83,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 66324,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 66368,
+        "name": "python.exe",
+        "rss_mb": 1.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      }
+    ],
+    "other_heavy_backtests": [
+      {
+        "pid": 24160,
+        "name": "python.exe",
+        "rss_mb": 5.45,
+        "cmdline": "D:\\Projects\\sector-rotation\\.venv\\Scripts\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 36340,
+        "name": "python.exe",
+        "rss_mb": 1096.46,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      }
+    ],
+    "heavy_gate_pass": false,
+    "heavy_gate_reason": "available memory 6.894 GiB < 10.0 GiB threshold; other heavy backtest process(es) active: 24160,36340"
+  },
+  "T03_synthetic_regression": {
+    "command": [
+      "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_r6_fixes"
+    ],
+    "cwd": "D:\\Projects\\tdx-screener-indicator-system\\research\\backtest",
+    "returncode": 0,
+    "elapsed_sec": 1.015,
+    "ran": 19,
+    "ok_tail": true,
+    "skipped_lines": 0,
+    "failure_lines": 0,
+    "error_lines": 0,
+    "log_path": "evidence/v2.5.0-R7/g2_synthetic_tests_19.txt",
+    "log_sha256": "77f9bbd3f450236e17fb8598f0333448bd5c14bc26d19daf2252315200286e29",
+    "all_ok": true
+  },
+  "T04_frozen_formula_baseline": {
+    "strategy_matrix": {
+      "elapsed_sec": 0.081,
+      "strategy_count": 4,
+      "strategies": [
+        {
+          "key": "XG1",
+          "name": "深坑重拳",
+          "file": "03_选股策略/01_深坑重拳.txt",
+          "frozen_hash_match": true,
+          "required_tokens_all_present": true,
+          "parity_ok": true,
+          "event_parity_ok": true
+        },
+        {
+          "key": "XG2",
+          "name": "深坑波段底",
+          "file": "03_选股策略/02_深坑波段底.txt",
+          "frozen_hash_match": true,
+          "required_tokens_all_present": true,
+          "parity_ok": true,
+          "event_parity_ok": true
+        },
+        {
+          "key": "XG3",
+          "name": "观察池/主板复选",
+          "file": "03_选股策略/03_观察池选股.txt",
+          "frozen_hash_match": true,
+          "required_tokens_all_present": true,
+          "parity_ok": null,
+          "event_parity_ok": null
+        },
+        {
+          "key": "XG4",
+          "name": "急跌反包及极端深坑",
+          "file": "03_选股策略/04_急跌反包与极端深坑.txt",
+          "frozen_hash_match": true,
+          "required_tokens_all_present": true,
+          "parity_ok": true,
+          "event_parity_ok": true
+        }
+      ],
+      "r6_reference_sha256": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+      "diff_count_ignoring_generated_at": 0,
+      "diffs": [],
+      "all_equal_ignoring_generated_at": true
+    },
+    "indicator_matrix": {
+      "elapsed_sec": 19.22,
+      "indicator_count": 6,
+      "indicators": [
+        {
+          "key": "I01",
+          "file": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+          "sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        },
+        {
+          "key": "I02",
+          "file": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+          "sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        },
+        {
+          "key": "I03",
+          "file": "01_个股与ETF指标/03_个股量价共振副图.txt",
+          "sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        },
+        {
+          "key": "I04",
+          "file": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+          "sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        },
+        {
+          "key": "I05",
+          "file": "02_指数指标/01_指数波浪缠论主图.txt",
+          "sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        },
+        {
+          "key": "I06",
+          "file": "02_指数指标/02_指数自适应深坑副图.txt",
+          "sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+          "prefix_invariant": true,
+          "changing_values_confirmed": true,
+          "forbidden_hits": [],
+          "false_positive_filter_confirmed": true
+        }
+      ],
+      "real_index_audit": {
+        "skipped": false,
+        "target_count": 27,
+        "all_targets_prefix_equal": true,
+        "rows": 2669,
+        "first_date": 20160104,
+        "last_date": 20261228
+      },
+      "r6_reference_sha256": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+      "diff_count_ignoring_generated_at": 0,
+      "diffs": [],
+      "all_equal_ignoring_generated_at": true
+    },
+    "ten_formula_count": 10,
+    "all_ten_equal_to_r6": true
+  },
+  "T05_truncation_synthetic": {
+    "label": "合成",
+    "full_asof": 20261231,
+    "signal_day": 20260615,
+    "cutoffs": [
+      20260731,
+      20260930,
+      20261215
+    ],
+    "runs": {
+      "full": {
+        "returncode": 0,
+        "elapsed_sec": 1.054,
+        "stderr_tail": "",
+        "trace_bytes": 452445
+      },
+      "cut_20260731": {
+        "returncode": 0,
+        "elapsed_sec": 0.888,
+        "stderr_tail": "",
+        "trace_bytes": 264965
+      },
+      "cut_20260930": {
+        "returncode": 0,
+        "elapsed_sec": 0.938,
+        "stderr_tail": "",
+        "trace_bytes": 338925
+      },
+      "cut_20261215": {
+        "returncode": 0,
+        "elapsed_sec": 0.962,
+        "stderr_tail": "",
+        "trace_bytes": 431805
+      }
+    },
+    "comparisons": {
+      "20260731": {
+        "signal_rows_compared": 10,
+        "signal_equal": true,
+        "nav_keys_compared": 10,
+        "nav_rows_compared": 1520,
+        "nav_mismatches": [],
+        "trades_compared": 10,
+        "entries_compared": 10,
+        "exits_compared": 10,
+        "trade_mismatches": [],
+        "all_equal": true
+      },
+      "20260930": {
+        "signal_rows_compared": 10,
+        "signal_equal": true,
+        "nav_keys_compared": 10,
+        "nav_rows_compared": 1950,
+        "nav_mismatches": [],
+        "trades_compared": 10,
+        "entries_compared": 10,
+        "exits_compared": 10,
+        "trade_mismatches": [],
+        "all_equal": true
+      },
+      "20261215": {
+        "signal_rows_compared": 10,
+        "signal_equal": true,
+        "nav_keys_compared": 10,
+        "nav_rows_compared": 2490,
+        "nav_mismatches": [],
+        "trades_compared": 10,
+        "entries_compared": 10,
+        "exits_compared": 10,
+        "trade_mismatches": [],
+        "all_equal": true
+      }
+    },
+    "all_equal": true,
+    "tmp_removed": true
+  },
+  "resource_before_real_truncation": {
+    "captured_at": "2026-12-29 09:09:17",
+    "threshold_gib": 10.0,
+    "source": "psutil",
+    "available_gib": 6.825,
+    "total_gib": 31.184,
+    "used_percent": 78.1,
+    "other_python_processes": [
+      {
+        "pid": 3532,
+        "name": "python.exe",
+        "rss_mb": 124.59,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 8000,
+        "name": "python.exe",
+        "rss_mb": 1.72,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 9624,
+        "name": "python.exe",
+        "rss_mb": 1.61,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 10724,
+        "name": "python.exe",
+        "rss_mb": 2.7,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 11196,
+        "name": "python.exe",
+        "rss_mb": 0.75,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 15124,
+        "name": "python.exe",
+        "rss_mb": 58.45,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 22028,
+        "name": "python.exe",
+        "rss_mb": 84.3,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 24160,
+        "name": "python.exe",
+        "rss_mb": 5.41,
+        "cmdline": "D:\\Projects\\sector-rotation\\.venv\\Scripts\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 26552,
+        "name": "python.exe",
+        "rss_mb": 6.65,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 28728,
+        "name": "python.exe",
+        "rss_mb": 1.19,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28992,
+        "name": "python.exe",
+        "rss_mb": 5.48,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 29376,
+        "name": "python.exe",
+        "rss_mb": 5.47,
+        "cmdline": "C:\\Users\\Hayas\\.local\\bin\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 30656,
+        "name": "python.exe",
+        "rss_mb": 5.52,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 33536,
+        "name": "python.exe",
+        "rss_mb": 58.56,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 36340,
+        "name": "python.exe",
+        "rss_mb": 1099.57,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 37716,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 38836,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 43912,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44016,
+        "name": "python.exe",
+        "rss_mb": 58.25,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44792,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44824,
+        "name": "python.exe",
+        "rss_mb": 65.14,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 51696,
+        "name": "python.exe",
+        "rss_mb": 49.98,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 51700,
+        "name": "python.exe",
+        "rss_mb": 0.69,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54000,
+        "name": "python.exe",
+        "rss_mb": 36.09,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54084,
+        "name": "python.exe",
+        "rss_mb": 1.57,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 54104,
+        "name": "python.exe",
+        "rss_mb": 0.77,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 57932,
+        "name": "python.exe",
+        "rss_mb": 2.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 58184,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 58916,
+        "name": "python.exe",
+        "rss_mb": 58.51,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62580,
+        "name": "python.exe",
+        "rss_mb": 4.92,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62980,
+        "name": "python.exe",
+        "rss_mb": 4.88,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 63336,
+        "name": "python.exe",
+        "rss_mb": 1.83,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 66324,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 66368,
+        "name": "python.exe",
+        "rss_mb": 1.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      }
+    ],
+    "other_heavy_backtests": [
+      {
+        "pid": 24160,
+        "name": "python.exe",
+        "rss_mb": 5.41,
+        "cmdline": "D:\\Projects\\sector-rotation\\.venv\\Scripts\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 36340,
+        "name": "python.exe",
+        "rss_mb": 1099.57,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      }
+    ],
+    "heavy_gate_pass": false,
+    "heavy_gate_reason": "available memory 6.825 GiB < 10.0 GiB threshold; other heavy backtest process(es) active: 24160,36340"
+  },
+  "T05_truncation_real": {
+    "status": "PAUSED_RESOURCE_GATE",
+    "executed": false,
+    "reason": "available memory 6.825 GiB < 10.0 GiB threshold; other heavy backtest process(es) active: 24160,36340",
+    "observed_available_gib": 6.825,
+    "threshold_gib": 10.0,
+    "other_heavy_backtests": [
+      {
+        "pid": 24160,
+        "name": "python.exe",
+        "rss_mb": 5.41,
+        "cmdline": "D:\\Projects\\sector-rotation\\.venv\\Scripts\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      },
+      {
+        "pid": 36340,
+        "name": "python.exe",
+        "rss_mb": 1099.57,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -B -X utf8 D:\\Projects\\sector-rotation\\tools\\v0610\\real_data_audit.py --run-id v0611-real-20261229-a --out-root D:\\Projects\\sector-rotation\\docs\\evidence\\v0.6.11_build17\\real-audit"
+      }
+    ],
+    "r6_prior_real_evidence": "R6 truncation_check_r6.json: 20261228 vs 20261130 anonymous 160-symbol subset zero diff; R7 multi-cutoff real replay not executed"
+  },
+  "gate": {
+    "gate_id": "G2",
+    "status": "INSUFFICIENT_EVIDENCE_PAUSED",
+    "lightweight_checks_pass": true,
+    "real_historical_truncation_executed": false,
+    "fail_closed_triggered": false,
+    "note": "合成截断/19项测试/10公式基线均实测通过；真实只读库多截断日回放因资源门禁暂停，不能宣称 R7 真实历史复验完成"
+  }
+}

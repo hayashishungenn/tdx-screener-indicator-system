@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-29 12:49:58",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "scope": "官方点时源补充研究与000877.SZ公开控制案例；不联网抓取、不购买积分、不写库、不生成交易指令",
+  "network_policy": {
+    "executor_network_fetch": false,
+    "credits_purchased": false,
+    "bulk_network_calls": 0,
+    "note": "仅记录主管提供的官方文档编号/公告标识与本地只读库交叉核对"
+  },
+  "official_source_references": [
+    {
+      "source": "Tushare stock_st",
+      "doc_id": "397",
+      "category": "历史ST/风险警示状态",
+      "intended_pit_semantics": "按证券与生效/失效日期查询历史ST状态；未知日期不可用当前名称回填",
+      "access_status": "not_fetched_no_subscription_no_bulk_network",
+      "data_ingested": false,
+      "gap_remaining": true,
+      "evidence_state": "未知"
+    },
+    {
+      "source": "Tushare margin_secs",
+      "doc_id": "326",
+      "category": "历史融资融券资格变动",
+      "intended_pit_semantics": "按证券与资格变更生效日期查询历史两融资格；仅生效期及之后可用",
+      "access_status": "not_fetched_no_subscription_no_bulk_network",
+      "data_ingested": false,
+      "gap_remaining": true,
+      "evidence_state": "未知"
+    },
+    {
+      "source": "Tushare daily_basic",
+      "doc_id": "32",
+      "category": "每日股本/流通股本/自由流通股本",
+      "intended_pit_semantics": "按交易日获取当日total_share/float_share/free_share等，禁止用当前股本回填历史",
+      "access_status": "not_fetched_no_subscription_no_bulk_network",
+      "data_ingested": false,
+      "gap_remaining": true,
+      "evidence_state": "未知"
+    },
+    {
+      "source": "深圳证券交易所风险警示与两融相关公告",
+      "id": "t20261203_624245",
+      "category": "公开规则/资格变动案例依据",
+      "intended_pit_semantics": "仅适用于公告生效日及之后；生效前历史状态不得被本次ST/两融移除回填",
+      "access_status": "identifier_supplied_by_supervisor_not_fetched",
+      "data_ingested": false,
+      "evidence_state": "真实"
+    },
+    {
+      "source": "巨潮资讯公告",
+      "id": "1225704616",
+      "category": "公开公司公告案例依据",
+      "intended_pit_semantics": "公告日/生效日语义按原文；执行者未联网复核公告正文",
+      "access_status": "identifier_supplied_by_supervisor_not_fetched",
+      "data_ingested": false,
+      "evidence_state": "真实"
+    }
+  ],
+  "control_case_000877": {
+    "symbol": "000877.SZ",
+    "supplied_public_facts": [
+      {
+        "date": 20261203,
+        "fact": "停牌",
+        "effective_date": 20261203,
+        "expiry_date": 20261203,
+        "source_ids": [
+          "t20261203_624245",
+          "1225704616"
+        ],
+        "evidence_state": "真实"
+      },
+      {
+        "date": 20261204,
+        "fact": "被实施ST/风险警示",
+        "effective_date": 20261204,
+        "expiry_date": null,
+        "source_ids": [
+          "t20261203_624245",
+          "1225704616"
+        ],
+        "evidence_state": "真实"
+      },
+      {
+        "date": 20261204,
+        "fact": "融资融券资格移除",
+        "effective_date": 20261204,
+        "expiry_date": null,
+        "source_ids": [
+          "t20261203_624245",
+          "1225704616"
+        ],
+        "evidence_state": "真实"
+      }
+    ],
+    "verification_note": "公开控制案例事实由主管于本轮提供（深交所t20261203_624245/巨潮1225704616）；执行者未联网抓取原文，也未将其冒充本地已入库数据",
+    "local_db_crosscheck": {
+      "symbol_found": {
+        "symbol": "sz000877",
+        "name": "天山股份",
+        "board": "SZ_MAIN",
+        "active_status": "active"
+      },
+      "bars_20261125_20261211": [
+        {
+          "date": 20261125,
+          "volume_shares": 17663540.0,
+          "close_raw": 265
+        },
+        {
+          "date": 20261126,
+          "volume_shares": 14211083.0,
+          "close_raw": 266
+        },
+        {
+          "date": 20261127,
+          "volume_shares": 18840978.0,
+          "close_raw": 275
+        },
+        {
+          "date": 20261130,
+          "volume_shares": 20872800.0,
+          "close_raw": 278
+        },
+        {
+          "date": 20261201,
+          "volume_shares": 13420807.0,
+          "close_raw": 276
+        },
+        {
+          "date": 20261202,
+          "volume_shares": 15671177.0,
+          "close_raw": 272
+        },
+        {
+          "date": 20261204,
+          "volume_shares": 28900900.0,
+          "close_raw": 245
+        },
+        {
+          "date": 20261207,
+          "volume_shares": 84302096.0,
+          "close_raw": 225
+        },
+        {
+          "date": 20261208,
+          "volume_shares": 41217364.0,
+          "close_raw": 230
+        },
+        {
+          "date": 20261209,
+          "volume_shares": 33904336.0,
+          "close_raw": 225
+        },
+        {
+          "date": 20261210,
+          "volume_shares": 30457154.0,
+          "close_raw": 221
+        },
+        {
+          "date": 20261211,
+          "volume_shares": 20874776.0,
+          "close_raw": 222
+        }
+      ],
+      "latest_share_capital": [
+        {
+          "date": 20250506,
+          "float_a_shares": 7110490000.0,
+          "source": "gbbq"
+        },
+        {
+          "date": 20240713,
+          "float_a_shares": 1822140625.0,
+          "source": "gbbq"
+        },
+        {
+          "date": 20230504,
+          "float_a_shares": 1822140625.0,
+          "source": "gbbq"
+        }
+      ],
+      "observation_20261203": null,
+      "observation_20261204": {
+        "date": 20261204,
+        "volume_shares": 28900900.0,
+        "close_raw": 245
+      },
+      "suspension_20261203_consistent_with_local_bars": true,
+      "resumed_20261204_consistent_with_local_bars": true,
+      "current_snapshot_only": {
+        "name": "天山股份",
+        "policy": "当前名称/状态仅作快照披露，不能回填历史ST/两融资格"
+      },
+      "evidence_state": "真实"
+    }
+  },
+  "pit_contract_control_tests": [
+    {
+      "case": "ST_20261204",
+      "record": {
+        "effective_date": 20261204,
+        "expiry_date": null
+      },
+      "checks": [
+        {
+          "as_of": 20261202,
+          "visible": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "as_of": 20261203,
+          "visible": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "as_of": 20261204,
+          "visible": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "as_of": 20261205,
+          "visible": true,
+          "expected": true,
+          "match": true
+        }
+      ],
+      "all_match": true,
+      "evidence_state": "合成"
+    },
+    {
+      "case": "margin_removed_20261204",
+      "record": {
+        "effective_date": 20261204,
+        "expiry_date": null
+      },
+      "checks": [
+        {
+          "as_of": 20261202,
+          "visible": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "as_of": 20261203,
+          "visible": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "as_of": 20261204,
+          "visible": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "as_of": 20261205,
+          "visible": true,
+          "expected": true,
+          "match": true
+        }
+      ],
+      "all_match": true,
+      "evidence_state": "合成"
+    },
+    {
+      "case": "suspension_20261203",
+      "record": {
+        "effective_date": 20261203,
+        "expiry_date": 20261203
+      },
+      "checks": [
+        {
+          "as_of": 20261202,
+          "visible": false,
+          "expected": false,
+          "match": true
+        },
+        {
+          "as_of": 20261203,
+          "visible": true,
+          "expected": true,
+          "match": true
+        },
+        {
+          "as_of": 20261204,
+          "visible": false,
+          "expected": false,
+          "match": true
+        }
+      ],
+      "all_match": true,
+      "evidence_state": "合成"
+    }
+  ],
+  "control_case_rule": {
+    "rule": "20261203停牌仅当日有效；20261204起ST状态与两融资格移除生效；不得将20261204后状态回填至20261203及之前，也不得因停牌当日缺失K线而默认放行历史资格",
+    "all_contract_tests_match": true,
+    "evidence_state": "合成"
+  },
+  "remaining_gaps": [
+    "Tushare 397/326/32 仅记录文档编号与用途，本次未购买积分、未批量联网、未导入任何数据",
+    "历史逐日ST、官方两融资格、自由流通股本仍缺全区间PIT记录；控制案例仅验证单日生效期契约，不补齐2016–2026全库",
+    "当前快照名称/当前两融/当前股本禁止回填历史；ST/两融/流通股本三项继续FAIL_CLOSED",
+    "XG3历史多期仍缺逐周两融/时点ST/历史股本；需取得完整PIT数据后方可能重评"
+  ],
+  "pit_gate_after_continuation": {
+    "original_fail_closed_fields": [
+      "historical_st_status",
+      "historical_margin_eligibility",
+      "historical_circulating_shares"
+    ],
+    "original_status": "FAIL_CLOSED_HOLD",
+    "remains_fail_closed": true,
+    "verdict": "HOLD / Research Only",
+    "evidence_state": "未知"
+  },
+  "four_state_audit": {
+    "total": 14,
+    "invalid_count": 0,
+    "invalid": [],
+    "all_valid": true
+  }
+}

@@ -1,0 +1,3522 @@
+{
+  "generated_at": "2026-12-29 11:57:00",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "input": {
+    "source": "D:\\Projects\\stockdata\\a_share_prices.db index_daily sh000300",
+    "rows": 2669,
+    "first_date": 20160104,
+    "last_date": 20261228,
+    "query_only": true,
+    "evidence_state": "真实"
+  },
+  "design": {
+    "window_lengths": [
+      500,
+      1000
+    ],
+    "cut_rule": "每个窗口保留最后100个交易日作为前缀截断检验区；比较完整窗口与截断至cut的公式输出在[:cut]逐位一致",
+    "overlap_declaration": "每长度前段窗口非重叠；尾部窗口与前一个窗口重叠330个交易日以覆盖最后区间，已逐窗标注overlaps_previous；不做收益统计或独立样本计数",
+    "no_lookahead_rule": "仅使用窗口内截至各bar的可见价格序列；纯价量指标验证结果标真实；I01/I04完整公式依赖非PIT快照字段标未知",
+    "tdx_client_compile": "通达信客户端编译：未验证/未测试"
+  },
+  "windows": [
+    {
+      "window_length": 500,
+      "start": 0,
+      "end_index": 500,
+      "start_date": 20160104,
+      "end_date": 20180117,
+      "effective_rows": 500,
+      "cut": 400,
+      "cut_date": 20170823,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 500,
+      "start": 500,
+      "end_index": 1000,
+      "start_date": 20180118,
+      "end_date": 20200213,
+      "effective_rows": 500,
+      "cut": 400,
+      "cut_date": 20190910,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 500,
+      "start": 1000,
+      "end_index": 1500,
+      "start_date": 20200214,
+      "end_date": 20220304,
+      "effective_rows": 500,
+      "cut": 400,
+      "cut_date": 20211008,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 500,
+      "start": 1500,
+      "end_index": 2000,
+      "start_date": 20220307,
+      "end_date": 20240326,
+      "effective_rows": 500,
+      "cut": 400,
+      "cut_date": 20231030,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 500,
+      "start": 2000,
+      "end_index": 2500,
+      "start_date": 20240327,
+      "end_date": 20260421,
+      "effective_rows": 500,
+      "cut": 400,
+      "cut_date": 20251120,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 500,
+      "start": 2170,
+      "end_index": 2670,
+      "start_date": 20241209,
+      "end_date": 20261228,
+      "effective_rows": 499,
+      "cut": 399,
+      "cut_date": 20260803,
+      "overlaps_previous": true,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 1000,
+      "start": 0,
+      "end_index": 1000,
+      "start_date": 20160104,
+      "end_date": 20200213,
+      "effective_rows": 1000,
+      "cut": 900,
+      "cut_date": 20190910,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 1000,
+      "start": 1000,
+      "end_index": 2000,
+      "start_date": 20200214,
+      "end_date": 20240326,
+      "effective_rows": 1000,
+      "cut": 900,
+      "cut_date": 20231030,
+      "overlaps_previous": false,
+      "evidence_state": "真实"
+    },
+    {
+      "window_length": 1000,
+      "start": 1670,
+      "end_index": 2670,
+      "start_date": 20221116,
+      "end_date": 20261228,
+      "effective_rows": 999,
+      "cut": 899,
+      "cut_date": 20260803,
+      "overlaps_previous": true,
+      "evidence_state": "真实"
+    }
+  ],
+  "indicators": {
+    "I01": {
+      "key": "I01",
+      "file": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+      "full_formula_state": "未知",
+      "full_formula_note": "CAPITAL/FINVALUE/FINONE/NAMELIKE等当前快照非PIT，完整公式历史回放状态未知",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": false,
+          "all_changing": false,
+          "targets": {
+            "TECHBUY": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "SELL_DEF": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "FLAG_OBS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        }
+      ],
+      "targets": {},
+      "all_prefix_ok": true
+    },
+    "I02": {
+      "key": "I02",
+      "file": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+      "full_formula_state": "真实",
+      "full_formula_note": "纯价量/指数价格公式，历史真实指数可复核",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 17,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 18,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 17,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 13,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "S_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "S_B1": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "S_B2": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "S_B4": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "SELL_HOT": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "SELL_DIV": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SELL_BRK": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        }
+      ],
+      "targets": {
+        "S_B3": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "S_B1": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "S_B2": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "S_B4": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "SELL_HOT": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "SELL_DIV": {
+          "ok": true,
+          "full_count": 14,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SELL_BRK": {
+          "ok": true,
+          "full_count": 14,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        }
+      },
+      "all_prefix_ok": true
+    },
+    "I03": {
+      "key": "I03",
+      "file": "01_个股与ETF指标/03_个股量价共振副图.txt",
+      "full_formula_state": "真实",
+      "full_formula_note": "纯价量/指数价格公式，历史真实指数可复核",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 10,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_A2": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_A1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_B3": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "DUAL_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        }
+      ],
+      "targets": {
+        "SIG_A2": {
+          "ok": true,
+          "full_count": 6,
+          "prefix_count": 4,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_A1": {
+          "ok": true,
+          "full_count": 6,
+          "prefix_count": 4,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_B3": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "DUAL_RES": {
+          "ok": true,
+          "full_count": 0,
+          "prefix_count": 0,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": false
+        },
+        "BOT_DIV": {
+          "ok": true,
+          "full_count": 5,
+          "prefix_count": 5,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "TOP_DIV": {
+          "ok": true,
+          "full_count": 5,
+          "prefix_count": 5,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        }
+      },
+      "all_prefix_ok": true
+    },
+    "I04": {
+      "key": "I04",
+      "file": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+      "full_formula_state": "未知",
+      "full_formula_note": "CAPITAL/FINVALUE/FINONE/NAMELIKE等当前快照非PIT，完整公式历史回放状态未知",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 225,
+              "prefix_count": 139,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 231,
+              "prefix_count": 131,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 241,
+              "prefix_count": 141,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 241,
+              "prefix_count": 141,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 225,
+              "prefix_count": 125,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 240,
+              "prefix_count": 140,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": true,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 97,
+              "prefix_count": 97,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 76,
+              "prefix_count": 76,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 708,
+              "prefix_count": 608,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": true,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 67,
+              "prefix_count": 67,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 53,
+              "prefix_count": 53,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 735,
+              "prefix_count": 635,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "pit_proxy_core_subformula",
+          "ok": true,
+          "any_nonzero": true,
+          "all_changing": false,
+          "targets": {
+            "PASS": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "PREFER": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": false
+            },
+            "SCORE_GT_60": {
+              "ok": true,
+              "full_count": 709,
+              "prefix_count": 609,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实",
+          "proxy_note": "PIT proxy core subformula only; full formula unknown"
+        }
+      ],
+      "targets": {},
+      "all_prefix_ok": true
+    },
+    "I05": {
+      "key": "I05",
+      "file": "02_指数指标/01_指数波浪缠论主图.txt",
+      "full_formula_state": "真实",
+      "full_formula_note": "纯价量/指数价格公式，历史真实指数可复核",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 12,
+              "prefix_count": 10,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 13,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 12,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 16,
+              "prefix_count": 13,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 18,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 13,
+              "prefix_count": 11,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 13,
+              "prefix_count": 11,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 17,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 18,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 12,
+              "prefix_count": 10,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_C3": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_RES": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        }
+      ],
+      "targets": {
+        "SIG_C1": {
+          "ok": true,
+          "full_count": 18,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_C2": {
+          "ok": true,
+          "full_count": 12,
+          "prefix_count": 10,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_C3": {
+          "ok": true,
+          "full_count": 9,
+          "prefix_count": 9,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_ZDEEP": {
+          "ok": true,
+          "full_count": 8,
+          "prefix_count": 7,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_TOP": {
+          "ok": true,
+          "full_count": 14,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_RES": {
+          "ok": true,
+          "full_count": 5,
+          "prefix_count": 4,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_KDJ": {
+          "ok": true,
+          "full_count": 11,
+          "prefix_count": 9,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        }
+      },
+      "all_prefix_ok": true
+    },
+    "I06": {
+      "key": "I06",
+      "file": "02_指数指标/02_指数自适应深坑副图.txt",
+      "full_formula_state": "真实",
+      "full_formula_note": "纯价量/指数价格公式，历史真实指数可复核",
+      "windows": [
+        {
+          "window_length": 500,
+          "start_date": 20160104,
+          "end_date": 20180117,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20180118,
+          "end_date": 20200213,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20200214,
+          "end_date": 20220304,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20220307,
+          "end_date": 20240326,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 12,
+              "prefix_count": 10,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 2,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 9,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": false
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20240327,
+          "end_date": 20260421,
+          "effective_rows": 500,
+          "cut": 400,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 2,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 1,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 4,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 400,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 500,
+          "start_date": 20241209,
+          "end_date": 20261228,
+          "effective_rows": 499,
+          "cut": 399,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 7,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 1,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 0,
+              "prefix_count": 0,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": false
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 399,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20160104,
+          "end_date": 20200213,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 13,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 12,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 16,
+              "prefix_count": 13,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 6,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20200214,
+          "end_date": 20240326,
+          "effective_rows": 1000,
+          "cut": 900,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 18,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 13,
+              "prefix_count": 11,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 8,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 17,
+              "prefix_count": 16,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 10,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 6,
+              "prefix_count": 4,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 3,
+              "prefix_count": 3,
+              "prefix_status": "OK",
+              "cut": 900,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        },
+        {
+          "window_length": 1000,
+          "start_date": 20221116,
+          "end_date": 20261228,
+          "effective_rows": 999,
+          "cut": 899,
+          "mode": "full_formula",
+          "ok": true,
+          "targets": {
+            "SIG_C1": {
+              "ok": true,
+              "full_count": 18,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_C2": {
+              "ok": true,
+              "full_count": 12,
+              "prefix_count": 10,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_ZDEEP": {
+              "ok": true,
+              "full_count": 8,
+              "prefix_count": 7,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_TOP": {
+              "ok": true,
+              "full_count": 14,
+              "prefix_count": 14,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "SIG_KDJ": {
+              "ok": true,
+              "full_count": 11,
+              "prefix_count": 9,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "BOT_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            },
+            "TOP_DIV": {
+              "ok": true,
+              "full_count": 5,
+              "prefix_count": 5,
+              "prefix_status": "OK",
+              "cut": 899,
+              "changing_values": true
+            }
+          },
+          "evidence_state": "真实"
+        }
+      ],
+      "targets": {
+        "SIG_C1": {
+          "ok": true,
+          "full_count": 18,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_C2": {
+          "ok": true,
+          "full_count": 12,
+          "prefix_count": 10,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_ZDEEP": {
+          "ok": true,
+          "full_count": 8,
+          "prefix_count": 7,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_TOP": {
+          "ok": true,
+          "full_count": 14,
+          "prefix_count": 14,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "SIG_KDJ": {
+          "ok": true,
+          "full_count": 11,
+          "prefix_count": 9,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "BOT_DIV": {
+          "ok": true,
+          "full_count": 5,
+          "prefix_count": 5,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        },
+        "TOP_DIV": {
+          "ok": true,
+          "full_count": 5,
+          "prefix_count": 5,
+          "prefix_status": "OK",
+          "cut": 899,
+          "changing_values": true
+        }
+      },
+      "all_prefix_ok": true
+    }
+  },
+  "all_real_index_prefix_windows_ok": true,
+  "indicator_summary": {
+    "I01": {
+      "full_formula_state": "未知",
+      "evidence_state": "真实",
+      "note": "完整公式非PIT快照字段，历史回放状态未知；仅PIT代理核心子公式真实指数滚动窗口前缀核验"
+    },
+    "I02": {
+      "full_formula_state": "真实",
+      "evidence_state": "真实"
+    },
+    "I03": {
+      "full_formula_state": "真实",
+      "evidence_state": "真实"
+    },
+    "I04": {
+      "full_formula_state": "未知",
+      "evidence_state": "真实",
+      "note": "完整公式FINANCE/FINONE/NAMELIKE非PIT，历史回放状态未知；仅PIT代理核心子公式真实指数滚动窗口前缀核验"
+    },
+    "I05": {
+      "full_formula_state": "真实",
+      "evidence_state": "真实"
+    },
+    "I06": {
+      "full_formula_state": "真实",
+      "evidence_state": "真实"
+    }
+  }
+}

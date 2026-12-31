@@ -1,0 +1,6512 @@
+{
+  "generated_at": "2026-12-29 09:06:54",
+  "research_version": "v2.5.0-R7",
+  "status": "Research Only / HOLD",
+  "task_book": {
+    "path": "D:\\Projects\\tdx-screener-indicator-system\\docs\\通达信选股与指标-v2.5.0-R7-开发任务书.md",
+    "exists": true,
+    "bytes": 16754,
+    "sha256": "1fe1282ff24d202791bbee1a8195ff1cf9f9a0dac63d43d8cac7c0184af36f02",
+    "expected_sha256": "1FE1282FF24D202791BBEE1A8195FF1CF9F9A0DAC63D43D8CAC7C0184AF36F02",
+    "sha256_case_insensitive_match": true
+  },
+  "runtime": {
+    "python_executable": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+    "python_version": "3.12.12 (main, Dec  9 2025, 19:02:55) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "preferred_encoding": "cp936",
+    "filesystem_encoding": "utf-8",
+    "stdout_encoding": "utf-8",
+    "env": {
+      "PYTHONIOENCODING": "utf-8:surrogateescape",
+      "PYTHONUTF8": null,
+      "PYTHONDONTWRITEBYTECODE": null,
+      "VIRTUAL_ENV": null
+    }
+  },
+  "workspace": {
+    "cwd": "D:\\Projects\\tdx-screener-indicator-system",
+    "repo_root": "D:\\Projects\\tdx-screener-indicator-system",
+    "evidence_dir": "D:\\Projects\\tdx-screener-indicator-system\\evidence\\v2.5.0-R7",
+    "evidence_dir_inside_repo": true,
+    "evidence_dir_overlaps_r6": false
+  },
+  "git": {
+    "branch": {
+      "returncode": 0,
+      "stdout": "main",
+      "stderr": ""
+    },
+    "head": {
+      "returncode": 0,
+      "stdout": "0fe360257993ce702d85fbd100f1baae39eda459",
+      "stderr": ""
+    },
+    "status_short": {
+      "returncode": 0,
+      "stdout": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"",
+      "stderr": ""
+    },
+    "remotes": {
+      "returncode": 0,
+      "stdout": "origin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (fetch)\norigin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (push)",
+      "stderr": ""
+    },
+    "worktrees": {
+      "returncode": 0,
+      "stdout": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main",
+      "stderr": ""
+    }
+  },
+  "repo_hygiene": {
+    "github_workflows": [],
+    "pycache_dirs": [],
+    "pyc_files": [],
+    "repo_file_count_excluding_git": 366,
+    "evidence_files_preexisting": [
+      "g0_environment.json",
+      "g0_protected_baseline.json",
+      "g0_resource_check.json",
+      "scripts/r7_common.py",
+      "scripts/r7_g0_environment.py"
+    ]
+  },
+  "database": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "exists": true,
+    "is_file": true,
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "mtime_local": "2026-12-29 09:06:55",
+    "side_files_present": [],
+    "r6_precheck": {
+      "bytes": 3426447360,
+      "mtime_epoch": 1798445145.38142,
+      "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47"
+    },
+    "matches_r6_size_and_mtime": true,
+    "query_only_flag": 1,
+    "tables": [
+      "adjust_events",
+      "daily_prices",
+      "etl_runs",
+      "excluded_codes",
+      "fin_fields",
+      "financials",
+      "index_daily",
+      "index_meta",
+      "industry_name",
+      "jy_library",
+      "jy_member",
+      "jy_unmatched",
+      "manual_overrides",
+      "market_daily",
+      "market_fields",
+      "meta",
+      "share_capital",
+      "source_files",
+      "source_periods",
+      "sqlite_sequence",
+      "sqlite_stat1",
+      "stock_industry",
+      "stocks",
+      "sw_index_catalog",
+      "trading_calendar"
+    ],
+    "table_row_counts": {
+      "adjust_events": 59208,
+      "daily_prices": 18519055,
+      "etl_runs": 18,
+      "excluded_codes": 0,
+      "fin_fields": 658,
+      "financials": 294750,
+      "index_daily": 6814436,
+      "index_meta": 2141,
+      "industry_name": 599,
+      "jy_library": 1024,
+      "jy_member": 29310,
+      "jy_unmatched": 6556,
+      "manual_overrides": 0,
+      "market_daily": 3027,
+      "market_fields": 33,
+      "meta": 31,
+      "share_capital": 132834,
+      "source_files": 11554,
+      "source_periods": 148,
+      "sqlite_sequence": 1,
+      "sqlite_stat1": 25,
+      "stock_industry": 5670,
+      "stocks": 5925,
+      "sw_index_catalog": 414,
+      "trading_calendar": 13159
+    },
+    "schema": {
+      "adjust_events": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "seq",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 4
+        },
+        {
+          "cid": 4,
+          "name": "category",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "cash_per10",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "rights_price",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "bonus_per10",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "rights_per10",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "m_factor",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "c_amount",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "confidence",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "daily_prices": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "open_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "high_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "low_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "close_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "open_qfq",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "high_qfq",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "low_qfq",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "close_qfq",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "amount_yuan",
+          "type": "REAL",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "volume_shares",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "prev_close_raw",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "source_code",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "etl_runs": [
+        {
+          "cid": 0,
+          "name": "run_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "stage",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "started",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "finished",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "counters_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "message",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "excluded_codes": [
+        {
+          "cid": 0,
+          "name": "market",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "last_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "evidence_json",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "fin_fields": [
+        {
+          "cid": 0,
+          "name": "field_no",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "col",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "financials": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "report_date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "avail_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "f001",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "f002",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "f003",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "f004",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "f005",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "f006",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "f007",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "f008",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "f009",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "f010",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "f011",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "f012",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "f013",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "f014",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "f015",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "f016",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "f017",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 20,
+          "name": "f018",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 21,
+          "name": "f019",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 22,
+          "name": "f020",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 23,
+          "name": "f021",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 24,
+          "name": "f022",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 25,
+          "name": "f023",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 26,
+          "name": "f024",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 27,
+          "name": "f025",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 28,
+          "name": "f026",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 29,
+          "name": "f027",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 30,
+          "name": "f028",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 31,
+          "name": "f029",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 32,
+          "name": "f030",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 33,
+          "name": "f031",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 34,
+          "name": "f032",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 35,
+          "name": "f033",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 36,
+          "name": "f034",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 37,
+          "name": "f035",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 38,
+          "name": "f036",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 39,
+          "name": "f037",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 40,
+          "name": "f038",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 41,
+          "name": "f039",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 42,
+          "name": "f040",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 43,
+          "name": "f041",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 44,
+          "name": "f042",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 45,
+          "name": "f043",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 46,
+          "name": "f044",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 47,
+          "name": "f045",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 48,
+          "name": "f046",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 49,
+          "name": "f047",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 50,
+          "name": "f048",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 51,
+          "name": "f049",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 52,
+          "name": "f050",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 53,
+          "name": "f051",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 54,
+          "name": "f052",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 55,
+          "name": "f053",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 56,
+          "name": "f054",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 57,
+          "name": "f055",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 58,
+          "name": "f056",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 59,
+          "name": "f057",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 60,
+          "name": "f058",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 61,
+          "name": "f059",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 62,
+          "name": "f060",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 63,
+          "name": "f061",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 64,
+          "name": "f062",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 65,
+          "name": "f063",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 66,
+          "name": "f064",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 67,
+          "name": "f065",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 68,
+          "name": "f066",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 69,
+          "name": "f067",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 70,
+          "name": "f068",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 71,
+          "name": "f069",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 72,
+          "name": "f070",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 73,
+          "name": "f071",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 74,
+          "name": "f072",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 75,
+          "name": "f073",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 76,
+          "name": "f074",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 77,
+          "name": "f075",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 78,
+          "name": "f076",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 79,
+          "name": "f077",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 80,
+          "name": "f078",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 81,
+          "name": "f079",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 82,
+          "name": "f080",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 83,
+          "name": "f081",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 84,
+          "name": "f082",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 85,
+          "name": "f083",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 86,
+          "name": "f084",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 87,
+          "name": "f085",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 88,
+          "name": "f086",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 89,
+          "name": "f087",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 90,
+          "name": "f088",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 91,
+          "name": "f089",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 92,
+          "name": "f090",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 93,
+          "name": "f091",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 94,
+          "name": "f092",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 95,
+          "name": "f093",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 96,
+          "name": "f094",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 97,
+          "name": "f095",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 98,
+          "name": "f096",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 99,
+          "name": "f097",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 100,
+          "name": "f098",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 101,
+          "name": "f099",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 102,
+          "name": "f100",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 103,
+          "name": "f101",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 104,
+          "name": "f102",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 105,
+          "name": "f103",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 106,
+          "name": "f104",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 107,
+          "name": "f105",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 108,
+          "name": "f106",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 109,
+          "name": "f107",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 110,
+          "name": "f108",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 111,
+          "name": "f109",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 112,
+          "name": "f110",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 113,
+          "name": "f111",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 114,
+          "name": "f112",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 115,
+          "name": "f113",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 116,
+          "name": "f114",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 117,
+          "name": "f115",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 118,
+          "name": "f116",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 119,
+          "name": "f117",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 120,
+          "name": "f118",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 121,
+          "name": "f119",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 122,
+          "name": "f120",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 123,
+          "name": "f121",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 124,
+          "name": "f122",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 125,
+          "name": "f123",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 126,
+          "name": "f124",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 127,
+          "name": "f125",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 128,
+          "name": "f126",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 129,
+          "name": "f127",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 130,
+          "name": "f128",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 131,
+          "name": "f129",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 132,
+          "name": "f130",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 133,
+          "name": "f131",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 134,
+          "name": "f132",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 135,
+          "name": "f133",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 136,
+          "name": "f134",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 137,
+          "name": "f135",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 138,
+          "name": "f136",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 139,
+          "name": "f137",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 140,
+          "name": "f138",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 141,
+          "name": "f139",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 142,
+          "name": "f140",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 143,
+          "name": "f141",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 144,
+          "name": "f142",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 145,
+          "name": "f143",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 146,
+          "name": "f144",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 147,
+          "name": "f145",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 148,
+          "name": "f146",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 149,
+          "name": "f147",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 150,
+          "name": "f148",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 151,
+          "name": "f149",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 152,
+          "name": "f150",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 153,
+          "name": "f151",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 154,
+          "name": "f152",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 155,
+          "name": "f153",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 156,
+          "name": "f154",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 157,
+          "name": "f155",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 158,
+          "name": "f156",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 159,
+          "name": "f157",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 160,
+          "name": "f158",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 161,
+          "name": "f159",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 162,
+          "name": "f160",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 163,
+          "name": "f161",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 164,
+          "name": "f162",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 165,
+          "name": "f163",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 166,
+          "name": "f164",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 167,
+          "name": "f165",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 168,
+          "name": "f166",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 169,
+          "name": "f167",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 170,
+          "name": "f168",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 171,
+          "name": "f169",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 172,
+          "name": "f170",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 173,
+          "name": "f171",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 174,
+          "name": "f172",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 175,
+          "name": "f173",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 176,
+          "name": "f174",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 177,
+          "name": "f175",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 178,
+          "name": "f176",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 179,
+          "name": "f177",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 180,
+          "name": "f178",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 181,
+          "name": "f179",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 182,
+          "name": "f180",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 183,
+          "name": "f181",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 184,
+          "name": "f182",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 185,
+          "name": "f183",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 186,
+          "name": "f184",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 187,
+          "name": "f185",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 188,
+          "name": "f186",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 189,
+          "name": "f187",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 190,
+          "name": "f188",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 191,
+          "name": "f189",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 192,
+          "name": "f190",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 193,
+          "name": "f191",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 194,
+          "name": "f192",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 195,
+          "name": "f193",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 196,
+          "name": "f194",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 197,
+          "name": "f195",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 198,
+          "name": "f196",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 199,
+          "name": "f197",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 200,
+          "name": "f198",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 201,
+          "name": "f199",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 202,
+          "name": "f200",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 203,
+          "name": "f201",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 204,
+          "name": "f202",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 205,
+          "name": "f203",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 206,
+          "name": "f204",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 207,
+          "name": "f205",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 208,
+          "name": "f206",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 209,
+          "name": "f207",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 210,
+          "name": "f208",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 211,
+          "name": "f209",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 212,
+          "name": "f210",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 213,
+          "name": "f211",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 214,
+          "name": "f212",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 215,
+          "name": "f213",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 216,
+          "name": "f214",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 217,
+          "name": "f215",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 218,
+          "name": "f216",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 219,
+          "name": "f217",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 220,
+          "name": "f218",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 221,
+          "name": "f219",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 222,
+          "name": "f220",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 223,
+          "name": "f221",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 224,
+          "name": "f222",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 225,
+          "name": "f223",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 226,
+          "name": "f224",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 227,
+          "name": "f225",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 228,
+          "name": "f226",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 229,
+          "name": "f227",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 230,
+          "name": "f228",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 231,
+          "name": "f229",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 232,
+          "name": "f230",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 233,
+          "name": "f231",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 234,
+          "name": "f232",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 235,
+          "name": "f233",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 236,
+          "name": "f234",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 237,
+          "name": "f235",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 238,
+          "name": "f236",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 239,
+          "name": "f237",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 240,
+          "name": "f238",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 241,
+          "name": "f239",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 242,
+          "name": "f240",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 243,
+          "name": "f241",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 244,
+          "name": "f242",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 245,
+          "name": "f243",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 246,
+          "name": "f244",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 247,
+          "name": "f245",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 248,
+          "name": "f246",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 249,
+          "name": "f247",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 250,
+          "name": "f248",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 251,
+          "name": "f249",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 252,
+          "name": "f250",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 253,
+          "name": "f251",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 254,
+          "name": "f252",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 255,
+          "name": "f253",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 256,
+          "name": "f254",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 257,
+          "name": "f255",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 258,
+          "name": "f256",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 259,
+          "name": "f257",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 260,
+          "name": "f258",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 261,
+          "name": "f259",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 262,
+          "name": "f260",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 263,
+          "name": "f261",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 264,
+          "name": "f262",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 265,
+          "name": "f263",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 266,
+          "name": "f264",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 267,
+          "name": "f265",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 268,
+          "name": "f266",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 269,
+          "name": "f267",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 270,
+          "name": "f268",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 271,
+          "name": "f269",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 272,
+          "name": "f270",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 273,
+          "name": "f271",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 274,
+          "name": "f272",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 275,
+          "name": "f273",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 276,
+          "name": "f274",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 277,
+          "name": "f275",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 278,
+          "name": "f276",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 279,
+          "name": "f277",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 280,
+          "name": "f278",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 281,
+          "name": "f279",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 282,
+          "name": "f280",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 283,
+          "name": "f281",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 284,
+          "name": "f282",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 285,
+          "name": "f283",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 286,
+          "name": "f284",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 287,
+          "name": "f285",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 288,
+          "name": "f286",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 289,
+          "name": "f287",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 290,
+          "name": "f288",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 291,
+          "name": "f289",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 292,
+          "name": "f290",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 293,
+          "name": "f291",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 294,
+          "name": "f292",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 295,
+          "name": "f293",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 296,
+          "name": "f294",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 297,
+          "name": "f295",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 298,
+          "name": "f296",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 299,
+          "name": "f297",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 300,
+          "name": "f298",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 301,
+          "name": "f299",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 302,
+          "name": "f300",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 303,
+          "name": "f301",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 304,
+          "name": "f302",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 305,
+          "name": "f303",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 306,
+          "name": "f304",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 307,
+          "name": "f305",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 308,
+          "name": "f306",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 309,
+          "name": "f307",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 310,
+          "name": "f308",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 311,
+          "name": "f309",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 312,
+          "name": "f310",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 313,
+          "name": "f311",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 314,
+          "name": "f312",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 315,
+          "name": "f313",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 316,
+          "name": "f314",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 317,
+          "name": "f315",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 318,
+          "name": "f316",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 319,
+          "name": "f317",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 320,
+          "name": "f318",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 321,
+          "name": "f319",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 322,
+          "name": "f320",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 323,
+          "name": "f321",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 324,
+          "name": "f322",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 325,
+          "name": "f323",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 326,
+          "name": "f324",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 327,
+          "name": "f325",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 328,
+          "name": "f326",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 329,
+          "name": "f327",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 330,
+          "name": "f328",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 331,
+          "name": "f329",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 332,
+          "name": "f330",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 333,
+          "name": "f331",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 334,
+          "name": "f332",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 335,
+          "name": "f333",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 336,
+          "name": "f334",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 337,
+          "name": "f335",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 338,
+          "name": "f336",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 339,
+          "name": "f337",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 340,
+          "name": "f338",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 341,
+          "name": "f339",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 342,
+          "name": "f340",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 343,
+          "name": "f341",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 344,
+          "name": "f342",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 345,
+          "name": "f343",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 346,
+          "name": "f344",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 347,
+          "name": "f345",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 348,
+          "name": "f346",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 349,
+          "name": "f347",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 350,
+          "name": "f348",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 351,
+          "name": "f349",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 352,
+          "name": "f350",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 353,
+          "name": "f351",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 354,
+          "name": "f352",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 355,
+          "name": "f353",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 356,
+          "name": "f354",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 357,
+          "name": "f355",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 358,
+          "name": "f356",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 359,
+          "name": "f357",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 360,
+          "name": "f358",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 361,
+          "name": "f359",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 362,
+          "name": "f360",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 363,
+          "name": "f361",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 364,
+          "name": "f362",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 365,
+          "name": "f363",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 366,
+          "name": "f364",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 367,
+          "name": "f365",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 368,
+          "name": "f366",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 369,
+          "name": "f367",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 370,
+          "name": "f368",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 371,
+          "name": "f369",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 372,
+          "name": "f370",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 373,
+          "name": "f371",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 374,
+          "name": "f372",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 375,
+          "name": "f373",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 376,
+          "name": "f374",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 377,
+          "name": "f375",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 378,
+          "name": "f376",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 379,
+          "name": "f377",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 380,
+          "name": "f378",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 381,
+          "name": "f379",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 382,
+          "name": "f380",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 383,
+          "name": "f381",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 384,
+          "name": "f382",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 385,
+          "name": "f383",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 386,
+          "name": "f384",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 387,
+          "name": "f385",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 388,
+          "name": "f386",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 389,
+          "name": "f387",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 390,
+          "name": "f388",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 391,
+          "name": "f389",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 392,
+          "name": "f390",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 393,
+          "name": "f391",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 394,
+          "name": "f392",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 395,
+          "name": "f393",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 396,
+          "name": "f394",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 397,
+          "name": "f395",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 398,
+          "name": "f396",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 399,
+          "name": "f397",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 400,
+          "name": "f398",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 401,
+          "name": "f399",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 402,
+          "name": "f400",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 403,
+          "name": "f401",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 404,
+          "name": "f402",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 405,
+          "name": "f403",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 406,
+          "name": "f404",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 407,
+          "name": "f405",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 408,
+          "name": "f406",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 409,
+          "name": "f407",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 410,
+          "name": "f408",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 411,
+          "name": "f409",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 412,
+          "name": "f410",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 413,
+          "name": "f411",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 414,
+          "name": "f412",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 415,
+          "name": "f413",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 416,
+          "name": "f414",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 417,
+          "name": "f415",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 418,
+          "name": "f416",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 419,
+          "name": "f417",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 420,
+          "name": "f418",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 421,
+          "name": "f419",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 422,
+          "name": "f420",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 423,
+          "name": "f421",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 424,
+          "name": "f422",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 425,
+          "name": "f423",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 426,
+          "name": "f424",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 427,
+          "name": "f425",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 428,
+          "name": "f426",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 429,
+          "name": "f427",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 430,
+          "name": "f428",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 431,
+          "name": "f429",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 432,
+          "name": "f430",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 433,
+          "name": "f431",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 434,
+          "name": "f432",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 435,
+          "name": "f433",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 436,
+          "name": "f434",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 437,
+          "name": "f435",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 438,
+          "name": "f436",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 439,
+          "name": "f437",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 440,
+          "name": "f438",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 441,
+          "name": "f439",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 442,
+          "name": "f440",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 443,
+          "name": "f441",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 444,
+          "name": "f442",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 445,
+          "name": "f443",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 446,
+          "name": "f444",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 447,
+          "name": "f445",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 448,
+          "name": "f446",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 449,
+          "name": "f447",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 450,
+          "name": "f448",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 451,
+          "name": "f449",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 452,
+          "name": "f450",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 453,
+          "name": "f451",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 454,
+          "name": "f452",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 455,
+          "name": "f453",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 456,
+          "name": "f454",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 457,
+          "name": "f455",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 458,
+          "name": "f456",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 459,
+          "name": "f457",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 460,
+          "name": "f458",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 461,
+          "name": "f459",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 462,
+          "name": "f460",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 463,
+          "name": "f461",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 464,
+          "name": "f462",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 465,
+          "name": "f463",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 466,
+          "name": "f464",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 467,
+          "name": "f465",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 468,
+          "name": "f466",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 469,
+          "name": "f467",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 470,
+          "name": "f468",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 471,
+          "name": "f469",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 472,
+          "name": "f470",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 473,
+          "name": "f471",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 474,
+          "name": "f472",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 475,
+          "name": "f473",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 476,
+          "name": "f474",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 477,
+          "name": "f475",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 478,
+          "name": "f476",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 479,
+          "name": "f477",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 480,
+          "name": "f478",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 481,
+          "name": "f479",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 482,
+          "name": "f480",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 483,
+          "name": "f481",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 484,
+          "name": "f482",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 485,
+          "name": "f483",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 486,
+          "name": "f484",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 487,
+          "name": "f485",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 488,
+          "name": "f486",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 489,
+          "name": "f487",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 490,
+          "name": "f488",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 491,
+          "name": "f489",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 492,
+          "name": "f490",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 493,
+          "name": "f491",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 494,
+          "name": "f492",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 495,
+          "name": "f493",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 496,
+          "name": "f494",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 497,
+          "name": "f495",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 498,
+          "name": "f496",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 499,
+          "name": "f497",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 500,
+          "name": "f498",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 501,
+          "name": "f499",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 502,
+          "name": "f500",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 503,
+          "name": "f501",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 504,
+          "name": "f502",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 505,
+          "name": "f503",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 506,
+          "name": "f504",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 507,
+          "name": "f505",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 508,
+          "name": "f506",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 509,
+          "name": "f507",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 510,
+          "name": "f508",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 511,
+          "name": "f509",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 512,
+          "name": "f510",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 513,
+          "name": "f511",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 514,
+          "name": "f512",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 515,
+          "name": "f513",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 516,
+          "name": "f514",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 517,
+          "name": "f515",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 518,
+          "name": "f516",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 519,
+          "name": "f517",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 520,
+          "name": "f518",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 521,
+          "name": "f519",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 522,
+          "name": "f520",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 523,
+          "name": "f521",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 524,
+          "name": "f522",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 525,
+          "name": "f523",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 526,
+          "name": "f524",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 527,
+          "name": "f525",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 528,
+          "name": "f526",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 529,
+          "name": "f527",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 530,
+          "name": "f528",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 531,
+          "name": "f529",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 532,
+          "name": "f530",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 533,
+          "name": "f531",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 534,
+          "name": "f532",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 535,
+          "name": "f533",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 536,
+          "name": "f534",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 537,
+          "name": "f535",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 538,
+          "name": "f536",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 539,
+          "name": "f537",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 540,
+          "name": "f538",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 541,
+          "name": "f539",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 542,
+          "name": "f540",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 543,
+          "name": "f541",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 544,
+          "name": "f542",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 545,
+          "name": "f543",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 546,
+          "name": "f544",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 547,
+          "name": "f545",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 548,
+          "name": "f546",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 549,
+          "name": "f547",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 550,
+          "name": "f548",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 551,
+          "name": "f549",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 552,
+          "name": "f550",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 553,
+          "name": "f551",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 554,
+          "name": "f552",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 555,
+          "name": "f553",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 556,
+          "name": "f554",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 557,
+          "name": "f555",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 558,
+          "name": "f556",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 559,
+          "name": "f557",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 560,
+          "name": "f558",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 561,
+          "name": "f559",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 562,
+          "name": "f560",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 563,
+          "name": "f561",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 564,
+          "name": "f562",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 565,
+          "name": "f563",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 566,
+          "name": "f564",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 567,
+          "name": "f565",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 568,
+          "name": "f566",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 569,
+          "name": "f567",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 570,
+          "name": "f568",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 571,
+          "name": "f569",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 572,
+          "name": "f570",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 573,
+          "name": "f571",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 574,
+          "name": "f572",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 575,
+          "name": "f573",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 576,
+          "name": "f574",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 577,
+          "name": "f575",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 578,
+          "name": "f576",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 579,
+          "name": "f577",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 580,
+          "name": "f578",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 581,
+          "name": "f579",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 582,
+          "name": "f580",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 583,
+          "name": "f581",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 584,
+          "name": "f582",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 585,
+          "name": "f583",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 586,
+          "name": "f584",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 587,
+          "name": "f585",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 588,
+          "name": "f586",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 589,
+          "name": "f587",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 590,
+          "name": "f588",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 591,
+          "name": "f589",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 592,
+          "name": "f590",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 593,
+          "name": "f591",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 594,
+          "name": "f592",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 595,
+          "name": "f593",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 596,
+          "name": "f594",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 597,
+          "name": "f595",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 598,
+          "name": "f596",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 599,
+          "name": "f597",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 600,
+          "name": "f598",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 601,
+          "name": "f599",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 602,
+          "name": "f600",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 603,
+          "name": "f601",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 604,
+          "name": "f602",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 605,
+          "name": "f603",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 606,
+          "name": "f604",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 607,
+          "name": "f605",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 608,
+          "name": "f606",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 609,
+          "name": "f607",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 610,
+          "name": "f608",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 611,
+          "name": "f609",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 612,
+          "name": "f610",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 613,
+          "name": "f611",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 614,
+          "name": "f612",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 615,
+          "name": "f613",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 616,
+          "name": "f614",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 617,
+          "name": "f615",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 618,
+          "name": "f616",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 619,
+          "name": "f617",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 620,
+          "name": "f618",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 621,
+          "name": "f619",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 622,
+          "name": "f620",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 623,
+          "name": "f621",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 624,
+          "name": "f622",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 625,
+          "name": "f623",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 626,
+          "name": "f624",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 627,
+          "name": "f625",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 628,
+          "name": "f626",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 629,
+          "name": "f627",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 630,
+          "name": "f628",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 631,
+          "name": "f629",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 632,
+          "name": "f630",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 633,
+          "name": "f631",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 634,
+          "name": "f632",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 635,
+          "name": "f633",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 636,
+          "name": "f634",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 637,
+          "name": "f635",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 638,
+          "name": "f636",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 639,
+          "name": "f637",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 640,
+          "name": "f638",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 641,
+          "name": "f639",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 642,
+          "name": "f640",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 643,
+          "name": "f641",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 644,
+          "name": "f642",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 645,
+          "name": "f643",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 646,
+          "name": "f644",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 647,
+          "name": "f645",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 648,
+          "name": "f646",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 649,
+          "name": "f647",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 650,
+          "name": "f648",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 651,
+          "name": "f649",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 652,
+          "name": "f650",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 653,
+          "name": "f651",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 654,
+          "name": "f652",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 655,
+          "name": "f653",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 656,
+          "name": "f654",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 657,
+          "name": "f655",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 658,
+          "name": "f656",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 659,
+          "name": "f657",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 660,
+          "name": "f658",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "index_daily": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "open_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "high_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "low_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "close_raw",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "amount_yuan",
+          "type": "REAL",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "volume_lots",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "reserved",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "index_meta": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "market",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "first_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "last_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "bar_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "industry_name": [
+        {
+          "cid": 0,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "system",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "level",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "jy_library": [
+        {
+          "cid": 0,
+          "name": "library_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "title",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "update_tag",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "is_delete",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "content",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "keyword_raw",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "img_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "segment_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "entry_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "red_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "grade",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "grade_rate",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "sw_l1",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "sw_l2",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "sw_l3",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "parsed_json",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "jy_member": [
+        {
+          "cid": 0,
+          "name": "library_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "stock_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "segments",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "red",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "sources",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "jy_unmatched": [
+        {
+          "cid": 0,
+          "name": "library_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 1,
+          "name": "segment",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "sub",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "raw",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "manual_overrides": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "include",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "market_daily": [
+        {
+          "cid": 0,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "IH5_JCC_V",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "IF6_JCC_V",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "IC7_JCC_V",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "DBZJ15_FBA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "DBZJ15_ZBA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "LHB16_BAMT",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "LHB16_SAMT",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "LHB17_JGBA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "LHB17_JGSA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "LHB18_YYBBA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "LHB18_YYBSA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "LHB19_HSBA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "LHB19_HSSA",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "LB23_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "LB24_ZTNUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "LB24_DTNUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "YHTF27_AMT",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "CXG28_HH_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "CXG28_LL_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 20,
+          "name": "CXG29_H120_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 21,
+          "name": "CXG29_L120_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 22,
+          "name": "ZTGD30",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 23,
+          "name": "LB30_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 24,
+          "name": "UP31_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 25,
+          "name": "DOWN31_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 26,
+          "name": "CXG32_H20_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 27,
+          "name": "CXG32_L20_NUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 28,
+          "name": "ZTFD33_AMT",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 29,
+          "name": "DTFD33_AMT",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 30,
+          "name": "SZG34_VOL",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 31,
+          "name": "XDG34_VOL",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 32,
+          "name": "ZT35_HSBNUM",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 33,
+          "name": "ZT35_FBL",
+          "type": "REAL",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "market_fields": [
+        {
+          "cid": 0,
+          "name": "field",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "meta": [
+        {
+          "cid": 0,
+          "name": "key",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "value",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "share_capital": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "float_a_shares",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "total_shares",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        }
+      ],
+      "source_files": [
+        {
+          "cid": 0,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "market",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "rel_path",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "file_size",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "n_records",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "first_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "last_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "source_periods": [
+        {
+          "cid": 0,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "period",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "n_records",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "sqlite_sequence": [
+        {
+          "cid": 0,
+          "name": "name",
+          "type": "",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 1,
+          "name": "seq",
+          "type": "",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "sqlite_stat1": [
+        {
+          "cid": 0,
+          "name": "tbl",
+          "type": "",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 1,
+          "name": "idx",
+          "type": "",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "stat",
+          "type": "",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "stock_industry": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "tdx_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "tdx_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "tdx_l1_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "tdx_l1_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "tdx_l2_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "tdx_l2_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "csrc_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "csrc_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "csrc_l1_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "csrc_l1_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "csrc_l2_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "csrc_l2_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "csrc_l3_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "csrc_l3_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "stocks": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "market",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "board",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "list_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "active_status",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "active_hits",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "active_sources",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "quality_flags",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "qfq_status",
+          "type": "TEXT",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "adjust_event_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "first_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "last_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "bar_count",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "last_close_raw",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "source_pref",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "sw_index_catalog": [
+        {
+          "cid": 0,
+          "name": "code",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "level",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "catalog_date",
+          "type": "INTEGER",
+          "notnull": 0,
+          "pk": 0
+        }
+      ],
+      "trading_calendar": [
+        {
+          "cid": 0,
+          "name": "date",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "weekday",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "is_trading",
+          "type": "INTEGER",
+          "notnull": 1,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "source",
+          "type": "TEXT",
+          "notnull": 0,
+          "pk": 0
+        }
+      ]
+    },
+    "indexes": [
+      {
+        "name": "idx_daily_date",
+        "table": "daily_prices",
+        "sql": "CREATE INDEX idx_daily_date ON daily_prices(date)"
+      },
+      {
+        "name": "idx_fin_avail",
+        "table": "financials",
+        "sql": "CREATE INDEX idx_fin_avail ON financials(symbol,avail_date)"
+      },
+      {
+        "name": "idx_index_date",
+        "table": "index_daily",
+        "sql": "CREATE INDEX idx_index_date ON index_daily(date)"
+      },
+      {
+        "name": "idx_jy_member_symbol",
+        "table": "jy_member",
+        "sql": "CREATE INDEX idx_jy_member_symbol ON jy_member(symbol)"
+      },
+      {
+        "name": "idx_jy_unmatched_lib",
+        "table": "jy_unmatched",
+        "sql": "CREATE INDEX idx_jy_unmatched_lib ON jy_unmatched(library_id)"
+      },
+      {
+        "name": "idx_stock_industry_csrc1",
+        "table": "stock_industry",
+        "sql": "CREATE INDEX idx_stock_industry_csrc1 ON stock_industry(csrc_l1_code)"
+      },
+      {
+        "name": "idx_stock_industry_tdx1",
+        "table": "stock_industry",
+        "sql": "CREATE INDEX idx_stock_industry_tdx1 ON stock_industry(tdx_l1_code)"
+      },
+      {
+        "name": "idx_stocks_market_code",
+        "table": "stocks",
+        "sql": "CREATE INDEX idx_stocks_market_code ON stocks(market,code)"
+      },
+      {
+        "name": "idx_stocks_status",
+        "table": "stocks",
+        "sql": "CREATE INDEX idx_stocks_status ON stocks(active_status,board)"
+      },
+      {
+        "name": "sqlite_autoindex_fin_fields_1",
+        "table": "fin_fields",
+        "sql": null
+      },
+      {
+        "name": "sqlite_autoindex_sw_index_catalog_1",
+        "table": "sw_index_catalog",
+        "sql": null
+      }
+    ],
+    "write_attempt": {
+      "attempted": "CREATE TABLE r7_readonly_probe (x INTEGER)",
+      "blocked": true,
+      "error": "attempt to write a readonly database"
+    },
+    "stat_after": {
+      "bytes": 3426447360,
+      "mtime_epoch": 1798445145.3814201,
+      "unchanged": true
+    },
+    "side_files_after": [],
+    "sha256_before": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "sha256_matches_r6_precheck": true
+  },
+  "static_scan": {
+    "scanned_python_files": 49,
+    "roots": [
+      "research_cli.py",
+      "research/backtest",
+      "research/weekly",
+      "evidence/v2.5.0-R7/scripts"
+    ],
+    "hits": [],
+    "network_hits": [],
+    "trade_or_deploy_hits": [],
+    "limitation": "static source scan only; OS-level egress monitoring not performed"
+  },
+  "resource_check": {
+    "captured_at": "2026-12-29 09:06:59",
+    "threshold_gib": 10.0,
+    "source": "psutil",
+    "available_gib": 7.794,
+    "total_gib": 31.184,
+    "used_percent": 75.0,
+    "other_python_processes": [
+      {
+        "pid": 3532,
+        "name": "python.exe",
+        "rss_mb": 124.59,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 8000,
+        "name": "python.exe",
+        "rss_mb": 1.72,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 9624,
+        "name": "python.exe",
+        "rss_mb": 1.61,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 10724,
+        "name": "python.exe",
+        "rss_mb": 2.7,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 11196,
+        "name": "python.exe",
+        "rss_mb": 0.75,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 15124,
+        "name": "python.exe",
+        "rss_mb": 58.37,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 22028,
+        "name": "python.exe",
+        "rss_mb": 83.82,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 26552,
+        "name": "python.exe",
+        "rss_mb": 6.65,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 28728,
+        "name": "python.exe",
+        "rss_mb": 1.19,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28992,
+        "name": "python.exe",
+        "rss_mb": 5.38,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 29376,
+        "name": "python.exe",
+        "rss_mb": 5.5,
+        "cmdline": "C:\\Users\\Hayas\\.local\\bin\\python.exe -u -B parallel-cloud-runner.py"
+      },
+      {
+        "pid": 30656,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 33536,
+        "name": "python.exe",
+        "rss_mb": 58.56,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 37716,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 38836,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 43912,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44016,
+        "name": "python.exe",
+        "rss_mb": 58.14,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44792,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44824,
+        "name": "python.exe",
+        "rss_mb": 65.14,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 51696,
+        "name": "python.exe",
+        "rss_mb": 49.98,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 51700,
+        "name": "python.exe",
+        "rss_mb": 0.69,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54000,
+        "name": "python.exe",
+        "rss_mb": 36.09,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54084,
+        "name": "python.exe",
+        "rss_mb": 1.57,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 54104,
+        "name": "python.exe",
+        "rss_mb": 0.77,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 57932,
+        "name": "python.exe",
+        "rss_mb": 2.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 58184,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 58916,
+        "name": "python.exe",
+        "rss_mb": 58.51,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62580,
+        "name": "python.exe",
+        "rss_mb": 4.92,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62980,
+        "name": "python.exe",
+        "rss_mb": 4.88,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 63336,
+        "name": "python.exe",
+        "rss_mb": 1.83,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 66324,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmpXrCuox\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 66368,
+        "name": "python.exe",
+        "rss_mb": 1.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      }
+    ],
+    "other_heavy_backtests": [],
+    "heavy_gate_pass": false,
+    "heavy_gate_reason": "available memory 7.794 GiB < 10.0 GiB threshold"
+  },
+  "gate": {
+    "gate_id": "G0",
+    "status": "PASS",
+    "checks": {
+      "single_original_project_dir": true,
+      "no_new_repo_or_worktree": true,
+      "db_readonly_open": true,
+      "db_write_blocked": true,
+      "db_unchanged_stat": true,
+      "db_matches_r6_sha256": true,
+      "frozen_formulas_unchanged": true,
+      "evidence_dir_separate": true,
+      "no_github_workflows": true,
+      "no_network_imports_in_scan": true,
+      "heavy_replay_resource_gate_pass": false
+    },
+    "heavy_replay_resource_gate": {
+      "passed": false,
+      "reason": "available memory 7.794 GiB < 10.0 GiB threshold",
+      "available_gib": 7.794,
+      "threshold_gib": 10.0,
+      "other_heavy_backtests": [],
+      "action": "暂停重任务并保留阶段证据"
+    }
+  },
+  "all_checks_pass_except_resource_gate": true
+}

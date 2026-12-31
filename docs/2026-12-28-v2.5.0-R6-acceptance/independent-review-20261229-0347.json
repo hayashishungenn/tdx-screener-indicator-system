@@ -1,0 +1,52 @@
+{
+  "scope": "Independent integrity and targeted synthetic regression review; no whole historical rerun. Research Only/HOLD remains; six older source manifest mismatches, patched freeze and actual-run hashes verified; historical PIT gaps remain.",
+  "results": {
+    "deliverables_manifest_r6.json": {
+      "manifest_sha256": "78fa8d0b6794d864aa2800db48f7fb2fbd4dbff11f940f3183a6ca0543a76161",
+      "results": {
+        "acceptance_files": {
+          "matched": 121,
+          "total": 121,
+          "mismatches": []
+        },
+        "key_source_files": {
+          "matched": 109,
+          "total": 115,
+          "mismatches": [
+            "README.md",
+            "research/backtest/portfolio.py",
+            "research/backtest/test_r3_cli.py",
+            "research/backtest/test_r6_fixes.py",
+            "research/weekly/screen/mainboard/simulate.py",
+            "research/weekly/screen/mainboard/test_strategy.py"
+          ]
+        }
+      }
+    },
+    "freeze_manifest_r6_patched.json": {
+      "manifest_sha256": "4489d1340065d6079d54d67b99fc231a8f296519cf62929ff104490204ecaa34",
+      "results": {
+        "files": {
+          "matched": 99,
+          "total": 99,
+          "mismatches": []
+        }
+      }
+    },
+    "runs/real_20261228_patched/manifest_sha256.json": {
+      "manifest_sha256": "abfb7c7fa1c77b959cb66e0f34b2b5366e01bf319253b29035db7be7f60ccb4e",
+      "results": {
+        "deliverables": {
+          "matched": 29,
+          "total": 29,
+          "mismatches": []
+        }
+      }
+    }
+  },
+  "targeted_tests": {
+    "count": 19,
+    "failures": 0,
+    "log_sha256": "ee0ce7d249f653ca449d2788f1f5288382d9c3c972d0d69024e71f0ff2962a3c"
+  }
+}

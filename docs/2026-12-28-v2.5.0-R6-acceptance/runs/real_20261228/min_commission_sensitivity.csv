@@ -1,0 +1,4 @@
+portfolio_capital_yuan,basket_size,lot_size,minimum_commission_yuan,signals,filled,unfilled,unfilled_reasons,completed_trades,net_mean_pct,nav_total_return_pct,integer_lot_only,minimum_commission_binds
+100000.0,50,100,5.0,50,39,11,insufficient_cash_min_lot:11,39,-1.1256,-0.8091,True,True
+500000.0,50,100,5.0,50,50,0,,50,-0.6452,-0.6555,True,True
+2000000.0,50,100,5.0,50,50,0,,50,-0.6401,-0.6504,True,True

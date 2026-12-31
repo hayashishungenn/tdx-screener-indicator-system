@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-28 23:00:39",
+  "test_id": "T-CUT-real-subset+synthetic",
+  "anonymous_symbol_count": 160,
+  "date_range": "2022-10-01..20261228 copied subset (real DB read-only)",
+  "full_asof": 20261228,
+  "cut_asof": 20261130,
+  "runs": {
+    "full": {
+      "returncode": 0,
+      "elapsed_sec": 5.64,
+      "stderr_tail": "",
+      "trace_bytes": 3800457
+    },
+    "cut": {
+      "returncode": 0,
+      "elapsed_sec": 5.0,
+      "stderr_tail": "",
+      "trace_bytes": 3731897
+    }
+  },
+  "comparison": {
+    "signal_rows_compared": 775,
+    "signal_equal": true,
+    "nav_keys_compared": 20,
+    "nav_rows_compared": 14080,
+    "nav_mismatches": [],
+    "trades_compared": 775,
+    "entries_compared": 179,
+    "exits_compared": 179,
+    "trade_mismatches": [],
+    "all_equal": true
+  },
+  "synthetic": {
+    "full_asof": 20261231,
+    "cut_asof": 20261230,
+    "runs": {
+      "full": {
+        "returncode": 0,
+        "elapsed_sec": 1.5,
+        "trace_bytes": 1385462
+      },
+      "cut": {
+        "returncode": 0,
+        "elapsed_sec": 1.25,
+        "trace_bytes": 1356662
+      }
+    },
+    "comparison": {
+      "signal_rows_compared": 10,
+      "signal_equal": true,
+      "nav_keys_compared": 40,
+      "nav_rows_compared": 8450,
+      "nav_mismatches": [],
+      "trades_compared": 40,
+      "entries_compared": 40,
+      "exits_compared": 0,
+      "trade_mismatches": [],
+      "all_equal": true
+    },
+    "all_equal": true
+  },
+  "source_db_unchanged_stat": true,
+  "tmp_removed": true,
+  "synthetic_counterpart": "T-CUT synthetic full-vs-cut CLI trace above + test_r5_fixes/test_r1_cli logs",
+  "all_ok": true
+}

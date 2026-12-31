@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-28 23:15:02",
+  "preserved": {
+    "AGENTS.md": {
+      "before_sha256": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7",
+      "after_sha256": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7",
+      "unchanged": true
+    },
+    "research/weekly/2026-12-24-TDX-Helium-P0-时点复权与公式引擎整改任务书.md": {
+      "before_sha256": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d",
+      "after_sha256": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d",
+      "unchanged": true
+    },
+    "research/weekly/2026-12-24-主板选股回测真实性与周池任务书.md": {
+      "before_sha256": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749",
+      "after_sha256": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749",
+      "unchanged": true
+    }
+  },
+  "pre_existing_docs_changed": [],
+  "all_preserved_unchanged": true
+}

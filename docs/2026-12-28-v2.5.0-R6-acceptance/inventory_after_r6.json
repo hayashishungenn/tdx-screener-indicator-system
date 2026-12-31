@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-28 23:15:02",
+  "root": "D:\\Projects\\tdx-screener-indicator-system",
+  "git_branch": "main",
+  "git_head": "310a61bce515a9f5e29ac9cb403e670ceb107d68",
+  "git_status": [
+    " M .gitignore",
+    " M README.en.md",
+    " M README.md",
+    " M research/weekly/README.md",
+    " M research/weekly/factors.py",
+    " M research/weekly/risk_filter.py",
+    " M research/weekly/screen/README.md",
+    " M research/weekly/screen/mainboard/README.md",
+    " M research/weekly/screen/mainboard/backtest_truthfulness.py",
+    " M research/weekly/screen/mainboard/simulate.py",
+    " M research/weekly/screen/mainboard/strategy.py",
+    " M research/weekly/screen/mainboard/test_backtest_truthfulness.py",
+    " M research/weekly/screen/mainboard/test_strategy.py",
+    " M research/weekly/screen/test_weekly_pool.py",
+    " M research/weekly/screen/weekly_labels.py",
+    " M research/weekly/screen/weekly_pool.py",
+    " M research/weekly/test_risk.py",
+    " M scripts/backtest_q4_limit_streaks.py",
+    " M scripts/tdx_engine.py",
+    " M scripts/test_tdx_engine.py",
+    "?? AGENTS.md",
+    "?? docs/",
+    "?? research/backtest/",
+    "?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"",
+    "?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"",
+    "?? research/weekly/adjustment.py",
+    "?? research/weekly/market_calendar.py",
+    "?? research/weekly/pit.py",
+    "?? research/weekly/screen/mainboard/test_r1_fixes.py",
+    "?? research/weekly/screen/test_r1_fixes.py",
+    "?? research/weekly/test_r1_factors_pit.py",
+    "?? research_cli.py",
+    "?? scripts/README.md",
+    "?? scripts/test_backtest_q4_limit_streaks.py",
+    "?? scripts/test_r1_tdx_engine.py"
+  ],
+  "main_tree_ex_candidates": {
+    "files": 320,
+    "bytes": 26873012,
+    "pycache_files": 0
+  },
+  "candidate_dirs": {
+    "candidate-2026-12-27-310a61b": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0,
+      "pycache_files": 0
+    },
+    "candidate-2026-12-27-v2.5.0-research": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0,
+      "pycache_files": 0
+    },
+    "candidate-2026-12-27-v2.5.0-r3": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0,
+      "pycache_files": 0
+    },
+    "candidate-2026-12-27-v2.5.0-r4": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0,
+      "pycache_files": 0
+    }
+  },
+  "candidate_total": {
+    "files": 0,
+    "bytes": 0
+  },
+  "github_workflows_exists": false
+}

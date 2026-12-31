@@ -1,0 +1,1189 @@
+{
+  "generated_at": "2026-12-28 23:19:53",
+  "research_version": "v2.5.0-R6",
+  "acceptance_files": [
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/acceptance_evidence_r6.json",
+      "bytes": 93196,
+      "sha256": "42bbdd3c4f0e9605dca24f8a29a6d1435ac8b9ca1d715321a365bfedd6dc8c5e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/final_verification_r5.json",
+      "bytes": 6861,
+      "sha256": "b0b00b118603af35d623ee3ba8eef0402881e1bd79feb7219926406ae72cc8c0"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/tdx-screener-indicator-system-v2.5.0-R5-治理清单.md",
+      "bytes": 3940,
+      "sha256": "d5071584888192b6277b66cde09e8a989e9b91894d30c96c46e2bc13d72b4e89"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/tdx-screener-indicator-system-v2.5.0-R5-研究核验报告.md",
+      "bytes": 50761,
+      "sha256": "afe6b178fbba8329b195de65e6f1a47637f0a671ea51a302e94205b8dc2ccb04"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/config_r6_20261225.json",
+      "bytes": 10171,
+      "sha256": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/config_r6_20261228.json",
+      "bytes": 10171,
+      "sha256": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/db_postcheck_r6.json",
+      "bytes": 584,
+      "sha256": "105e27374a6b651436185839cfba36aaa8993311c4a0cd14ee733d8a1206ac3b"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/db_precheck_r6.json",
+      "bytes": 388,
+      "sha256": "098ca5cb0d0e1a1bdf7ba876cd5f03d62ae2a6cc6a3c6bc1fab04c8cbc2d0224"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/error_contracts_r6.json",
+      "bytes": 1839,
+      "sha256": "bfb1d513f700e75fd23b4604a4abda7f0d5628775dd431d0c211ea65f67169d8"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/freeze_manifest_r6.json",
+      "bytes": 15480,
+      "sha256": "2ed2b69f0503b82354745a556b9d51dc7b1215036715e2d22a589fefe027b545"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/frozen_formulas_pre_post_r6.json",
+      "bytes": 4905,
+      "sha256": "88a4e6089c5708cb63faebad448785dc45b59b959ba8c1a60fa54eb520f67852"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/inventory_after_r6.json",
+      "bytes": 2951,
+      "sha256": "7e63234f2c4e9521a0f1daafe43c223a0b9908a0ad63ce69ccefd632c156a745"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/inventory_before_r6.json",
+      "bytes": 1791,
+      "sha256": "e6e2c0c4b24638321906276fb4c100b0d2237778d1dfd452c3b890b89d6fc165"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/preserve_ledger_r6.json",
+      "bytes": 2901,
+      "sha256": "8b121f884a74d82c38ebf6dbf03326a1b479c0fb19277a6034bd1392b2e9c2ae"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/preserve_postcheck_r6.json",
+      "bytes": 993,
+      "sha256": "f83eb0d34face33482b34384fd79f38f4ba819853ee7feb6eed605b20519cd7f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/probes_r6.json",
+      "bytes": 5000,
+      "sha256": "3ffaf465ebcfb937a819be3021e297b660b21c81b12c8d61905666ce8a970c59"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/r5_r6_metrics_comparison_r6.json",
+      "bytes": 47881,
+      "sha256": "7e1e12cc6c79725b747d1a6baee2b9e58290858e531f133b48e697e09838b7fc"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/annual_performance.csv",
+      "bytes": 9715,
+      "sha256": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/bootstrap_block_length_sensitivity.csv",
+      "bytes": 12775,
+      "sha256": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/capacity_sensitivity.csv",
+      "bytes": 39065,
+      "sha256": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/config_snapshot.json",
+      "bytes": 10171,
+      "sha256": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/coverage.json",
+      "bytes": 19240,
+      "sha256": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisted_filter_funnel.csv",
+      "bytes": 11318,
+      "sha256": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisted_filter_funnel_summary.json",
+      "bytes": 4226,
+      "sha256": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisting_recovery_sensitivity.csv",
+      "bytes": 2344,
+      "sha256": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/experiment_registry.json",
+      "bytes": 10440,
+      "sha256": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/indicator_matrix.json",
+      "bytes": 25253,
+      "sha256": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/limit_policy_sensitivity.csv",
+      "bytes": 115767,
+      "sha256": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/manifest_sha256.json",
+      "bytes": 5186,
+      "sha256": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/min_commission_sensitivity.csv",
+      "bytes": 410,
+      "sha256": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/multiple_testing_summary.csv",
+      "bytes": 9419,
+      "sha256": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/real_capital_scenarios.csv",
+      "bytes": 40364,
+      "sha256": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/rules_registry.json",
+      "bytes": 13128,
+      "sha256": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/run_meta.json",
+      "bytes": 37266,
+      "sha256": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/signal_counts.csv",
+      "bytes": 1425,
+      "sha256": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/strata_summary.csv",
+      "bytes": 112647,
+      "sha256": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/strategy_matrix.json",
+      "bytes": 10641,
+      "sha256": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/summary_by_strategy_scope_window_cost_regime.csv",
+      "bytes": 10573023,
+      "sha256": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/trade_cost_breakdown_xg3.csv",
+      "bytes": 57466,
+      "sha256": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_folds.csv",
+      "bytes": 4169,
+      "sha256": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_status.json",
+      "bytes": 125,
+      "sha256": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_summary.csv",
+      "bytes": 183966,
+      "sha256": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_capital_scenarios.csv",
+      "bytes": 14194,
+      "sha256": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_checks.json",
+      "bytes": 879,
+      "sha256": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_fixed_sample.csv",
+      "bytes": 26525,
+      "sha256": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg4_subtrigger_diagnostics.csv",
+      "bytes": 3893,
+      "sha256": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg4_subtrigger_diagnostics.json",
+      "bytes": 17530,
+      "sha256": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225.record.json",
+      "bytes": 6636,
+      "sha256": "10ba071bc7664418ee87498e6c735c964c8063b647da9b5926a55df31ab29c83"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225.stdout.log",
+      "bytes": 45152,
+      "sha256": "a4b67ad398d1ae9907965f4fbb76645ff511cd9865950c7ae42d98834cca9818"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/annual_performance.csv",
+      "bytes": 9713,
+      "sha256": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/bootstrap_block_length_sensitivity.csv",
+      "bytes": 12780,
+      "sha256": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/capacity_sensitivity.csv",
+      "bytes": 39345,
+      "sha256": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/config_snapshot.json",
+      "bytes": 10171,
+      "sha256": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/coverage.json",
+      "bytes": 19239,
+      "sha256": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisted_filter_funnel.csv",
+      "bytes": 11321,
+      "sha256": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisted_filter_funnel_summary.json",
+      "bytes": 4227,
+      "sha256": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisting_recovery_sensitivity.csv",
+      "bytes": 2345,
+      "sha256": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/experiment_registry.json",
+      "bytes": 10440,
+      "sha256": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/indicator_matrix.json",
+      "bytes": 25253,
+      "sha256": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/limit_policy_sensitivity.csv",
+      "bytes": 116133,
+      "sha256": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/manifest_sha256.json",
+      "bytes": 5186,
+      "sha256": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/min_commission_sensitivity.csv",
+      "bytes": 410,
+      "sha256": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/multiple_testing_summary.csv",
+      "bytes": 9454,
+      "sha256": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/real_capital_scenarios.csv",
+      "bytes": 40614,
+      "sha256": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/rules_registry.json",
+      "bytes": 13128,
+      "sha256": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/run_meta.json",
+      "bytes": 37266,
+      "sha256": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/signal_counts.csv",
+      "bytes": 1425,
+      "sha256": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/strata_summary.csv",
+      "bytes": 112654,
+      "sha256": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/strategy_matrix.json",
+      "bytes": 10641,
+      "sha256": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/summary_by_strategy_scope_window_cost_regime.csv",
+      "bytes": 10591212,
+      "sha256": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/trade_cost_breakdown_xg3.csv",
+      "bytes": 57466,
+      "sha256": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_folds.csv",
+      "bytes": 4170,
+      "sha256": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_status.json",
+      "bytes": 125,
+      "sha256": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_summary.csv",
+      "bytes": 185441,
+      "sha256": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_capital_scenarios.csv",
+      "bytes": 14194,
+      "sha256": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_checks.json",
+      "bytes": 879,
+      "sha256": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_fixed_sample.csv",
+      "bytes": 26651,
+      "sha256": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg4_subtrigger_diagnostics.csv",
+      "bytes": 3893,
+      "sha256": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg4_subtrigger_diagnostics.json",
+      "bytes": 17530,
+      "sha256": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228.record.json",
+      "bytes": 6636,
+      "sha256": "1ffda44665479080494b922b0bf29b3c86fc0a978627eefcb1afd936933ae428"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228.stdout.log",
+      "bytes": 45149,
+      "sha256": "5c6e95ee92b1e6eae4eeb822481ae77384d912f45e2f1bb72d027da5b18231db"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/build_configs_r6.py",
+      "bytes": 2944,
+      "sha256": "35e15ff5fe161227dfdf451b1a095f3d5e8379b70287e2635cda77620d76daf1"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/build_report_r6.py",
+      "bytes": 28137,
+      "sha256": "1f9f70934076b35ba3332ba041fc7a12dd851035b07a65b771acfd582d9d1b13"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/check_zero_refs_r6.py",
+      "bytes": 2734,
+      "sha256": "72ce4e45e8e7a5063536798f45051e3c231da9b11299db41b61acf4fc3f8b0d0"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/compare_r5_r6.py",
+      "bytes": 8107,
+      "sha256": "6b554d283c71a44d5574487fe8a424e2112da56c248902b492258a1f4aab421e"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/finalize_evidence_r6.py",
+      "bytes": 8582,
+      "sha256": "3a5c289a33de920d94a1820659673da69033bc3e37168102811c771a9f263ff3"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/r6_preflight.py",
+      "bytes": 9929,
+      "sha256": "b1f6b6c4c0c3da783d27c3d1c21307cbf545765d5cc2fd6b405293a73302e5b1"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/run_real_cli_r6.py",
+      "bytes": 3821,
+      "sha256": "261e897380b6d50c32558cb8c85398d30456667a1a30a6b2f8d55ca62239c697"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/run_tests_r6.py",
+      "bytes": 3883,
+      "sha256": "f65c79f208dc87927593c26eb10ff7477f2ea4ab36206e4e13fed144c81b73e2"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_error_contracts_r6.py",
+      "bytes": 5844,
+      "sha256": "3a4be95ce8638c1360d96cab251aba0b4a276b9f57cbd99f94e28ef7b4507d94"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_probes_r6.py",
+      "bytes": 9258,
+      "sha256": "8cc0e4ad2ab50eaca3378dcc969b41c78d621f35b43345fd504ee2b161ba9245"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_truncation_r6.py",
+      "bytes": 13155,
+      "sha256": "5b6f840d81c09a09dc36cca2ac5a9b458e42bebc09c8dd9c7532defbb99a2c9d"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/workspace_postcheck_r6.py",
+      "bytes": 4577,
+      "sha256": "04f722940adf8e0c9bb6ef1434ab6b4fafc2be371ab35858940e1022fd76d57d"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/tdx-screener-indicator-system-v2.5.0-R6-治理与验收报告.md",
+      "bytes": 25455,
+      "sha256": "e880ff1f813b54c72e4a0352baf084a6a110f981b7748b8d7f7208c26bbe93c9"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_causal_truncation.log",
+      "bytes": 807,
+      "sha256": "6714a8e81a0df141cb3dd194c28db17aa710109754bd23dedb8a26876e0bdc16"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_cli.log",
+      "bytes": 369,
+      "sha256": "d9c657acb255b4b6debaa74d0eba3958c1394ea5bc3d20b619fd2f8a7ce75dee"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_indicators.log",
+      "bytes": 242,
+      "sha256": "a3e177bf5914bf5823008e342dcbeb971a12c27e773c163e4e3207230d9771ab"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_portfolio.log",
+      "bytes": 2084,
+      "sha256": "9499a7933c3e50005352d2515d83b030ed8051e952ab45e6b20d0c79582a18f8"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r3_cli.log",
+      "bytes": 410,
+      "sha256": "c6ab90f61a59a13ae9dd545fa57de182279fefd067bfe45d46ffb8368d88bcff"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r3_fixes.log",
+      "bytes": 3173,
+      "sha256": "474c06684b697b08bd34c9cda97679364eb09ee567c97376a1ef2e405460310a"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r5_fixes.log",
+      "bytes": 2526,
+      "sha256": "87ba9b5e9309a2e01212eed1843b671c3830696a156e5fccfefa4d10ba4b2f19"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r6_fixes.log",
+      "bytes": 3038,
+      "sha256": "c147a85219436e1db01872ffc315dcfabb59e1ea7faa8823e65d551e59d36aa0"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_factors.log",
+      "bytes": 655,
+      "sha256": "2b2ea473d8dd4b039ef343187d27f935503bf38f9cac536f8f9fbf0c13bc1b50"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_r1_factors_pit.log",
+      "bytes": 397,
+      "sha256": "a9af724e008de024304845a5c657d572a8a643fe4a24d98bf2912c31a3584f03"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_risk.log",
+      "bytes": 507,
+      "sha256": "fa6376bdf50ba4ff825528f4c9080549d09ab515ea1a4b870c050eab0f6abf90"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen__test_r1_fixes.log",
+      "bytes": 617,
+      "sha256": "b216efd282c255a0d3a3f1a97da3297742661c166b60f42d585dfd79ad3be454"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen__test_weekly_pool.log",
+      "bytes": 2337,
+      "sha256": "083c005081d32c39b64391e66a48e07e9e14324051ba30e2826bb8631d9c6182"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_backtest_truthfulness.log",
+      "bytes": 1236,
+      "sha256": "1f7aec2fca5f05f5a2d1c28084831b3624cbef066a56f9dbdea5e111bc3dcb0f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_r1_fixes.log",
+      "bytes": 799,
+      "sha256": "d1b851033c7b950ccba9ad0c9ddd10055f616025f2e8eba9b165e1452e0402b3"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_strategy.log",
+      "bytes": 3333,
+      "sha256": "e007f5a3c49f5b2d8afcf4ed86ba6d2fa63ac4060b338c0155859d299f5166a0"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_external_entries.log",
+      "bytes": 651,
+      "sha256": "1e1999598172b7201274e15878e1503d36e0fd31a92f217e68e08a936d04095f"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_q4_limit_streaks.log",
+      "bytes": 262,
+      "sha256": "2afc6c81df0f65cb4888c20bfe4b42c507679487574d5a1a16bb8c679d36bdf3"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_v22.log",
+      "bytes": 556,
+      "sha256": "be22bbbb50e4196471cba6eee0b07df9fa59f2b8c0a4b1ccd8b6a3e630496ff7"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_v23.log",
+      "bytes": 1015,
+      "sha256": "d20f612d6568ae2531813432dcef44ccb0f91f242d1dc00279f1f9bcb0481f24"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_watch_pool.log",
+      "bytes": 755,
+      "sha256": "83c35835bd82e1cdf282c2ea0e9355d72d59f36bf163e2c21c811f93cb4e66c4"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_r1_tdx_engine.log",
+      "bytes": 844,
+      "sha256": "54548f51862e8550bc27f0fa4c9eecca3d294f77c4af4b8734b70d3b5feaf01c"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_tdx_engine.log",
+      "bytes": 2092,
+      "sha256": "168d9eb901703d753dc06a299037836eb1e8b702a6546c5cc9a4e0d35bef79f3"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/test_summary_r6.json",
+      "bytes": 14754,
+      "sha256": "e49d31dadc3a33cb142dbad364b0e5ba4b9a8dfb8286b785417c56f1e33ebddd"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/truncation_check_r6.json",
+      "bytes": 1718,
+      "sha256": "0eb88d777140d2356460ea7b7c3c666acef5bd0fea64f4263d4b9f3037f07526"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/workspace_postcheck_r6.json",
+      "bytes": 6041,
+      "sha256": "59eee251625bfee6a405cf623d7be2b8bf32921ae9424048a7f7f35f95fc9f7d"
+    },
+    {
+      "path": "docs/2026-12-28-v2.5.0-R6-acceptance/zero_reference_check_r6.json",
+      "bytes": 991,
+      "sha256": "3d1bf0cc656a1330a019e1e304403437f5a870269191cb42b3c66928546eeda4"
+    }
+  ],
+  "key_source_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 355,
+      "sha256": "3c51b6d578ed67a780a3ba5b72171ab008068b6c9fe6502c3aa4a54d9ce72aa9"
+    },
+    {
+      "path": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+      "bytes": 9074,
+      "sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797"
+    },
+    {
+      "path": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+      "bytes": 3640,
+      "sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380"
+    },
+    {
+      "path": "01_个股与ETF指标/03_个股量价共振副图.txt",
+      "bytes": 5080,
+      "sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8"
+    },
+    {
+      "path": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+      "bytes": 2666,
+      "sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa"
+    },
+    {
+      "path": "02_指数指标/01_指数波浪缠论主图.txt",
+      "bytes": 4557,
+      "sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e"
+    },
+    {
+      "path": "02_指数指标/02_指数自适应深坑副图.txt",
+      "bytes": 4197,
+      "sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36"
+    },
+    {
+      "path": "03_选股策略/01_深坑重拳.txt",
+      "bytes": 1013,
+      "sha256": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a"
+    },
+    {
+      "path": "03_选股策略/02_深坑波段底.txt",
+      "bytes": 1848,
+      "sha256": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf"
+    },
+    {
+      "path": "03_选股策略/03_观察池选股.txt",
+      "bytes": 483,
+      "sha256": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125"
+    },
+    {
+      "path": "03_选股策略/04_急跌反包与极端深坑.txt",
+      "bytes": 1255,
+      "sha256": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 16620,
+      "sha256": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 7663,
+      "sha256": "b9b6b5c801dbc7cbe00dbf882ad039c538cdbac4da3306ec40d3511b488e1691"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14058,
+      "sha256": "1ed619086f0652ddc94e46a2dfcb03aa1e9fd5a55b8bff65b9ba0d981fcd9292"
+    },
+    {
+      "path": "research/backtest/README.md",
+      "bytes": 4566,
+      "sha256": "96dd503622b8e97af21917a9341c292bed499dabe322a2bbdceec35e0cc43fca"
+    },
+    {
+      "path": "research/backtest/__init__.py",
+      "bytes": 277,
+      "sha256": "7153e879f22fdf83b8d0dec8b68eab57cd2e1cb47e4f658a7d48ad2dede42920"
+    },
+    {
+      "path": "research/backtest/config.py",
+      "bytes": 13128,
+      "sha256": "bf4f645afe82266ced68a656e4b20128552dc87672c143b3871461e0ae66d722"
+    },
+    {
+      "path": "research/backtest/data.py",
+      "bytes": 26228,
+      "sha256": "2050c541441fdd69d21b1a8d37a1672de1650dab130b59ff58c30a7b1b71540a"
+    },
+    {
+      "path": "research/backtest/diagnostics.py",
+      "bytes": 44961,
+      "sha256": "4b7dc312c4be1512edd0e1ad173de37678a8bb8bd5cd6bbef53a93cfa8be793e"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/csdc_2022_transfer.md",
+      "bytes": 8234,
+      "sha256": "46ee16e1204087c6a3f71370617a55f280f872c6be34891e50b26564bdf96711"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/csrc_sh_2026.md",
+      "bytes": 5324,
+      "sha256": "3382feda8d45abf0aafab528f3233e8ab4f8ef4190165d5ea6a9b4f36de9c894"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/mof_2023_stamp.md",
+      "bytes": 3055,
+      "sha256": "bb46e345fa5eda26e0ee81f829c11d2c346b68ad7b2c24a82b141e8dc58d77c1"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/raw_c_20260424_10816474.shtml.md",
+      "bytes": 10208,
+      "sha256": "d3b5d4edf15501bc033c507ffc0487b5280624a95bbd01b6e105990403813eb5"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/raw_c_20260424_10816482.shtml.md",
+      "bytes": 11930,
+      "sha256": "d13f0a5f1b66ff04b1ba978c8b6bfe406d1e11173de400396d1d9dae582eb18a"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/raw_c_20260424_10816492.shtml.md",
+      "bytes": 11921,
+      "sha256": "65101804e812d4bd3b364ac3c305860b82a308195fe42c9597655eff248d1226"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/sina_2015_transfer.md",
+      "bytes": 7297,
+      "sha256": "d459bd671544edb9791299d5722ea2d1b91b33ae9995acdab85ea55d44a50bd0"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/sta_2023_stamp.md",
+      "bytes": 4349,
+      "sha256": "6c4efdcf7a869d5a154d3bb0da1ab6d217c7f18ca1220c5ef6a5342d8b3379ff"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_2015_fee.md",
+      "bytes": 7295,
+      "sha256": "67752c25e3b6d1596f141d1c0de3a5ec5aac804e4131a08c20e7785736fccc47"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_consult_2025.md",
+      "bytes": 7070,
+      "sha256": "98fcdc9058cf1cb6c0d66069aa7a223a972c332c38a35d2d5fec5df631964fc6"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_exrights_investor.md",
+      "bytes": 4711,
+      "sha256": "6ab798ad0c037f0066aea09e690d4f932b4ed52b3d65e389ac00bc0e1ef16ba0"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_guide_2026.md",
+      "bytes": 8061,
+      "sha256": "ef745f17f232629972fb1f02b4ccea23ee39263735f6c69966164331fe7e1fa2"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_news_2025.md",
+      "bytes": 8280,
+      "sha256": "553920812f42277b84237ae1e077a0bd2f43eb02738359b130bbab9bc083d6d6"
+    },
+    {
+      "path": "research/backtest/fixtures/public_sources/szse_rule_2026_notice.md",
+      "bytes": 7167,
+      "sha256": "1ef9600e5d82a71dc4615d646570dc514dd78b28409d7408ea8307fac65b6e64"
+    },
+    {
+      "path": "research/backtest/indicators.py",
+      "bytes": 27525,
+      "sha256": "fd0c4f4b0e910dedaafe6d564f6b455a1771dc610ddbb1a0c42941fcf3d1c82a"
+    },
+    {
+      "path": "research/backtest/metrics.py",
+      "bytes": 57275,
+      "sha256": "324dd9070f241be9848deb2425f76d6e7ee3ce90cbeb18d2159b531aeded7075"
+    },
+    {
+      "path": "research/backtest/portfolio.py",
+      "bytes": 40126,
+      "sha256": "8f8f3c5c1e32b350a29a09837bc8c35ed5db879b7b4d91e1e81489b0b8f69573"
+    },
+    {
+      "path": "research/backtest/rules.py",
+      "bytes": 20520,
+      "sha256": "1565033bd1a14210f84b4890a2e11a7b88127fe8835de93815844df768eec641"
+    },
+    {
+      "path": "research/backtest/runner.py",
+      "bytes": 28671,
+      "sha256": "79aea0f3ed5d91eaeeef892dcd292f6e8db34daebeb15f2f510957b9d35558f6"
+    },
+    {
+      "path": "research/backtest/signals.py",
+      "bytes": 17518,
+      "sha256": "858d300ce132dc0eb21b15e9c69b4a201fc6bcf34380b139acf3b67af4dc1175"
+    },
+    {
+      "path": "research/backtest/strategy_matrix.py",
+      "bytes": 22565,
+      "sha256": "12b7fe3a2d0c1973b2676135492039493055101aff166391ea35c565b1277fb4"
+    },
+    {
+      "path": "research/backtest/test_r1_causal_truncation.py",
+      "bytes": 6500,
+      "sha256": "16676e67ad80380838e9d5302fea8ddd5be738282033ccac4e35fd4c114096bd"
+    },
+    {
+      "path": "research/backtest/test_r1_cli.py",
+      "bytes": 10860,
+      "sha256": "95c3012d4676b747e6f82b2ef7aa56c5f496d9b8ccb3942f3002a35976c82929"
+    },
+    {
+      "path": "research/backtest/test_r1_indicators.py",
+      "bytes": 1537,
+      "sha256": "1a440204e0f495cd9a443fca2582f64eb1677370e997aee0025a6f8d2859ec01"
+    },
+    {
+      "path": "research/backtest/test_r1_portfolio.py",
+      "bytes": 15383,
+      "sha256": "3fd44b89d75d7874b75220fb96525efd6f6a5966fb7b0f9c55306542078ecd27"
+    },
+    {
+      "path": "research/backtest/test_r3_cli.py",
+      "bytes": 5374,
+      "sha256": "7680f7d38b371ea908ced8969e87db9960f891046a7b1c7e2ee45770719cff85"
+    },
+    {
+      "path": "research/backtest/test_r3_fixes.py",
+      "bytes": 40764,
+      "sha256": "ce01f5abf6f064d67546e1622e8f3474972a61456c6010409aa0e433d47b0f0a"
+    },
+    {
+      "path": "research/backtest/test_r5_fixes.py",
+      "bytes": 47055,
+      "sha256": "e6a0395af8dcb4a05d4802d044e617207e68d45d870c1741ed89ce31e61f7861"
+    },
+    {
+      "path": "research/backtest/test_r6_fixes.py",
+      "bytes": 38601,
+      "sha256": "370cb5f091ee77fc9776e18ced5306a2afdcda0c55bea6141a58b69272a347f1"
+    },
+    {
+      "path": "research/backtest/walkforward.py",
+      "bytes": 19136,
+      "sha256": "7d6faeb94d97aa3f6d1d87e11e24c98616ce6e8629e30c1116a64061cf721ba6"
+    },
+    {
+      "path": "research/weekly/2026-12-24-TDX-Helium-P0-整改报告.md",
+      "bytes": 19127,
+      "sha256": "7d63f38fe1422ec7ebb63ba4156c7978bd1b7661e1684d7688e2fc099541f331"
+    },
+    {
+      "path": "research/weekly/2026-12-24-TDX-Helium-P0-时点复权与公式引擎整改任务书.md",
+      "bytes": 2675,
+      "sha256": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d"
+    },
+    {
+      "path": "research/weekly/2026-12-24-主板选股回测真实性与周池任务书.md",
+      "bytes": 2885,
+      "sha256": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749"
+    },
+    {
+      "path": "research/weekly/2026-12-24-主板选股回测真实性与周池核验报告.md",
+      "bytes": 24639,
+      "sha256": "415472f14dbc3cf5bf3abe2521f902d465793ebd66f0d8bd0814ecc1d60f0b1f"
+    },
+    {
+      "path": "research/weekly/2026-12-24-对照数据/summary_tables.md",
+      "bytes": 10250,
+      "sha256": "564b489daf80101fbf0383f880f6b8b153f074473c29d6bc4f5ef63fdfee8ad6"
+    },
+    {
+      "path": "research/weekly/2026-12-24-独立现状审查.md",
+      "bytes": 13924,
+      "sha256": "437365bf7f8b1b3c400bf7080b3a2a6fbe2c510acd02e8cc6702ea5c6c9bc21d"
+    },
+    {
+      "path": "research/weekly/README.md",
+      "bytes": 6319,
+      "sha256": "5fd0fa212a9fe050dd9644f8d5b7bb8b71a0d0c73da92ac9fb21cc6a921a8823"
+    },
+    {
+      "path": "research/weekly/adjustment.py",
+      "bytes": 4500,
+      "sha256": "06335d2f2a6eede6b234803942c7e2418aaac0c62c52176a823bcb71d7d1f062"
+    },
+    {
+      "path": "research/weekly/entry.py",
+      "bytes": 3082,
+      "sha256": "9dd5df81d2190faa28b45bf6a67490dc362092b4f5d80003b7214a931268250b"
+    },
+    {
+      "path": "research/weekly/factors.py",
+      "bytes": 11929,
+      "sha256": "335ef82f15aad01a9060def01f80de4dc322e6d52b49fb5c32030794188c57d2"
+    },
+    {
+      "path": "research/weekly/live.py",
+      "bytes": 1344,
+      "sha256": "8ac2c2843f0d065cbfd485c1b5a84a4888f643e1d527344f792a8bc72c634e7b"
+    },
+    {
+      "path": "research/weekly/market_calendar.py",
+      "bytes": 2342,
+      "sha256": "ce72a8568b94ca3e8d75c452f476b9aec914fb5393ae642e0f70af451e7199fb"
+    },
+    {
+      "path": "research/weekly/pit.py",
+      "bytes": 10814,
+      "sha256": "245a6fa922f511bbeca86982468343f0815c6a4b81836e391c717bd261213b76"
+    },
+    {
+      "path": "research/weekly/pool.py",
+      "bytes": 1781,
+      "sha256": "8103afe37d3cb2a1d47d3f1c715ce49963baa2b1045c86bad6be860f03c3855f"
+    },
+    {
+      "path": "research/weekly/regime/README.md",
+      "bytes": 3530,
+      "sha256": "84e1b90629ec4a6c53c7aac3579e583e1336adad9006ac277365028eb58b1e56"
+    },
+    {
+      "path": "research/weekly/regime/regime.py",
+      "bytes": 3758,
+      "sha256": "97b54e8bc41194d00f4bb6ecfcded4c2249239a07e480d22c7acd0d08a2f0b75"
+    },
+    {
+      "path": "research/weekly/risk_filter.py",
+      "bytes": 8185,
+      "sha256": "a8188b91c57d71ea871410bfd9a38381818d31645446f81fe9eada1eb7dc8b80"
+    },
+    {
+      "path": "research/weekly/screen/README.md",
+      "bytes": 8909,
+      "sha256": "ce1f12f8afbc811301c4e6a66d6db426aa3c2b791c42061704b021ab91c29cf3"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/README.md",
+      "bytes": 7527,
+      "sha256": "a7b0a1024324b9a47d2d1afe12479cfc6828548b8074b2e33d650c94933f714a"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/atlas.py",
+      "bytes": 29245,
+      "sha256": "0c833e48efa9ab4a6a28489104025190b6dfc4ffca8f764f0f44aa93faeffbf2"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/backtest_truthfulness.py",
+      "bytes": 33504,
+      "sha256": "1a6c1bcf58d5247da5f7fc5dd516d3f84b70b46e747aca046719cf436ed5776c"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/bars.py",
+      "bytes": 3672,
+      "sha256": "0ddb1affee742b14639bddf47faa3f6b9a98f9780573d79b93829debbbe6ec07"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/simulate.py",
+      "bytes": 13618,
+      "sha256": "23b6b81f0f9cb4666ffe0a507c688c0431447a5a8fdd6bacd66a74b8f37eb801"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/strategy.py",
+      "bytes": 13414,
+      "sha256": "aef22265b84646f0a8888f063f6f025637760e9b7b30d4de8731a4eb032f261f"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/test_backtest_truthfulness.py",
+      "bytes": 6528,
+      "sha256": "9c8f1b970500ea54d76326ada0a2c8bc663d10c543d776b2773a4f277ebd5ddf"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/test_r1_fixes.py",
+      "bytes": 6690,
+      "sha256": "47c14a5d8a4862336c43c6424ef9156995bf5aab4e523503841ae0cc207d0a0d"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/test_strategy.py",
+      "bytes": 26913,
+      "sha256": "b69fd82ba9beed65e7d92da26fe7c6523084babf4eb292482150651f3e5b424d"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/waves.py",
+      "bytes": 6668,
+      "sha256": "58691a71bfbee22a72e875fc60cbbbe5014519db199bfb08c70c55856a032129"
+    },
+    {
+      "path": "research/weekly/screen/test_r1_fixes.py",
+      "bytes": 6038,
+      "sha256": "e6d1b47fb4bbbdf4db5e5a1ddc1f87bd9c9590bdac3a2b5b11c2cb0f75902bdf"
+    },
+    {
+      "path": "research/weekly/screen/test_weekly_pool.py",
+      "bytes": 13446,
+      "sha256": "9cf8fe46f4293b3ccfbe575fc5d15ada6b9b6bc266b7784b972b2d69d6a823f2"
+    },
+    {
+      "path": "research/weekly/screen/weekly_labels.py",
+      "bytes": 5138,
+      "sha256": "10ad8f129d0e3c29ad46c44305342bda02bafd4efb1778560dfd7c7d7a3ef69e"
+    },
+    {
+      "path": "research/weekly/screen/weekly_pool.py",
+      "bytes": 20127,
+      "sha256": "3d474d9ecad892c3b42b13451b2506c1346422c93c784871ab5f7d5f03a287e0"
+    },
+    {
+      "path": "research/weekly/screen/融合周池复测.md",
+      "bytes": 2907,
+      "sha256": "bbed7778a69620c911fbada88a616d808a0bd0aad9d8354d0c6e9b87e2014c7d"
+    },
+    {
+      "path": "research/weekly/test_factors.py",
+      "bytes": 7429,
+      "sha256": "ebcefcc6727081bcd2efd069570d0209a41a554d675ea7531c424b4a8b48ccb4"
+    },
+    {
+      "path": "research/weekly/test_r1_factors_pit.py",
+      "bytes": 1722,
+      "sha256": "6aa83e177e95b2562459d02f8493fe609e9f11a2e0290942c9585b810f232cf1"
+    },
+    {
+      "path": "research/weekly/test_risk.py",
+      "bytes": 3824,
+      "sha256": "40f7e56404b9574224ee6a56ca1ba562882448fad893b3ed70500a033e158059"
+    },
+    {
+      "path": "research/weekly/themes.py",
+      "bytes": 5099,
+      "sha256": "b696c20d64fec2e3703cc2e198c33dd5748cbe923505d7e8054fd8f19181507e"
+    },
+    {
+      "path": "research/weekly/财务验证.md",
+      "bytes": 3326,
+      "sha256": "934ab0990f57c46db1239a4f5d97b12bff3f70ac03ca96a2ba8f101c42d66806"
+    },
+    {
+      "path": "research_cli.py",
+      "bytes": 27276,
+      "sha256": "2c35a664c5c2dae4975d333a746ac9d124282b009ca0dffc5e0528a95a0c5ee2"
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 2177,
+      "sha256": "a54e930c765b447767bb71465f86516e05bfd794c2c9c4464b58ec72c4f475d5"
+    },
+    {
+      "path": "scripts/analyze_top500_price_structure.py",
+      "bytes": 7754,
+      "sha256": "87a65854266465f045a91fc27343d65fe6b2682a069a5ff2275aa9ea14f3e994"
+    },
+    {
+      "path": "scripts/backtest_11year.py",
+      "bytes": 15998,
+      "sha256": "0d4736977c9756c38743a9083708324d8662b7149bfc9d0e57253b4823d23260"
+    },
+    {
+      "path": "scripts/backtest_bear_lianban.py",
+      "bytes": 15521,
+      "sha256": "6153ac3f4b4ed20e405722548e0df0093f08a4887184a40f0b1979e943b9c4b2"
+    },
+    {
+      "path": "scripts/backtest_dec04_confirmations.py",
+      "bytes": 5382,
+      "sha256": "8914ece56c4687f5e923723a4d1253c9d74bd585b1e91bd129fc70b0e844ecc1"
+    },
+    {
+      "path": "scripts/backtest_external_entries.py",
+      "bytes": 12088,
+      "sha256": "4fc47836348557d26073626e9c0cd83bec5ca2387109026731c301922ffe00ff"
+    },
+    {
+      "path": "scripts/backtest_q4_limit_streaks.py",
+      "bytes": 8687,
+      "sha256": "23c2e0de9654f2d3165ac59ba230a801479fd60a4faad995cdab3fee70f3e708"
+    },
+    {
+      "path": "scripts/backtest_seven_setups.py",
+      "bytes": 10106,
+      "sha256": "6a4b3e9cce1c2f09c3a6001fb1e6285b682cb518c9b7b3083dbcaa2efc7d8bd7"
+    },
+    {
+      "path": "scripts/backtest_top500_setups.py",
+      "bytes": 5096,
+      "sha256": "4f9e429b6fb005d44c5746cecb84cb75159070e2a641fc560e961fc57c1814de"
+    },
+    {
+      "path": "scripts/backtest_trend_candidates.py",
+      "bytes": 12784,
+      "sha256": "181e3640f575ef70859ae6b459e91ff8458cec743e5d180406e399fa3113e7ea"
+    },
+    {
+      "path": "scripts/backtest_v21.py",
+      "bytes": 42033,
+      "sha256": "da253207b0f2b0c9066979521b484344575be27f927dcff1522de470c20fabf8"
+    },
+    {
+      "path": "scripts/backtest_v22_portfolio.py",
+      "bytes": 11524,
+      "sha256": "4e2c43039d4629fc38e495d9d05ddcd63e8db3639d2d8261eae7bd7eb105394a"
+    },
+    {
+      "path": "scripts/backtest_v23_portfolio.py",
+      "bytes": 10190,
+      "sha256": "3837ea9f09da4c3d8b87a1d9d22db1dd80a35c263e6fbd6b44a1c778cc74c8dc"
+    },
+    {
+      "path": "scripts/backtest_w_pivots.py",
+      "bytes": 6829,
+      "sha256": "eeec1436563c2ca09a4cf6cccb03ef20583c0d70d320ea8f0a13bf9564edceaf"
+    },
+    {
+      "path": "scripts/backtest_watch_pool.py",
+      "bytes": 9002,
+      "sha256": "507785cbeaedcd3482adc563a9ac478b7a88bff24bf591c219d79eabbfc5bd44"
+    },
+    {
+      "path": "scripts/dedup_formulas.py",
+      "bytes": 18381,
+      "sha256": "38aefa617363083124a15aec0b03f79f54854d905ff88dbd43d2d2adb0df6916"
+    },
+    {
+      "path": "scripts/export_seven_setups_by_stock.py",
+      "bytes": 3528,
+      "sha256": "8bb6503c8e412f1112b09af4317f36cb2262080754b500e94de16491ff7ab56c"
+    },
+    {
+      "path": "scripts/monitor_4stage_growth.py",
+      "bytes": 15055,
+      "sha256": "5eadb85d5ff29f0bf45fe7b699ca5b4d7ea4f21131430226ff8ecef875a4a52a"
+    },
+    {
+      "path": "scripts/scan_mainline_latest.py",
+      "bytes": 14770,
+      "sha256": "44ec851501053a45b64fbb98016dca1cb0e0cf3c42611ee021cfb2fc530e5a63"
+    },
+    {
+      "path": "scripts/tdx_engine.py",
+      "bytes": 57778,
+      "sha256": "c242a7150294de9269dd2a65d94a0c0c8ae98bf99f7cca1bb7156ba1b4d68e00"
+    },
+    {
+      "path": "scripts/test_backtest_external_entries.py",
+      "bytes": 2608,
+      "sha256": "5ae3dcb42aefbb96dcdbc0a6dce55eed740c41d7382510c9d051f469781a791b"
+    },
+    {
+      "path": "scripts/test_backtest_q4_limit_streaks.py",
+      "bytes": 538,
+      "sha256": "f3124011f3452def1e342e13122d7cf48f8bc3c5ff07429ede70837c3b09cfc4"
+    },
+    {
+      "path": "scripts/test_backtest_v22.py",
+      "bytes": 2595,
+      "sha256": "d4726aa129a49f00fef884bbb1e8d8da5d464f841237e00a95a66036e1701567"
+    },
+    {
+      "path": "scripts/test_backtest_v23.py",
+      "bytes": 5216,
+      "sha256": "3a963ab8b94d3fefe8617815def304c8a08664eafb31363ce3456ce3fadf6d57"
+    },
+    {
+      "path": "scripts/test_backtest_watch_pool.py",
+      "bytes": 2774,
+      "sha256": "8bcf32a14e5bd1c8e1e11677c605153d2760feccb11db6b5049b9c10a56583e3"
+    },
+    {
+      "path": "scripts/test_r1_tdx_engine.py",
+      "bytes": 3674,
+      "sha256": "93f81376b94bd5535abc78c415c2283e5f090294f80c7b81bde52e00c4599f77"
+    },
+    {
+      "path": "scripts/test_tdx_engine.py",
+      "bytes": 10030,
+      "sha256": "da38d6fe4b71a8a6d8185cac93ea2dbfd885a9c85c8568af152491381b37e346"
+    }
+  ],
+  "note": "No git commit or push performed; awaiting supervisor review."
+}

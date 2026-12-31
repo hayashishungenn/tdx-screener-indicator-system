@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-29 11:58:39",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "boundaries": [
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-01",
+      "item": "R6真实库160只子集前缀截断(20261228 vs 20261130)",
+      "evidence_source": "docs/2026-12-28-v2.5.0-R6-acceptance/truncation_check_r6.json",
+      "result": "all_equal=True, signal_rows=775, nav_rows=14080, trades=775",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "R6实测真实库匿名子集；R7未重跑真实多截断日"
+    },
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-02",
+      "item": "R7合成3截断日前缀一致性(20260731/20260930/20261215)",
+      "evidence_source": "evidence/v2.5.0-R7/g2_baseline_truncation.json",
+      "result": "{'20260731': True, '20260930': True, '20261215': True}",
+      "pass_": true,
+      "evidence_state": "合成",
+      "note": "合成数据；不能代表真实市场收益"
+    },
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-03",
+      "item": "R8指标500/1000日滚动窗口前缀不变性",
+      "evidence_source": "evidence/v2.5.0-R8/indicator_walkforward_validation.json",
+      "result": "windows=9, summary_rows=54, all_ok=True",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "真实sh000300指数窗口；I01/I04仅PIT代理核心子公式，完整公式非PIT标未知"
+    },
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-04",
+      "item": "R8策略500/1000日走步真实库执行",
+      "evidence_source": "evidence/v2.5.0-R8/walkforward_strategy_validation.json",
+      "result": "PAUSED_RESOURCE_GATE",
+      "pass_": false,
+      "evidence_state": "未测试",
+      "note": "计划窗口已生成；因资源门禁未执行真实库策略回测"
+    },
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-05",
+      "item": "R7/R8走步边界隔离(17折/purge40日/测试尾截断)",
+      "evidence_source": "evidence/v2.5.0-R7/g4_methodology.json",
+      "result": "folds=17, boundary_issues=0, consistency_issues=0",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "R7 patched真实库输出复核；训练窗重叠为滚动设计，测试窗不重叠"
+    },
+    {
+      "dimension": "前视偏差",
+      "check_id": "LA-06",
+      "item": "公告日/报告期与复权时点边界",
+      "evidence_source": "research/backtest/data.py; research/weekly/pit.py; R7 g3",
+      "result": "财务字段按known=max(avail_date,f314公告日)可见；复权使用因果乘法复权；历史ST/两融/自由流通缺失执行FAIL_CLOSED",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "R8 Phase1门禁FAIL_CLOSED；PIT不可验证字段标未知"
+    },
+    {
+      "dimension": "幸存者偏差",
+      "check_id": "SV-01",
+      "item": "本地库退市样本存在性",
+      "evidence_source": "只读数据库stocks + R7 g3",
+      "result": "delisted=341/5925 (5.76%); last_date_range=19970228..20261027",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "退市样本确实在库，但历史状态为当前快照+末K线日代理，无官方退市时间线"
+    },
+    {
+      "dimension": "幸存者偏差",
+      "check_id": "SV-02",
+      "item": "退市股历史基本面/股本覆盖",
+      "evidence_source": "evidence/v2.5.0-R7/g3_pit_coverage.json",
+      "result": "gbbq=4/341, f242=0, f239=0, f264=0",
+      "pass_": false,
+      "evidence_state": "真实",
+      "note": "退市股基本面覆盖极低；使用基本面的变体存在隐性幸存者偏差，必须并列price_only_all"
+    },
+    {
+      "dimension": "幸存者偏差",
+      "check_id": "SV-03",
+      "item": "退市过滤漏斗最终层保留率",
+      "evidence_source": "evidence/v2.5.0-R7/g3_pit_coverage.json",
+      "result": "[{'strategy': 'XG1', 'scope': 'legacy', 'delisted_retention_pct': 2.6906, 'warning': 'True'}, {'strategy': 'XG1', 'scope': 'mainboard', 'delisted_retention_pct': 0.8969, 'warning': 'True'}, {'strategy': 'XG2', 'scope': 'legacy', 'delisted_retention_pct': 1.6043, 'warning': 'True'}, {'strategy': 'XG2', 'scope': 'mainboard', 'delisted_retention_pct': 0.0, 'warning': 'True'}, {'strategy': 'XG4', 'scope': 'legacy', 'delisted_retention_pct': 0.5155, 'warning': 'True'}, {'strategy': 'XG4', 'scope': 'mainboard', 'delisted_retention_pct': 0.0, 'warning': 'True'}]",
+      "pass_": false,
+      "evidence_state": "真实",
+      "note": "退市股保留率<10%全部触发隐性幸存者偏差告警"
+    },
+    {
+      "dimension": "幸存者偏差",
+      "check_id": "SV-04",
+      "item": "退市回收率上下界敏感性",
+      "evidence_source": "evidence/v2.5.0-R7/g3_delisting_bounds.csv",
+      "result": "[{'variant': 'XG1_legacy', 'forced': '0', 'upper_nav': '109.6562', 'lower_nav': '109.6562', 'peer_nav': '109.6562'}, {'variant': 'XG1_price_only_all', 'forced': '8', 'upper_nav': '-94.7765', 'lower_nav': '-99.0593', 'peer_nav': '317.3361'}, {'variant': 'XG2_legacy', 'forced': '0', 'upper_nav': '197.2503', 'lower_nav': '197.2503', 'peer_nav': '197.2503'}, {'variant': 'XG2_price_only_all', 'forced': '0', 'upper_nav': '-3.3092', 'lower_nav': '-3.3092', 'peer_nav': '305.6285'}, {'variant': 'XG4_legacy', 'forced': '0', 'upper_nav': '183.0585', 'lower_nav': '183.0585', 'peer_nav': '183.0585'}, {'variant': 'XG4_price_only_all', 'forced': '0', 'upper_nav': '-39.1066', 'lower_nav': '-39.1066', 'peer_nav': '49.6135'}]",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "已同时披露上界(回收率1.0)/下界(0.0/0.5)与剔除对照；不退化为单一点估计"
+    },
+    {
+      "dimension": "费用与滑点",
+      "check_id": "CO-01",
+      "item": "研究成本假设显式披露",
+      "evidence_source": "docs/2026-12-28-v2.5.0-R6-acceptance/config_r6_20261228.json",
+      "result": "佣金买/卖0.05%/0.05%，过户费0.001%双向，卖方印花税前0.1%/后0.05%(2023-08-28分段)，单边滑点10.0bp",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "研究情景假设，不代表实盘费率"
+    },
+    {
+      "dimension": "费用与滑点",
+      "check_id": "CO-02",
+      "item": "基准vs严苛成本敏感性(全期主变体)",
+      "evidence_source": "evidence/v2.5.0-R7/g4_cost_sensitivity.csv",
+      "result": "{'XG1_legacy': {'gross_net_mean_pct': 2.5748, 'baseline_net_mean_pct': 2.1795, 'strict_high30_net_mean_pct': 1.7134, 'gross_nav_pct': 163.5399, 'baseline_nav_pct': 109.6562, 'strict_nav_pct': 59.9452, 'baseline_to_strict_nav_delta_pct': -49.711}, 'XG2_legacy': {'gross_net_mean_pct': 2.9259, 'baseline_net_mean_pct': 2.5271, 'strict_high30_net_mean_pct': 2.0566, 'gross_nav_pct': 275.1688, 'baseline_nav_pct': 197.2503, 'strict_nav_pct': 125.6168, 'baseline_to_strict_nav_delta_pct': -71.6335}, 'XG4_legacy': {'gross_net_mean_pct': 5.7554, 'baseline_net_mean_pct': 5.3539, 'strict_high30_net_mean_pct': 4.8704, 'gross_nav_pct': 212.1805, 'baseline_nav_pct': 183.0585, 'strict_nav_pct': 151.5628, 'baseline_to_strict_nav_delta_pct': -31.4957}, 'XG1_main': {'gross_net_mean_pct': 3.2427, 'baseline_net_mean_pct': 2.8427, 'strict_high30_net_mean_pct': 2.3729, 'gross_nav_pct': 246.8133, 'baseline_nav_pct': 186.487, 'strict_nav_pct': 128.6941, 'baseline_to_strict_nav_delta_pct': -57.7929}, 'XG2_main': {'gross_net_mean_pct': 3.3209, 'baseline_net_mean_pct': 2.9194, 'strict_high30_net_mean_pct': 2.4488, 'gross_nav_pct': 188.1362, 'baseline_nav_pct': 139.6308, 'strict_nav_pct': 92.9127, 'baseline_to_strict_nav_delta_pct': -46.7181}, 'XG4_main': {'gross_net_mean_pct': 3.983, 'baseline_net_mean_pct': 3.5847, 'strict_high30_net_mean_pct': 3.1094, 'gross_nav_pct': 42.3478, 'baseline_nav_pct': 35.4937, 'strict_nav_pct': 27.7558, 'baseline_to_strict_nav_delta_pct': -7.7379}}",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "R6 patched真实库运行输出的成本档位；不使用零成本结果冒充真实可行结论"
+    },
+    {
+      "dimension": "费用与滑点",
+      "check_id": "CO-03",
+      "item": "印花税/过户费历史生效期",
+      "evidence_source": "research/backtest/rules.py; R8 Stage1",
+      "result": "印花税2023-08-28由0.10%降至0.05%；过户费2022-04-29由0.002%降至0.001%；分段测试通过",
+      "pass_": true,
+      "evidence_state": "合成",
+      "note": "规则边界合成日期测试+真实规则表"
+    },
+    {
+      "dimension": "停牌与涨跌停",
+      "check_id": "SL-01",
+      "item": "停牌/无成交代理覆盖(2670交易日)",
+      "evidence_source": "evidence/v2.5.0-R7/g3_pit_daily_coverage.csv",
+      "result": "trading_days=2670, suspended_symbol_days_est=187392, zero_volume_bars=1, avg_tradable_coverage_pct=97.87",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "停牌以无K线/零成交量代理；本地库无官方停复牌原因字段"
+    },
+    {
+      "dimension": "停牌与涨跌停",
+      "check_id": "SL-02",
+      "item": "涨停无法买入/跌停无法卖出/滑点钳制反例",
+      "evidence_source": "docs/2026-12-28-v2.5.0-R6-acceptance/probes_r6.json",
+      "result": "ProbeA buy_exec=11.0, exceeds_limit_up=False; ProbeB status=顺延, sold_on_sealed_limit_down=False",
+      "pass_": true,
+      "evidence_state": "合成",
+      "note": "R6合成反例回归；真实库历史逐日ST未知"
+    },
+    {
+      "dimension": "停牌与涨跌停",
+      "check_id": "SL-03",
+      "item": "乐观上界/保守下界涨跌停与顺延敏感性",
+      "evidence_source": "evidence/v2.5.0-R7/g4_limit_policy_deltas.csv",
+      "result": "[{'variant': 'XG1_legacy', 'delta_net': '-0.0311', 'delta_nav': '-5.2243', 'opt_defer': '3', 'cons_defer': '3'}, {'variant': 'XG1_main', 'delta_net': '-0.2957', 'delta_nav': '-41.5279', 'opt_defer': '1', 'cons_defer': '1'}, {'variant': 'XG2_legacy', 'delta_net': '-0.2222', 'delta_nav': '-45.3579', 'opt_defer': '3', 'cons_defer': '5'}, {'variant': 'XG2_main', 'delta_net': '-0.0663', 'delta_nav': '-15.4245', 'opt_defer': '5', 'cons_defer': '9'}, {'variant': 'XG4_legacy', 'delta_net': '0.1424', 'delta_nav': '6.7565', 'opt_defer': '1', 'cons_defer': '1'}, {'variant': 'XG4_main', 'delta_net': '-0.0479', 'delta_nav': '-1.5702', 'opt_defer': '1', 'cons_defer': '1'}]",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "R6 patched真实库输出；历史逐日ST状态未知，涨跌停规则版本在前2026-07-06标unknown"
+    },
+    {
+      "dimension": "停牌与涨跌停",
+      "check_id": "SL-04",
+      "item": "历史逐日ST/涨跌停真实字段",
+      "evidence_source": "只读库schema + R8 Stage1",
+      "result": "无历史逐日ST字段；stocks.name仅当前快照；G-03 FAIL_CLOSED",
+      "pass_": false,
+      "evidence_state": "未知",
+      "note": "历史逐日涨停/ST价格限制为未知；仅按规则上下界分层，不标为真实已验证"
+    },
+    {
+      "dimension": "退市样本与规则生效期",
+      "check_id": "DL-01",
+      "item": "退市样本数量与覆盖比例",
+      "evidence_source": "只读库stocks + R7/R8证据",
+      "result": "delisted=341/5925; 退市股gbbq=4/341",
+      "pass_": true,
+      "evidence_state": "真实",
+      "note": "样本存在但基本面缺失；退市样本边界按上下界披露"
+    },
+    {
+      "dimension": "退市样本与规则生效期",
+      "check_id": "DL-02",
+      "item": "2026规则生效期边界",
+      "evidence_source": "evidence/v2.5.0-R8/pit_qualification_audit.json",
+      "result": "G-06=PASS; 2026-07-06前未使用2026限价规则；2026-07-10两融披露仅参考未回溯",
+      "pass_": true,
+      "evidence_state": "合成",
+      "note": "规则边界合成日期测试；规则源为真实公开来源摘要"
+    }
+  ],
+  "four_state_audit": {
+    "allowed_states": [
+      "真实",
+      "合成",
+      "未知",
+      "未测试"
+    ],
+    "checked_rows": 22,
+    "invalid_count": 0,
+    "all_valid": true,
+    "sampling": {
+      "boundaries": 19,
+      "pit_gates": 3,
+      "indicator_summary": 6,
+      "indicator_rows_sample": 6
+    },
+    "evidence_state": "真实"
+  }
+}

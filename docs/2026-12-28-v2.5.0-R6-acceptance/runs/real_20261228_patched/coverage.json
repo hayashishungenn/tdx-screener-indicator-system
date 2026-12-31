@@ -1,0 +1,476 @@
+{
+  "asof": 20261228,
+  "stocks_total": 5922,
+  "mainboard_total": 3488,
+  "mainboard_active": 3194,
+  "historical_st_coverage": 0.0,
+  "historical_st_status": "unknown",
+  "historical_st_status_enum": [
+    "known_risk_warning",
+    "known_normal",
+    "unknown"
+  ],
+  "historical_st_note": "本地库无历史逐日ST/简称变更表；任何历史时点ST状态标为 unknown，禁止以2026现名ST/退过滤或倒填历史；主基线为宽边界，不读取当前ST名称过滤",
+  "historical_st_limit_pct_rule": "按(交易所,板块,日期,已知状态)查询历史有效限价版本表；主板正常10%，历史ST状态unknown时按上下界分层：乐观上界10%，保守下界5%(2026-07-06前)；2026-07-06起沪深主板风险警示统一10%；创业板2020-08-24起20%，此前10%/ST 5%待日状态；当前ST名称与当前5%限制禁止倒填历史（G6未知边界）",
+  "limit_rule_policy": "optimistic_upper_vs_conservative_lower_bounds",
+  "szse_risk_warning_rule_verified": true,
+  "exchange_rule_registry": {
+    "generated_at": "2026-12-28 23:34:44",
+    "status": "Research Only / HOLD",
+    "policy": "limit_pct / stamp_duty / transfer_fee are queried by (exchange, board, date, known status). Historical daily ST status is unknown/unavailable (coverage 0.0), so pre-collapse main-board/ChiNext limits are bounded: optimistic=upper, conservative=lower; post-2026-07-06 main-board and post-2020-08-24 ChiNext collapse to one value. Current ST names are never used to filter historical samples.",
+    "limit_segments": {
+      "SH_MAIN": [
+        {
+          "rule_id": "SSE_MAIN_RISK_5PCT",
+          "start": 20160101,
+          "end": 20260705,
+          "normal": 0.1,
+          "risk_warning": 0.05,
+          "rule_status": "known",
+          "st_status": "unknown",
+          "source": "SSE 2026-04-24 notice (上证发〔2026〕41号): main-board risk-warning limit raised 5%->10% effective 2026-07-06; prior 5% confirmed by notice and 2023 revision cited in notice"
+        },
+        {
+          "rule_id": "SSE_MAIN_RISK_10PCT",
+          "start": 20260706,
+          "end": 99999999,
+          "normal": 0.1,
+          "risk_warning": 0.1,
+          "rule_status": "known",
+          "st_status": "collapsed",
+          "source": "SSE Trading Rules (2026 revision) effective 2026-07-06; main-board risk-warning 10%"
+        }
+      ],
+      "SZ_MAIN": [
+        {
+          "rule_id": "SZSE_MAIN_UNKNOWN_PRE2020",
+          "start": 20160101,
+          "end": 20200312,
+          "normal": 0.1,
+          "risk_warning": 0.05,
+          "rule_status": "unknown",
+          "st_status": "unknown",
+          "source": "Pre-2020-03-13 SZSE rule text not separately fetched; generic main-board bounds [5%,10%] used"
+        },
+        {
+          "rule_id": "SZSE_MAIN_2020_RISK_5PCT",
+          "start": 20200313,
+          "end": 20260705,
+          "normal": 0.1,
+          "risk_warning": 0.05,
+          "rule_status": "known",
+          "st_status": "unknown",
+          "source": "SZSE Trading Rules (2020 revision) 3.3.15: ST/*ST 5%, others 10%; 2023 revision full text not separately extracted, superseded 2026-07-06"
+        },
+        {
+          "rule_id": "SZSE_MAIN_2026_RISK_10PCT",
+          "start": 20260706,
+          "end": 99999999,
+          "normal": 0.1,
+          "risk_warning": 0.1,
+          "rule_status": "known",
+          "st_status": "collapsed",
+          "source": "SZSE Trading Rules (2026 revision) effective 2026-07-06; notice 2026-04-24; 3.3.13 main board 10%"
+        }
+      ],
+      "CHINEXT": [
+        {
+          "rule_id": "SZSE_CHINEXT_UNKNOWN_PRE2020",
+          "start": 20160101,
+          "end": 20200312,
+          "normal": 0.1,
+          "risk_warning": 0.05,
+          "rule_status": "unknown",
+          "st_status": "unknown",
+          "source": "Pre-2020-03-13 ChiNext rule text not separately fetched; bounds [5%,10%]"
+        },
+        {
+          "rule_id": "SZSE_CHINEXT_PRE2020_RISK_5PCT",
+          "start": 20200313,
+          "end": 20200823,
+          "normal": 0.1,
+          "risk_warning": 0.05,
+          "rule_status": "known",
+          "st_status": "unknown",
+          "source": "SZSE Trading Rules (2020 revision) 3.3.15"
+        },
+        {
+          "rule_id": "SZSE_CHINEXT_20PCT",
+          "start": 20200824,
+          "end": 99999999,
+          "normal": 0.2,
+          "risk_warning": 0.2,
+          "rule_status": "known",
+          "st_status": "collapsed",
+          "source": "ChiNext registration reform 2020-08-24: 20% for all including risk-warning; CSRC Shanghai 2026 article"
+        }
+      ],
+      "STAR": [
+        {
+          "rule_id": "SSE_STAR_20PCT",
+          "start": 20160101,
+          "end": 99999999,
+          "normal": 0.2,
+          "risk_warning": 0.2,
+          "rule_status": "known",
+          "st_status": "collapsed",
+          "source": "STAR Market launched 2019-07-22 with 20% limit; risk-warning also 20%; CSRC Shanghai 2026 article"
+        }
+      ],
+      "BSE": [
+        {
+          "rule_id": "BSE_30PCT",
+          "start": 20160101,
+          "end": 99999999,
+          "normal": 0.3,
+          "risk_warning": 0.3,
+          "rule_status": "known",
+          "st_status": "collapsed",
+          "source": "BSE risk-warning and ordinary shares 30%; CSRC Shanghai 2026 article; BSE opened 2021-11-15"
+        }
+      ]
+    },
+    "unknown_rule_bounds": {
+      "SH_MAIN": [
+        0.05,
+        0.1
+      ],
+      "SZ_MAIN": [
+        0.05,
+        0.1
+      ],
+      "CHINEXT": [
+        0.05,
+        0.2
+      ],
+      "STAR": [
+        0.2,
+        0.2
+      ],
+      "BSE": [
+        0.3,
+        0.3
+      ]
+    },
+    "stamp_duty_versions": [
+      {
+        "rule_id": "STAMP_20230828_HALF",
+        "start": 20230828,
+        "end": 99999999,
+        "buy_rate": 0.0,
+        "sell_rate": 0.0005,
+        "status": "verified",
+        "source": "财政部 税务总局公告2023年第39号: 2023-08-28起证券交易印花税减半征收; 印花税法1‰、出让方单边征收"
+      },
+      {
+        "rule_id": "STAMP_20080919_SELLER_1PERMIL",
+        "start": 20080919,
+        "end": 20230827,
+        "buy_rate": 0.0,
+        "sell_rate": 0.001,
+        "status": "verified",
+        "source": "2008-09-19起证券交易印花税单边征收、出让方按1‰缴纳（本窗口2016-2023-08-27沿用）"
+      },
+      {
+        "rule_id": "STAMP_PRE20080919_UNKNOWN",
+        "start": 0,
+        "end": 20080918,
+        "buy_rate": 0.001,
+        "sell_rate": 0.001,
+        "status": "unknown",
+        "source": "2008-09-19前为双边征收，需历史凭证核实；缺失期按保守双边上限处理"
+      }
+    ],
+    "transfer_fee_versions": [
+      {
+        "rule_id": "TRANSFER_20220429_HALF",
+        "start": 20220429,
+        "end": 99999999,
+        "rate": 1e-05,
+        "status": "verified",
+        "source": "中国结算通知：2022-04-29起股票交易过户费总体下调50%，沪深A股按成交金额0.01‰双向收取"
+      },
+      {
+        "rule_id": "TRANSFER_20150801_UNIFIED",
+        "start": 20150801,
+        "end": 20220428,
+        "rate": 2e-05,
+        "status": "verified",
+        "source": "中国结算2015-08-01起沪深A股统一按成交金额0.02‰向买卖双方分别收取（新浪财经引中国结算通知；上交所/深交所答问）"
+      },
+      {
+        "rule_id": "TRANSFER_PRE20150801_UNKNOWN",
+        "start": 0,
+        "end": 20150731,
+        "rate": 0.0003,
+        "status": "unknown",
+        "source": "2015-08-01前沪市按成交面值0.3‰、深市按成交金额0.0255‰；口径不同且缺面值数据，按成交额0.03%保守上限估计"
+      }
+    ],
+    "exrights_rules": [
+      {
+        "rule_id": "SZSE_EXRIGHTS_2026",
+        "market": "SZSE",
+        "start": 20260706,
+        "end": 99999999,
+        "formula": "[(前收盘价-现金红利)+配股价格×股份变动比例]/(1+股份变动比例)",
+        "status": "verified",
+        "source": "SZSE Trading Rules (2026 revision) 4.4.2, effective 2026-07-06"
+      },
+      {
+        "rule_id": "SZSE_EXRIGHTS_2020_2023",
+        "market": "SZSE",
+        "start": 20200313,
+        "end": 20260705,
+        "formula": "[(前收盘价-现金红利)+配股价格×股份变动比例]/(1+股份变动比例)",
+        "status": "verified",
+        "source": "SZSE Trading Rules (2020 revision) 4.4.2; investor education 2018-10-17 same formula; 2026 revision 4.4.2 unchanged"
+      },
+      {
+        "rule_id": "SZSE_EXRIGHTS_PRE2020_UNKNOWN",
+        "market": "SZSE",
+        "start": 0,
+        "end": 20200312,
+        "formula": "[(前收盘价-现金红利)+配股价格×股份变动比例]/(1+股份变动比例)",
+        "status": "unknown",
+        "source": "2018-10-17 investor page shows same formula, but pre-2020 revision text not fetched; flagged unknown"
+      },
+      {
+        "rule_id": "SSE_EXRIGHTS_2026_DISCLOSED",
+        "market": "SSE",
+        "start": 20260706,
+        "end": 99999999,
+        "formula": "(前收盘价-现金红利+配股价格×股份变动比例)/(1+股份变动比例) (A-share standard)",
+        "status": "verified_disclosure_only",
+        "source": "SSE Trading Rules (2026 revision) page 2026-04-24; R5 does not alter causal_adjust"
+      },
+      {
+        "rule_id": "SSE_EXRIGHTS_PRE2026_UNKNOWN",
+        "market": "SSE",
+        "start": 0,
+        "end": 20260705,
+        "formula": "A-share standard (handled by causal_adjust)",
+        "status": "unknown",
+        "source": "SSE 2023 revision full text not fetched in R5; causal_adjust kept byte-identical"
+      }
+    ],
+    "public_sources": [
+      {
+        "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml",
+        "title": "上海证券交易所交易规则（2026年修订）发布通知",
+        "date": "2026-04-24",
+        "effective": "2026-07-06",
+        "local_evidence": "research/backtest/fixtures/public_sources/raw_c_20260424_10816482.shtml.md"
+      },
+      {
+        "url": "https://www.szse.cn/lawrules/rule/trade/current/t20260424_620190.html",
+        "title": "关于发布《深圳证券交易所交易规则（2026年修订）》的通知",
+        "date": "2026-04-24",
+        "effective": "2026-07-06",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_rule_2026_notice.md"
+      },
+      {
+        "url": "https://docs.static.szse.cn/www/lawrules/rule/trade/current/W020260424690713155663.pdf",
+        "title": "深圳证券交易所交易规则（2026年修订）全文",
+        "date": "2026-04-24",
+        "effective": "2026-07-06",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_trade_rules_2026.txt"
+      },
+      {
+        "url": "https://cs.com.cn/tj/03/03/202003/P020200313662839077446.pdf",
+        "title": "深圳证券交易所交易规则（2020年修订）",
+        "date": "2020-03-13",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_trade_rules_2020.txt"
+      },
+      {
+        "url": "https://www.szse.cn/www/investor/knowledge/t20230306_599093.html",
+        "title": "深交所投教问答（2023年第2期）：主板风险警示股票涨跌幅5%（检索摘要，未单独拉取正文）",
+        "date": "2023-03-06",
+        "local_evidence": "web search snippet only; not used as primary text"
+      },
+      {
+        "url": "https://github.com/microsoft/qlib",
+        "title": "microsoft/qlib main latest commit (gh api)",
+        "date": "2026-12-07",
+        "local_evidence": "research/backtest/fixtures/public_sources/github_qlib.json"
+      },
+      {
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded/releases",
+        "title": "alphalens-reloaded releases (gh api)",
+        "date": "2026-10-26",
+        "local_evidence": "research/backtest/fixtures/public_sources/github_alphalens_releases.json"
+      },
+      {
+        "url": "https://github.com/stefan-jansen/alphalens-reloaded",
+        "title": "alphalens-reloaded main latest commit (gh api)",
+        "date": "2026-12-21",
+        "local_evidence": "research/backtest/fixtures/public_sources/github_alphalens_commit.json"
+      },
+      {
+        "url": "https://investor.szse.cn/knowledge/stock/other/t20181017_555756.html",
+        "title": "如何计算除权（除息）价？",
+        "date": "2018-10-17",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_exrights_investor.md"
+      },
+      {
+        "url": "https://www.szse.cn/aboutus/trends/news/t20250627_614643.html",
+        "title": "深交所就调整主板风险警示股票价格涨跌幅限制比例公开征求意见",
+        "date": "2025-06-27",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_news_2025.md"
+      },
+      {
+        "url": "https://www.szse.cn/lawrules/service/member/t20260630_621404.html",
+        "title": "风险警示板交易事项指南（2026年修订）",
+        "date": "2026-06-30",
+        "effective": "2026-07-06",
+        "local_evidence": "research/backtest/fixtures/public_sources/szse_guide_2026.md"
+      },
+      {
+        "url": "https://www.csrc.gov.cn/shanghai/c105566/c7643909/content.shtml",
+        "title": "A股交易新规7月6日起施行",
+        "date": "2026-07",
+        "local_evidence": "research/backtest/fixtures/public_sources/csrc_sh_2026.md"
+      },
+      {
+        "url": "https://www.mof.gov.cn/jrttts/202308/t20230828_3904235.htm",
+        "title": "财政部 税务总局关于减半征收证券交易印花税的公告（2023年第39号）",
+        "date": "2023-08-27",
+        "effective": "2023-08-28",
+        "local_evidence": "research/backtest/fixtures/public_sources/mof_2023_stamp.md"
+      },
+      {
+        "url": "https://jrj.sh.gov.cn/SCDT197/20220429/f715759a877b4158812eb6df70ccb49e.html",
+        "title": "中国结算：4月29日起股票交易过户费下调50%",
+        "date": "2022-04-29",
+        "local_evidence": "research/backtest/fixtures/public_sources/csdc_2022_transfer.md"
+      },
+      {
+        "url": "https://finance.sina.com.cn/stock/y/20150709/222322641178.shtml",
+        "title": "中国结算：沪深两市交易过户费统一下调至0.02‰（引中国结算通知）",
+        "date": "2015-08-01",
+        "local_evidence": "research/backtest/fixtures/public_sources/sina_2015_transfer.md"
+      }
+    ]
+  },
+  "current_st_name_active_symbols": 194,
+  "current_st_name_mainboard_active_symbols": 140,
+  "active_current_st_trading_2016_2020": 183,
+  "historical_margin_coverage": 0.0,
+  "historical_margin_note": "本地库无历史逐日官方两融资格表；仅XG3固定样本20261218有单日快照",
+  "historical_free_float_coverage": 0.0,
+  "historical_free_float_note": "FINANCE(46) 历史自由流通股本缺失；旧公式缺失放行并记录缺口",
+  "f242_symbol_coverage": 0.941912,
+  "f239_symbol_coverage": 0.939885,
+  "f264_symbol_coverage": 0.939716,
+  "f239_f264_both_symbols": 5565,
+  "f239_f264_denominator": 5922,
+  "f239_f264_both_coverage": 0.939716,
+  "f239_symbols": 5566,
+  "f264_symbols": 5565,
+  "delisted_total": 341,
+  "delisted_by_board": [
+    {
+      "board": "SZ_MAIN",
+      "total": 147,
+      "gbbq_positive_symbols": 1,
+      "f242_positive_symbols": 0,
+      "f239_positive_symbols": 0,
+      "f264_positive_symbols": 0,
+      "f239_f264_both_symbols": 0
+    },
+    {
+      "board": "SH_MAIN",
+      "total": 146,
+      "gbbq_positive_symbols": 2,
+      "f242_positive_symbols": 0,
+      "f239_positive_symbols": 0,
+      "f264_positive_symbols": 0,
+      "f239_f264_both_symbols": 0
+    },
+    {
+      "board": "CHINEXT",
+      "total": 43,
+      "gbbq_positive_symbols": 1,
+      "f242_positive_symbols": 0,
+      "f239_positive_symbols": 0,
+      "f264_positive_symbols": 0,
+      "f239_f264_both_symbols": 0
+    },
+    {
+      "board": "STAR",
+      "total": 3,
+      "gbbq_positive_symbols": 0,
+      "f242_positive_symbols": 0,
+      "f239_positive_symbols": 0,
+      "f264_positive_symbols": 0,
+      "f239_f264_both_symbols": 0
+    },
+    {
+      "board": "BSE",
+      "total": 2,
+      "gbbq_positive_symbols": 0,
+      "f242_positive_symbols": 0,
+      "f239_positive_symbols": 0,
+      "f264_positive_symbols": 0,
+      "f239_f264_both_symbols": 0
+    }
+  ],
+  "delisted_gbbq_positive_symbols": 4,
+  "delisted_gbbq_positive_coverage": 0.01173,
+  "delisted_f242_positive_symbols": 0,
+  "delisted_f242_positive_coverage": 0.0,
+  "delisted_f239_positive_symbols": 0,
+  "delisted_f239_positive_coverage": 0.0,
+  "delisted_f264_positive_symbols": 0,
+  "delisted_f264_positive_coverage": 0.0,
+  "delisted_f239_f264_both_symbols": 0,
+  "delisted_f239_f264_both_coverage": 0.0,
+  "delisted_sensitivity_note": "基线cap/holder门槛会结构性剔除退市股；*_price_only_all vs *_price_only_active 为无股本/户数门槛纯价量对照",
+  "gbbq_rows": 128598,
+  "gbbq_min_date": 19901219,
+  "gbbq_max_date": 20261127,
+  "gbbq_nonpositive_rows": 327,
+  "gbbq_symbols_at_global_max": 13,
+  "gbbq_symbols_before_global_max": 5909,
+  "gbbq_lagging_share": 0.997805,
+  "gbbq_symbols_after_global_max": 0,
+  "gbbq_after_max_date_coverage": 0.0,
+  "gbbq_lag_sessions_after_max": 21,
+  "gbbq_lag_note": "gbbq 全库末日为 20261127，相对行情截止日 20261225 滞后；gbbq_lagging_share 指末日早于全库 gbbq 最大日期的标的占比，gbbq_after_max_date_coverage 为 20261127 之后增量覆盖率",
+  "gpcw_rows": 4236,
+  "gpcw_min_date": 19931231,
+  "gpcw_max_date": 20260630,
+  "gpcw_nonpositive_rows": 1282,
+  "gpcw_note": "gpcw 为报告期末日而非公告日；默认不用于 PIT，启用时按 financials known 生效（load_share_capital_series 以 known 作为索引日期）",
+  "calendar_start": 20140102,
+  "calendar_end": 20261228,
+  "calendar_days_2016_plus": 2669,
+  "index_symbol": "sh000300",
+  "index_days": 3158,
+  "index_start": 20140102,
+  "index_end": 20261228,
+  "scanned_stocks": 5922,
+  "scanned_by_board": {
+    "BSE": 359,
+    "SH_MAIN": 1846,
+    "STAR": 622,
+    "SZ_MAIN": 1642,
+    "CHINEXT": 1453
+  },
+  "delisted_scanned": 341,
+  "delisted_skipped_short_history": 82,
+  "skipped_short_history": 99,
+  "skipped_invalid_ohlc": 0,
+  "skipped_adjust_anomaly": 0,
+  "skip_stats": {},
+  "skip_note": "R6-P2-1: 因任一历史bar原始OHLC非正或除权异常而跳过的标的按原因汇总计数，不记录代码；短历史跳过仍单独统计",
+  "kept_stock_data": 3931,
+  "signal_records": 46965,
+  "bypf_counts": {
+    "BYPF_basic": 3452401,
+    "BYPF_gate": 699814
+  },
+  "share_capital_anomalies": [],
+  "share_capital_anomaly_count": 0,
+  "elapsed_scan_sec": 273.47
+}

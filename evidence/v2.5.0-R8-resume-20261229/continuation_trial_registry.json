@@ -1,0 +1,52 @@
+{
+  "registry_version": "r8-resume-20261229",
+  "status": "HOLD / Research Only",
+  "append_only_note": "独立续验登记，不修改原R6/R7/R8登记与证据",
+  "trials": [
+    {
+      "trial_id": "R8-CONT-BASELINE",
+      "timestamp": "2026-12-29 12:49:03",
+      "purpose": "R7/原R8冻结与DB/资源基线复核",
+      "result_file": "baseline_check.json",
+      "result_hash": "ce438bb5ec49412682f6f9e3c238dd97b5ec2ccd1282762be80803ee3b6c580c",
+      "status": "PASS",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-CONT-PIT-CONTROL",
+      "timestamp": "2026-12-29 12:49:58",
+      "purpose": "官方PIT源登记与000877控制案例契约核验",
+      "result_file": "pit_source_remediation_control_case.json",
+      "result_hash": "c888308b3e4370ef33b0080c7d27d794db11c3195bea5405355c879a91033acc",
+      "status": "HOLD/FAIL_CLOSED",
+      "evidence_state": "合成"
+    },
+    {
+      "trial_id": "R8-CONT-WF-ATTEMPT",
+      "timestamp": "2026-12-29 12:51:54",
+      "purpose": "真实库500/1000日走步资源门禁尝试",
+      "result_file": "walkforward_continuation_status.json",
+      "result_hash": "65f7a5c8bb017e867536a532ccad6e18fc9ab294ad0768085a36914bb9dce077",
+      "status": "PAUSED_RESOURCE_GATE",
+      "evidence_state": "未测试"
+    },
+    {
+      "trial_id": "R8-CONT-REGRESSION",
+      "timestamp": "2026-12-29 12:52:28",
+      "purpose": "既有34项回归复跑",
+      "result_file": "continuation_regression_summary.json",
+      "result_hash": "12b349ca648731a27c6622745d091d826824af4655c0dbe961f1cbd3ef67fdf5",
+      "status": "PASS",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-CONT-FINALIZE",
+      "timestamp": "2026-12-29 12:53:48",
+      "purpose": "续验汇总与哈希归档",
+      "result_file": "r8_continuation_final_audit.json",
+      "result_hash": "e9cd958677a83bab9e0ce98944e14a9a4c2043d3d1054da578025bafd8f138e6",
+      "status": "HOLD / Research Only",
+      "evidence_state": "真实"
+    }
+  ]
+}

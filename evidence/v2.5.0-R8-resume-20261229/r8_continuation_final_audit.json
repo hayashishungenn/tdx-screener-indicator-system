@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-29 12:53:48",
+  "research_version": "v2.5.0-R8",
+  "continuation_version": "v2.5.0-R8-resume-20261229",
+  "status": "HOLD / Research Only",
+  "scope": "原工作区R8续验：资源门禁复核、真实库500/1000日走步尝试、官方PIT源/控制案例登记",
+  "r7_freeze": {
+    "total": 36,
+    "matched": 36,
+    "all_match": true,
+    "evidence_state": "真实"
+  },
+  "original_r8_freeze": {
+    "total": 27,
+    "matched": 27,
+    "all_match": true,
+    "evidence_state": "真实"
+  },
+  "database": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "matches_original_r8": true,
+    "matches_baseline": true,
+    "side_files_present": [],
+    "evidence_state": "真实"
+  },
+  "resource_observations": [
+    {
+      "source": "r8_cont_prepare.py",
+      "time": "2026-12-29 12:49:03",
+      "available_gib": 9.196,
+      "heavy_gate_pass": false
+    },
+    {
+      "source": "walkforward_continuation_status.json",
+      "time": "2026-12-29 12:51:54",
+      "available_gib": 5.109,
+      "status": "PAUSED_RESOURCE_GATE",
+      "reason": "available 5.109 GiB < 10.0 GiB"
+    },
+    {
+      "source": "r8_cont_finalize.py",
+      "time": "2026-12-29 12:53:48",
+      "available_gib": 3.863,
+      "heavy_gate_pass": false
+    }
+  ],
+  "walkforward_attempt": {
+    "status": "PAUSED_RESOURCE_GATE",
+    "executed": false,
+    "classification": "未测试（资源门禁暂停；原因见下）",
+    "reason": "available 5.109 GiB < 10.0 GiB",
+    "planned_wf500_folds": 17,
+    "planned_wf1000_folds": 12,
+    "tested_complete_backtest": false,
+    "evidence_state": "未测试"
+  },
+  "validation_categories": {
+    "executable_proxy_validation": [
+      {
+        "item": "指标I01–I06真实sh000300 500/1000日滚动窗口前缀验证（来自原R8证据，9窗口54项）",
+        "result": "all_ok=True；I01/I04完整公式非PIT标未知(未知)",
+        "caveat": "I01/I04完整公式为非PIT快照字段，状态未知；核心代理子公式真实指数窗口通过",
+        "evidence_state": "真实",
+        "evidenced_by": "evidence/v2.5.0-R8/indicator_walkforward_validation.json"
+      },
+      {
+        "item": "000877.SZ公开控制案例PIT契约测试（20261203停牌；20261204 ST/两融移除生效）",
+        "result": "contract_all_match=True；本地K线停牌/复牌一致=True/True",
+        "caveat": "契约边界测试为合成；公开来源标识与本地K线交叉核对为真实",
+        "evidence_state": "合成",
+        "evidenced_by": "evidence/v2.5.0-R8-resume-20261229/pit_source_remediation_control_case.json"
+      }
+    ],
+    "untested": [
+      {
+        "item": "策略XG1/XG2/XG4真实库500/1000日走步执行（wf500 17折、wf1000 12折计划）",
+        "reason": "available 5.109 GiB < 10.0 GiB",
+        "evidence_state": "未测试"
+      },
+      {
+        "item": "XG3历史多期走步",
+        "reason": "仅20261218单期固定名单且缺逐日两融/ST/股本",
+        "evidence_state": "未测试"
+      },
+      {
+        "item": "完整历史PIT资格验证（ST/两融/自由流通股本）",
+        "reason": "官方源仅登记未导入；三项仍FAIL_CLOSED",
+        "evidence_state": "未知"
+      },
+      {
+        "item": "通达信客户端公式编译",
+        "reason": "未执行客户端编译",
+        "evidence_state": "未测试"
+      }
+    ],
+    "true_complete_backtest": {
+      "achieved": false,
+      "reason": "历史ST/两融/流通股本缺失未补齐，任何策略结果只能作为研究代理/降级结果，不能声称真正完整回测或真实样本外通过；HOLD维持",
+      "evidence_state": "未知"
+    }
+  },
+  "pit_source_remediation": {
+    "official_sources": [
+      {
+        "source": "Tushare stock_st",
+        "id": "397",
+        "access_status": "not_fetched_no_subscription_no_bulk_network",
+        "evidence_state": "未知"
+      },
+      {
+        "source": "Tushare margin_secs",
+        "id": "326",
+        "access_status": "not_fetched_no_subscription_no_bulk_network",
+        "evidence_state": "未知"
+      },
+      {
+        "source": "Tushare daily_basic",
+        "id": "32",
+        "access_status": "not_fetched_no_subscription_no_bulk_network",
+        "evidence_state": "未知"
+      },
+      {
+        "source": "深圳证券交易所风险警示与两融相关公告",
+        "id": "t20261203_624245",
+        "access_status": "identifier_supplied_by_supervisor_not_fetched",
+        "evidence_state": "真实"
+      },
+      {
+        "source": "巨潮资讯公告",
+        "id": "1225704616",
+        "access_status": "identifier_supplied_by_supervisor_not_fetched",
+        "evidence_state": "真实"
+      }
+    ],
+    "control_case": "公开控制案例事实由主管于本轮提供（深交所t20261203_624245/巨潮1225704616）；执行者未联网抓取原文，也未将其冒充本地已入库数据",
+    "local_db_crosscheck": {
+      "symbol_found": {
+        "symbol": "sz000877",
+        "name": "天山股份",
+        "board": "SZ_MAIN",
+        "active_status": "active"
+      },
+      "bars_20261125_20261211": [
+        {
+          "date": 20261125,
+          "volume_shares": 17663540.0,
+          "close_raw": 265
+        },
+        {
+          "date": 20261126,
+          "volume_shares": 14211083.0,
+          "close_raw": 266
+        },
+        {
+          "date": 20261127,
+          "volume_shares": 18840978.0,
+          "close_raw": 275
+        },
+        {
+          "date": 20261130,
+          "volume_shares": 20872800.0,
+          "close_raw": 278
+        },
+        {
+          "date": 20261201,
+          "volume_shares": 13420807.0,
+          "close_raw": 276
+        },
+        {
+          "date": 20261202,
+          "volume_shares": 15671177.0,
+          "close_raw": 272
+        },
+        {
+          "date": 20261204,
+          "volume_shares": 28900900.0,
+          "close_raw": 245
+        },
+        {
+          "date": 20261207,
+          "volume_shares": 84302096.0,
+          "close_raw": 225
+        },
+        {
+          "date": 20261208,
+          "volume_shares": 41217364.0,
+          "close_raw": 230
+        },
+        {
+          "date": 20261209,
+          "volume_shares": 33904336.0,
+          "close_raw": 225
+        },
+        {
+          "date": 20261210,
+          "volume_shares": 30457154.0,
+          "close_raw": 221
+        },
+        {
+          "date": 20261211,
+          "volume_shares": 20874776.0,
+          "close_raw": 222
+        }
+      ],
+      "latest_share_capital": [
+        {
+          "date": 20250506,
+          "float_a_shares": 7110490000.0,
+          "source": "gbbq"
+        },
+        {
+          "date": 20240713,
+          "float_a_shares": 1822140625.0,
+          "source": "gbbq"
+        },
+        {
+          "date": 20230504,
+          "float_a_shares": 1822140625.0,
+          "source": "gbbq"
+        }
+      ],
+      "observation_20261203": null,
+      "observation_20261204": {
+        "date": 20261204,
+        "volume_shares": 28900900.0,
+        "close_raw": 245
+      },
+      "suspension_20261203_consistent_with_local_bars": true,
+      "resumed_20261204_consistent_with_local_bars": true,
+      "current_snapshot_only": {
+        "name": "天山股份",
+        "policy": "当前名称/状态仅作快照披露，不能回填历史ST/两融资格"
+      },
+      "evidence_state": "真实"
+    },
+    "remaining_gaps": [
+      "Tushare 397/326/32 仅记录文档编号与用途，本次未购买积分、未批量联网、未导入任何数据",
+      "历史逐日ST、官方两融资格、自由流通股本仍缺全区间PIT记录；控制案例仅验证单日生效期契约，不补齐2016–2026全库",
+      "当前快照名称/当前两融/当前股本禁止回填历史；ST/两融/流通股本三项继续FAIL_CLOSED",
+      "XG3历史多期仍缺逐周两融/时点ST/历史股本；需取得完整PIT数据后方可能重评"
+    ],
+    "status": "FAIL_CLOSED_HOLD",
+    "evidence_state": "未知"
+  },
+  "continuation_regression": {
+    "total_expected": 34,
+    "total_ran": 34,
+    "all_passed": true,
+    "suites": [
+      {
+        "name": "R7_19_test_r6_fixes",
+        "ran": 19,
+        "passed": true
+      },
+      {
+        "name": "R8_15_gate_regressions",
+        "ran": 15,
+        "passed": true
+      }
+    ],
+    "evidence_state": "真实"
+  },
+  "four_state_audit": {
+    "total": 22,
+    "invalid": 0,
+    "all_valid": true,
+    "per_file": {
+      "baseline_check.json": {
+        "checked": 4,
+        "invalid": 0
+      },
+      "continuation_regression_summary.json": {
+        "checked": 3,
+        "invalid": 0
+      },
+      "pit_source_remediation_control_case.json": {
+        "checked": 14,
+        "invalid": 0
+      },
+      "walkforward_continuation_status.json": {
+        "checked": 1,
+        "invalid": 0
+      }
+    },
+    "allowed": [
+      "真实",
+      "合成",
+      "未知",
+      "未测试"
+    ],
+    "evidence_state": "真实"
+  },
+  "hygiene": {
+    "top_dirs": [
+      "01_个股与ETF指标",
+      "02_指数指标",
+      "03_选股策略",
+      "docs",
+      "evidence",
+      "reports",
+      "research",
+      "scripts"
+    ],
+    "workflows": [],
+    "pycache": [],
+    "pyc": [],
+    "git": {
+      "branch": "main",
+      "head": "0fe360257993ce702d85fbd100f1baae39eda459",
+      "status_short": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? scripts/r8_common.py\n?? scripts/r8_cont_finalize.py\n?? scripts/r8_cont_pit_control.py\n?? scripts/r8_cont_prepare.py\n?? scripts/r8_cont_regression.py\n?? scripts/r8_cont_walkforward.py\n?? scripts/r8_finalize.py\n?? scripts/r8_gates.py\n?? scripts/r8_stage0_inventory.py\n?? scripts/r8_stage1_pit_gates.py\n?? scripts/r8_stage2_indicator_walkforward.py\n?? scripts/r8_stage2_walkforward.py\n?? scripts/r8_stage3_boundaries.py\n?? scripts/r8_stage4_multiple_testing.py\n?? scripts/r8_stage5_regression.py\n?? scripts/test_r8_gates.py",
+      "worktrees": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main",
+      "remotes": "origin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (fetch)\norigin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (push)"
+    },
+    "resource_at_end": {
+      "captured_at": "2026-12-29 12:53:48",
+      "available_gib": 3.863,
+      "total_gib": 31.184,
+      "used_percent": 87.6,
+      "other_heavy_backtests": [],
+      "source": "psutil",
+      "heavy_gate_pass_10gib": false
+    },
+    "original_r8_preserved": true,
+    "r7_preserved": true,
+    "no_new_session_or_project": true,
+    "no_push": true,
+    "no_trade": true,
+    "evidence_state": "真实"
+  },
+  "overall_verdict": "HOLD / Research Only"
+}

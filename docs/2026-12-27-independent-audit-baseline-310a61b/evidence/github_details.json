@@ -1,0 +1,222 @@
+{
+  "numpy_license_head": [
+    "Copyright (c) 2005-2026, NumPy Developers.",
+    "All rights reserved.",
+    "",
+    "Redistribution and use in source and binary forms, with or without",
+    "modification, are permitted provided that the following conditions are",
+    "met:",
+    "",
+    "    * Redistributions of source code must retain the above copyright"
+  ],
+  "pandas_ewm_7bea84d268": {
+    "sha": "7bea84d26835bb98e828e054ea54df1febde92c0",
+    "date": "2026-11-19T17:24:11Z",
+    "message": "BUG: ewm(adjust=False) wrong result with com=1 and NaN (GH#31178) (#72224)",
+    "files": [
+      {
+        "filename": "doc/source/whatsnew/v3.1.2.rst",
+        "patch_head": "@@ -17,6 +17,7 @@ Fixed regressions\n - Fixed a regression in :func:`read_csv` returning flat columns instead of a :class:`MultiIndex` for tuple ``names`` on files of 5 MB or more (:issue:`71882`)\n - Fixed a regression in :func:`read_csv`, :func:`read_json` and :func:`read_xml` raising ``ValueError: I/O operation on closed file`` when reading from a stream that closes itself once exhausted, such as a ``requests`` ``Response.raw`` (:issue:`71983`)\n - Fixed a regression in :func:`testing.assert_fra"
+      },
+      {
+        "filename": "pandas/_libs/window/aggregations.pyx",
+        "patch_head": "@@ -2320,8 +2320,8 @@ def ewm(const float64_t[:] vals, const int64_t[:] start, const int64_t[:] end,\n                             if normalize:\n                                 # avoid numerical errors on constant series\n                                 if weighted != cur:\n-                                    if not adjust and com == 1:\n-                                        # update in case of irregular-interval series\n+                                    if use_deltas and not adjust:\n+      "
+      },
+      {
+        "filename": "pandas/core/window/ewm.py",
+        "patch_head": "@@ -602,6 +602,7 @@ def mean(\n                 adjust=self.adjust,\n                 ignore_na=self.ignore_na,\n                 deltas=tuple(self._deltas),\n+                use_deltas=self.times is not None,\n                 normalize=True,\n             )\n             return self._apply(ewm_func, name=\"mean\")\n@@ -693,6 +694,7 @@ def sum(\n                 adjust=self.adjust,\n                 ignore_na=self.ignore_na,\n                 deltas=tuple(self._deltas),\n+                use_deltas=self.tim"
+      },
+      {
+        "filename": "pandas/core/window/numba_.py",
+        "patch_head": "@@ -83,6 +83,7 @@ def generate_numba_ewm_func(\n     adjust: bool,\n     ignore_na: bool,\n     deltas: tuple[float, ...],\n+    use_deltas: bool,\n     normalize: bool,\n ):\n     \"\"\"\n@@ -99,6 +100,8 @@ def generate_numba_ewm_func(\n     adjust : bool\n     ignore_na : bool\n     deltas : tuple\n+    use_deltas : bool\n+        Whether ``times`` was provided; if not, ``deltas`` is all ones.\n     normalize : bool\n \n     Returns\n@@ -143,8 +146,8 @@ def ewm(\n                             # note that len(deltas"
+      }
+    ]
+  },
+  "pytest": {
+    "license": "MIT",
+    "python_api_latest_commit": {
+      "sha": "03da9f0ccb88c27630146cfc296d51be4ad9d389",
+      "date": "2026-06-23T16:36:55Z",
+      "msg": "Rename `python_api.py` to `approx.py`",
+      "files": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/_compare_any.py",
+        "src/_pytest/doctest.py",
+        "src/pytest/__init__.py",
+        "testing/python/approx.py"
+      ]
+    },
+    "unittest_latest_commit": {
+      "sha": "43771998b98b3016849ba99f7f848e7ab07893f3",
+      "date": "2026-12-22T12:00:33Z",
+      "msg": "Count failed subtests separately in the terminal summary (#15559)"
+    },
+    "unittest_lines": [
+      [
+        230,
+        "class TestCaseFunction(Function):"
+      ],
+      [
+        425,
+        "def addSubTest("
+      ]
+    ]
+  },
+  "qlib": {
+    "license": "MIT",
+    "recent_commits": [
+      {
+        "sha": "8a16503731",
+        "date": "2026-12-07",
+        "msg": "fix(security): add optional restricted Serializable loading (#2416)"
+      },
+      {
+        "sha": "5435523246",
+        "date": "2026-10-08",
+        "msg": "fix(security): constrain config-driven code execution (#2340)"
+      },
+      {
+        "sha": "7c95268c0c",
+        "date": "2026-10-08",
+        "msg": "fix(security)!: harden artifact serialization and loading (#2339)"
+      },
+      {
+        "sha": "be725493eb",
+        "date": "2026-09-16",
+        "msg": "ci: pin GitHub Actions to full-length commit SHAs (#2318)"
+      },
+      {
+        "sha": "f431588906",
+        "date": "2026-09-16",
+        "msg": "ci: fix dependency compatibility failures (#2308)"
+      },
+      {
+        "sha": "79633dd950",
+        "date": "2026-07-23",
+        "msg": "feat(config): add explicit validation for required configuration fields (#2078)"
+      },
+      {
+        "sha": "d5379c520f",
+        "date": "2026-04-22",
+        "msg": "docs: replace broken RD-Agent demo links in README (#2150)"
+      },
+      {
+        "sha": "7ccf3f7658",
+        "date": "2026-04-21",
+        "msg": "fix: incorrect index implementation in FileCalendarStorage (#2195)"
+      }
+    ],
+    "pit_lines": [
+      [
+        24,
+        "class P(ElemOperator):"
+      ],
+      [
+        25,
+        "def _load_internal(self, instrument, start_index, end_index, freq):"
+      ]
+    ],
+    "exchange_lines": [
+      [
+        28,
+        "class Exchange:"
+      ],
+      [
+        46,
+        "limit_threshold: Union[Tuple[str, str], float, None] = None,"
+      ],
+      [
+        71,
+        ":param limit_threshold: Union[Tuple[str, str], float, None]"
+      ],
+      [
+        139,
+        "if limit_threshold is None:"
+      ],
+      [
+        140,
+        "limit_threshold = C.limit_threshold"
+      ],
+      [
+        149,
+        "self.limit_type = self._get_limit_type(limit_threshold)"
+      ],
+      [
+        150,
+        "if limit_threshold is None:"
+      ],
+      [
+        152,
+        "self.logger.warning(f\"limit_threshold not set. The stocks hit the limit may be bought/sold\")"
+      ],
+      [
+        153,
+        "elif self.limit_type == self.LT_FLT and abs(cast(float, limit_threshold)) > 0.1:"
+      ],
+      [
+        155,
+        "self.logger.warning(f\"limit_threshold may not be set to a reasonable value\")"
+      ],
+      [
+        180,
+        "assert isinstance(limit_threshold, tuple)"
+      ],
+      [
+        181,
+        "for exp in limit_threshold:"
+      ]
+    ]
+  },
+  "nautilus_trader": {
+    "license": "LGPL-3.0",
+    "recent_commits": [
+      {
+        "sha": "6aa9e9799c",
+        "date": "2026-08-03",
+        "msg": "Remove legacy v1 Cython"
+      },
+      {
+        "sha": "29b96f8f69",
+        "date": "2026-07-26",
+        "msg": "Update dependencies and Ruff formatting"
+      },
+      {
+        "sha": "366aa9984d",
+        "date": "2026-07-21",
+        "msg": "Enforce Unicode typography conventions"
+      },
+      {
+        "sha": "2ebe21c7e3",
+        "date": "2026-07-06",
+        "msg": "Fix backtest mixed-instrument order-list routing"
+      },
+      {
+        "sha": "0662a0232c",
+        "date": "2026-07-01",
+        "msg": "Fix per-contract fees for option spreads (#4363)"
+      }
+    ],
+    "latest_files": [
+      {
+        "filename": ".docker/DockerfileUbuntu",
+        "status": "modified",
+        "patch_head": "@@ -23,7 +23,6 @@ FROM public.ecr.aws/docker/library/rust:1.97.1-slim-bookworm@sha256:99e09cb2284e\n FROM public.ecr.aws/docker/library/ubuntu@sha256:962f6cadeae0ea6284001009daa4cc9a8c37e75d1f5191cf0eb83fe565b63dd7\n # Set environment variables\n ENV DEBIAN_FRONTEND=noninteractive\n-ENV BUILD_MODE=release\n ENV RUST_BACKTRACE=1\n ENV CARGO_INCREMENTAL=0\n ENV CC=\"clang\"\n@@ -39,6 +38,7 @@ RUN apt-get upda"
+      },
+      {
+        "filename": ".docker/entrypoint.sh",
+        "status": "modified",
+        "patch_head": "@@ -17,7 +17,7 @@ echo \"You can now run for example:\"\n echo \"  make install-debug                                            # Install nautilus in debug mode\"\n echo \"  make cargo-test                                               # Test Rust code\"\n echo \"  make pytest                                                   # Run Python tests\"\n-echo \"  uv run python -c \\\"import nautilus_trader.backtest.e"
+      },
+      {
+        "filename": ".docker/nautilus_trader.dockerfile",
+        "status": "modified",
+        "patch_head": "@@ -13,7 +13,6 @@ ENV PYTHONUNBUFFERED=1 \\\n     PYSETUP_PATH=\"/opt/pysetup\" \\\n     CARGO_HOME=\"/usr/local/cargo\" \\\n     RUSTUP_HOME=\"/usr/local/rustup\" \\\n-    BUILD_MODE=\"release\" \\\n     CC=\"clang\"\n ENV PATH=\"/root/.local/bin:/usr/local/cargo/bin:$PATH\"\n WORKDIR $PYSETUP_PATH\n@@ -22,7 +21,7 @@ FROM base AS builder\n \n # Install build deps\n RUN apt-get update && \\\n-    apt-get install -y curl clang "
+      },
+      {
+        "filename": ".github/CODEOWNERS",
+        "status": "modified",
+        "patch_head": "@@ -75,7 +75,6 @@\n # =============================================================================\n # Build Automation & Reporting\n # =============================================================================\n-/build.py                        @nautechsystems/core\n /.codecov.yml                    @nautechsystems/core\n \n # ========================================================================="
+      }
+    ]
+  }
+}

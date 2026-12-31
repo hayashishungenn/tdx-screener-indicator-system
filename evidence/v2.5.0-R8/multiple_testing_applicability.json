@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-29 11:59:19",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "principle": "先判定、后计算；前提不满足即明示未计算，不强行输出PBO/DSR数值",
+  "trial_inventory": {
+    "r6_pre_registered_variants": 25,
+    "r6_attempts": 8,
+    "r7_gate_trials": 6,
+    "r8_gate_trials": 5,
+    "known_gate_trials_total": 11,
+    "true_independent_strategy_trials": "unknown",
+    "sample_lengths_obs": [
+      0,
+      2668
+    ],
+    "evaluable_variant_rows": 24,
+    "mt_rows": 25,
+    "parameter_grid_search": {
+      "status": "not_performed_prohibited",
+      "source": "R6 experiment_registry attempt PARAM-GRID-SEARCH"
+    }
+  },
+  "pbo": {
+    "method": "Bailey et al. Probability of Backtest Overfitting (CSCV/PBO)",
+    "prerequisite_check": {
+      "requires_complete_trial_history": true,
+      "complete_trial_history": false,
+      "requires_per_trial_return_matrix": true,
+      "per_trial_return_matrix_available": false,
+      "requires_group_matrix_dimensions": true,
+      "group_matrix_dimensions": null,
+      "sample_length_obs": [
+        0,
+        2668
+      ],
+      "known_pre_registered_variants": 25,
+      "true_independent_trial_count": "unknown"
+    },
+    "decision": "未计算（样本/试验数不足且缺少逐日配置矩阵）",
+    "computed": false,
+    "output_value": null,
+    "evidence_state": "未测试",
+    "gaps": [
+      "R1–R6历史策略变体的真实独立试验总数与逐试验时间戳/结果哈希不完整，无法确认有效独立试验次数N",
+      "PBO/CSCV需要多配置(25个预登记变体)的逐日收益/NAV面板与分组矩阵；R6/R7输出仅保留聚合统计行，未保留逐日面板",
+      "R8未执行参数网格搜索(禁止)；新审计门禁不构成策略变体，不能计入策略试验数"
+    ]
+  },
+  "dsr": {
+    "method": "Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio",
+    "prerequisite_check": {
+      "requires_trial_count_N": true,
+      "trial_count_N": "unknown",
+      "known_pre_registered_N": 25,
+      "sample_length_obs": [
+        0,
+        2668
+      ],
+      "moments_rows_available": 24,
+      "independent_trial_assumption_verified": false
+    },
+    "decision": "未计算（真实有效独立试验次数N未知；R7按假设N的敏感性表仅作历史条件性证据，不构成R8正式推断）",
+    "computed": false,
+    "output_value": null,
+    "evidence_state": "未测试",
+    "prior_r7_conditional_sensitivity": {
+      "source": "evidence/v2.5.0-R7/g4_dsr_sensitivity.csv",
+      "note": "R7在假设N=25..1000并固定var_sr下给出的条件敏感性，不视为满足R8前提的正式DSR结论",
+      "evidence_state": "真实"
+    },
+    "gaps": [
+      "R1–R6历史策略变体的真实独立试验总数与逐试验时间戳/结果哈希不完整，无法确认有效独立试验次数N",
+      "PBO/CSCV需要多配置(25个预登记变体)的逐日收益/NAV面板与分组矩阵；R6/R7输出仅保留聚合统计行，未保留逐日面板"
+    ]
+  },
+  "gate_G08": {
+    "status": "PASS_DECLINED_INSUFFICIENT",
+    "forced_numeric_output": false,
+    "note": "未在前提不足时强行输出PBO/DSR数值；明确披露缺口"
+  },
+  "four_state_audit": {
+    "total": 7,
+    "invalid_count": 0,
+    "invalid": [],
+    "all_valid": true
+  },
+  "r8_trial_registry": "evidence/v2.5.0-R8/trial_registry_r8.json"
+}

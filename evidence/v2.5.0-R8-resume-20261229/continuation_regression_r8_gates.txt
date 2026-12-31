@@ -1,0 +1,20 @@
+test_four_state_labels_strict (test_r8_gates.R8EvidenceAndMultipleTestingTests.test_four_state_labels_strict) ... ok
+test_pbo_dsr_refused_when_prerequisites_insufficient (test_r8_gates.R8EvidenceAndMultipleTestingTests.test_pbo_dsr_refused_when_prerequisites_insufficient) ... ok
+test_r8_outputs_carry_version_and_states (test_r8_gates.R8EvidenceAndMultipleTestingTests.test_r8_outputs_carry_version_and_states) ... ok
+test_synthetic_cannot_impersonate_real_evidence (test_r8_gates.R8EvidenceAndMultipleTestingTests.test_synthetic_cannot_impersonate_real_evidence) ... ok
+test_actual_r8_stage1_all_three_fail_closed (test_r8_gates.R8PitFailClosedTests.test_actual_r8_stage1_all_three_fail_closed) ... ok
+test_missing_margin_fails_closed (test_r8_gates.R8PitFailClosedTests.test_missing_margin_fails_closed) ... ok
+test_missing_or_partial_float_shares_fails_closed (test_r8_gates.R8PitFailClosedTests.test_missing_or_partial_float_shares_fails_closed) ... ok
+test_missing_st_fails_closed_and_blocks_backfill (test_r8_gates.R8PitFailClosedTests.test_missing_st_fails_closed_and_blocks_backfill) ... ok
+test_readonly_db_write_blocked_and_stat_unchanged (test_r8_gates.R8ReadOnlyDatabaseTests.test_readonly_db_write_blocked_and_stat_unchanged) ... ok
+test_2026_limit_rule_not_applied_before_effective_date (test_r8_gates.R8RuleEffectiveDateTests.test_2026_limit_rule_not_applied_before_effective_date) ... ok
+test_fee_rule_effective_dates (test_r8_gates.R8RuleEffectiveDateTests.test_fee_rule_effective_dates) ... ok
+test_margin_2026_disclosure_not_hardcoded_in_rules_or_config (test_r8_gates.R8RuleEffectiveDateTests.test_margin_2026_disclosure_not_hardcoded_in_rules_or_config) ... ok
+test_no_2026_limit_segment_starts_early (test_r8_gates.R8RuleEffectiveDateTests.test_no_2026_limit_segment_starts_early) ... ok
+test_pit_record_contract_interval (test_r8_gates.R8RuleEffectiveDateTests.test_pit_record_contract_interval) ... ok
+test_szse_and_chinext_segments (test_r8_gates.R8RuleEffectiveDateTests.test_szse_and_chinext_segments) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.012s
+
+OK

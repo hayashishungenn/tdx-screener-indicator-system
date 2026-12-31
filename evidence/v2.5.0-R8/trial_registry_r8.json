@@ -1,0 +1,76 @@
+{
+  "registry_version": "r8-2026-12-29",
+  "status": "HOLD / Research Only",
+  "append_only_note": "新建R8登记表，不修改R6/R7登记表；记录R8审计门禁事件，不计入策略试验数",
+  "r6_r7_snapshot": {
+    "r6_variants": 25,
+    "r6_attempts": 8,
+    "r7_trials": 6
+  },
+  "r8_trials": [
+    {
+      "trial_id": "R8-STAGE0-INVENTORY",
+      "timestamp": "2026-12-29 11:59:19",
+      "purpose": "目录盘点、R7冻结与只读基线",
+      "type": "methodology_gate",
+      "result_file": "asset_inventory.json",
+      "result_hash": "543f46c7ebc55e719745c9884efe0975c7d9fbc1a8ec65bfd29a4f0953625b19",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-STAGE1-PIT",
+      "timestamp": "2026-12-29 11:59:19",
+      "purpose": "点时资格与失败关闭门禁",
+      "type": "methodology_gate",
+      "result_file": "pit_qualification_audit.json",
+      "result_hash": "be9db210b5c4ff486aec200f1b0be086a079ddf502f666b910347982db5d4cff",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-STAGE2-WF-STRATEGY",
+      "timestamp": "2026-12-29 11:59:19",
+      "purpose": "500/1000日策略走步切分与资源门禁",
+      "type": "validation_design",
+      "result_file": "walkforward_strategy_validation.json",
+      "result_hash": "d02f5a8b482289e0dc21df90a641a0d617c08f598ded6c0d19d8c155d4a3a9a1",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-STAGE2-WF-INDICATOR",
+      "timestamp": "2026-12-29 11:59:19",
+      "purpose": "500/1000日指标滚动前缀验证",
+      "type": "validation_check",
+      "result_file": "indicator_walkforward_validation.json",
+      "result_hash": "a3c37427fb46dbaef9b21d7cfb3b460992602b96b4cad20aa4f52b9e78b62486",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-STAGE3-BOUNDARIES",
+      "timestamp": "2026-12-29 11:59:19",
+      "purpose": "偏差与样本边界核验",
+      "type": "validation_check",
+      "result_file": "bias_boundary_audit.json",
+      "result_hash": "cf1088bd29a8883c02fe8586503b8ac51ca76a81e783c56a85b2add3a5dd6ef9",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-STAGE5-REGRESSION",
+      "timestamp": "2026-12-29 12:05:33",
+      "purpose": "R7 19项与R8门禁独立回归",
+      "type": "regression",
+      "result_file": "regression_summary.json",
+      "result_hash": "a9336f0c990268ba6d682852f3b1a7a7c9c9453d5edb5038b2c66a9038b3cba4",
+      "evidence_state": "真实"
+    },
+    {
+      "trial_id": "R8-FINALIZE",
+      "timestamp": "2026-12-29 12:05:33",
+      "purpose": "R8汇总、四态审计与哈希归档",
+      "type": "methodology_gate",
+      "result_file": "r8_final_audit.json",
+      "result_hash": "76efa25a66af13133d533a6f460fced398d35a9a301d09073df24ba4aad430cf",
+      "evidence_state": "真实"
+    }
+  ],
+  "true_independent_strategy_trials": "unknown_missing_history"
+}

@@ -1,0 +1,7 @@
+variant_key,optimistic_net_mean_pct,conservative_net_mean_pct,delta_net_mean_pct,optimistic_nav_pct,conservative_nav_pct,delta_nav_pct,optimistic_deferrals,conservative_deferrals,optimistic_defer_suspension,conservative_defer_suspension,optimistic_defer_limit_down,conservative_defer_limit_down
+XG1_legacy,2.1795,2.1484,-0.0311,109.6562,104.4319,-5.2243,3,3,199,199,5,7
+XG1_main,2.8427,2.547,-0.2957,186.487,144.9591,-41.5279,1,1,56,56,0,2
+XG2_legacy,2.5271,2.3049,-0.2222,197.2503,151.8924,-45.3579,3,5,149,149,2,11
+XG2_main,2.9194,2.8531,-0.0663,139.6308,124.2063,-15.4245,5,9,213,213,2,13
+XG4_legacy,5.3539,5.4963,0.1424,183.0585,189.815,6.7565,1,1,6,6,0,0
+XG4_main,3.5847,3.5368,-0.0479,35.4937,33.9235,-1.5702,1,1,6,6,0,0

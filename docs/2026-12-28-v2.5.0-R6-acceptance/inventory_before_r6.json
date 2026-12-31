@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-28 21:43:22",
+  "root": "D:\\Projects\\tdx-screener-indicator-system",
+  "git_branch": "main",
+  "git_head": "310a61bce515a9f5e29ac9cb403e670ceb107d68",
+  "git_status": [
+    "?? AGENTS.md",
+    "?? candidate-2026-12-27-310a61b/",
+    "?? candidate-2026-12-27-v2.5.0-r3/",
+    "?? candidate-2026-12-27-v2.5.0-r4/",
+    "?? candidate-2026-12-27-v2.5.0-research/",
+    "?? docs/",
+    "?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"",
+    "?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\""
+  ],
+  "main_tree_ex_candidates": {
+    "files": 184,
+    "bytes": 2736741,
+    "pycache_files": 31
+  },
+  "candidate_dirs": {
+    "candidate-2026-12-27-310a61b": {
+      "exists": true,
+      "files": 79,
+      "bytes": 1328480,
+      "pycache_files": 2
+    },
+    "candidate-2026-12-27-v2.5.0-research": {
+      "exists": true,
+      "files": 222,
+      "bytes": 8245400,
+      "pycache_files": 0
+    },
+    "candidate-2026-12-27-v2.5.0-r3": {
+      "exists": true,
+      "files": 210,
+      "bytes": 13332497,
+      "pycache_files": 0
+    },
+    "candidate-2026-12-27-v2.5.0-r4": {
+      "exists": true,
+      "files": 202,
+      "bytes": 11495138,
+      "pycache_files": 6
+    }
+  },
+  "candidate_total": {
+    "files": 713,
+    "bytes": 34401515
+  },
+  "github_workflows_exists": false
+}

@@ -1,0 +1,14 @@
+{
+  "sample_symbols": 50,
+  "ma_stats_evaluated": 50,
+  "ma_stats_ok": 40,
+  "limit_runs_flagged": 0,
+  "limit_runs_events_source": "stock.adjust_events (read-only adjust_events table)",
+  "limit_runs_events_passed": true,
+  "limit_runs_events_symbols": 50,
+  "limit_runs_events_total": 587,
+  "benchmark_window_rule": "entry_open_to_exit_close_aligned (20261221 open -> 20261223 close); excluded 20261224,20261225",
+  "entry_day": 20261221,
+  "planned_exit_day": 20261223,
+  "note": "仅 1 期真实固定名单（20261218），insufficient_sample，仅作描述性事实，禁止外推或输出置信区间/p值结论；A 类日周双向上+缠论/波浪复选需要外部 chan_core 且缺历史官方两融/逐日ST，R6 不执行多期代理重放。limit_runs 静态检查已传入只读 adjust_events 除权事件（按日期与参考价判定涨停）。"
+}

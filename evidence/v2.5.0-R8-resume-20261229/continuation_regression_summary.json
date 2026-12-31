@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-29 12:52:28",
+  "research_version": "v2.5.0-R8",
+  "continuation_version": "v2.5.0-R8-resume-20261229",
+  "status": "HOLD / Research Only",
+  "suites": [
+    {
+      "name": "R7_19_test_r6_fixes",
+      "command": [
+        "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_r6_fixes"
+      ],
+      "cwd": "D:\\Projects\\tdx-screener-indicator-system\\research\\backtest",
+      "returncode": 0,
+      "elapsed_sec": 1.792,
+      "ran": 19,
+      "elapsed_reported": 0.204,
+      "ok_tail": true,
+      "ok_lines": 19,
+      "skipped_lines": 0,
+      "failure_lines": 0,
+      "error_lines": 0,
+      "log_file": "continuation_regression_r7_19.txt",
+      "log_sha256": "99d3555abf18ecceba465f01358a1c04f76f99cd10b150feb7d90327927a0ea1",
+      "passed": true,
+      "evidence_state": "真实"
+    },
+    {
+      "name": "R8_15_gate_regressions",
+      "command": [
+        "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_r8_gates"
+      ],
+      "cwd": "D:\\Projects\\tdx-screener-indicator-system\\scripts",
+      "returncode": 0,
+      "elapsed_sec": 0.207,
+      "ran": 15,
+      "elapsed_reported": 0.012,
+      "ok_tail": true,
+      "ok_lines": 15,
+      "skipped_lines": 0,
+      "failure_lines": 0,
+      "error_lines": 0,
+      "log_file": "continuation_regression_r8_gates.txt",
+      "log_sha256": "5469d37d7a0061acc265572fa70044e6c70f0f6781b9b47c420dff31ebdb9a7d",
+      "passed": true,
+      "evidence_state": "真实"
+    }
+  ],
+  "total_ran": 34,
+  "total_expected": 34,
+  "all_passed": true,
+  "evidence_state": "真实"
+}

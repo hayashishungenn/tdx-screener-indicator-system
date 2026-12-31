@@ -1,0 +1,13 @@
+bound_type,variant_key,strategy,scope,signals,filled,completed_trades,deferrals,avg_defer_days,defer_suspension,defer_limit_down,purge_dropped,purge_after_sim_dropped,net_mean_pct,nav_total_return_pct,sharpe,limit_policy,historical_st_status
+optimistic_upper,XG1_legacy,XG1,legacy,4025,297,296,3,65.0,199,5,0,0,2.1795,109.6562,0.4015,optimistic,unknown
+optimistic_upper,XG2_legacy,XG2,legacy,1865,298,297,3,50.333,149,2,0,0,2.5271,197.2503,0.5155,optimistic,unknown
+optimistic_upper,XG4_legacy,XG4,legacy,610,128,128,1,6.0,6,0,0,0,5.3539,183.0585,0.5823,optimistic,unknown
+optimistic_upper,XG1_main,XG1,mainboard,2255,246,246,1,56.0,56,0,0,0,2.8427,186.487,0.5588,optimistic,unknown
+optimistic_upper,XG2_main,XG2,mainboard,1154,236,236,5,43.0,213,2,0,0,2.9194,139.6308,0.4686,optimistic,unknown
+optimistic_upper,XG4_main,XG4,mainboard,138,65,65,1,6.0,6,0,0,0,3.5847,35.4937,0.2833,optimistic,unknown
+conservative_lower,XG1_legacy,XG1,legacy,4025,291,290,3,65.667,199,7,0,0,2.1484,104.4319,0.3921,conservative,unknown
+conservative_lower,XG2_legacy,XG2,legacy,1865,296,295,5,32.0,149,11,0,0,2.3049,151.8924,0.4579,conservative,unknown
+conservative_lower,XG4_legacy,XG4,legacy,610,127,127,1,6.0,6,0,0,0,5.4963,189.815,0.5986,conservative,unknown
+conservative_lower,XG1_main,XG1,mainboard,2255,240,240,1,58.0,56,2,0,0,2.547,144.9591,0.493,conservative,unknown
+conservative_lower,XG2_main,XG2,mainboard,1154,232,232,9,25.111,213,13,0,0,2.8531,124.2063,0.442,conservative,unknown
+conservative_lower,XG4_main,XG4,mainboard,138,63,63,1,6.0,6,0,0,0,3.5368,33.9235,0.2799,conservative,unknown

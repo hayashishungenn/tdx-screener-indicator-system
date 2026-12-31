@@ -1,0 +1,64 @@
+{
+  "invalid_window": {
+    "returncode": 2,
+    "error": {
+      "error_code": "CONFIG_INVALID_WINDOW",
+      "exit_code": 2,
+      "message": "configuration validation failed",
+      "detail": {
+        "errors": [
+          "window 'bad' has invalid range [20261231, 20260101]"
+        ]
+      }
+    },
+    "out_created": false
+  },
+  "corrupt_db": {
+    "returncode": 3,
+    "error": {
+      "error_code": "DB_READONLY_OPEN_FAILED",
+      "exit_code": 3,
+      "message": "read-only database open failed",
+      "detail": {
+        "db": "D:\\Projects\\tdx-screener-indicator-system\\docs\\2026-12-28-v2.5.0-R6-acceptance\\runs\\_tmp_error_contracts\\corrupt.db",
+        "error": "file is not a database"
+      }
+    },
+    "out_created": false,
+    "db_unchanged": true
+  },
+  "freeze_mismatch": {
+    "returncode": 4,
+    "error": {
+      "error_code": "FROZEN_HASH_MISMATCH",
+      "exit_code": 4,
+      "message": "frozen file hash mismatch",
+      "detail": {
+        "mismatches": [
+          {
+            "path": "D:\\Projects\\tdx-screener-indicator-system\\docs\\2026-12-28-v2.5.0-R6-acceptance\\runs\\_tmp_error_contracts\\frozen.txt",
+            "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+            "actual": "ffb304816a1090313e833215c08dae3d209cfad1ffd1f674f0909a2ae99e1394",
+            "reason": "hash_mismatch"
+          }
+        ]
+      }
+    },
+    "out_created": false
+  },
+  "matching_manifest": {
+    "returncode": 0,
+    "freeze_manifest_count": 1,
+    "frozen_formula_count": 10,
+    "db_unchanged": true,
+    "stderr_tail": ""
+  },
+  "query_only": {
+    "flag": 1,
+    "write_blocked": true,
+    "db_unchanged": true
+  },
+  "all_ok": true,
+  "generated_at": "2026-12-28 22:40:12",
+  "tmp_removed": true
+}

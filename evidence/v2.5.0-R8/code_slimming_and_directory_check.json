@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-29 12:05:33",
+  "version": "v2.5.0-R8",
+  "r8_scripts_count": 11,
+  "r8_scripts": [
+    {
+      "path": "scripts/r8_common.py",
+      "lines": 126,
+      "bytes": 4588,
+      "sha256": "1e2d31ff234b91b13cdfd11e418af5f026cccffcb211d6a79e77ff33a267a7fc",
+      "role": "helper",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_finalize.py",
+      "lines": 473,
+      "bytes": 31968,
+      "sha256": "fbb18c5602a73c04a35ee66ee262ebc84e6f51d4f7aed8a90a56dde94f3ae429",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_gates.py",
+      "lines": 108,
+      "bytes": 4735,
+      "sha256": "70e46676cd023908e92277633f18ff73ee4de11ee7e37b96ad5bab8fdc0d3d04",
+      "role": "gates",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage0_inventory.py",
+      "lines": 392,
+      "bytes": 21311,
+      "sha256": "dd678e0339449919721c280e2d66f8119b978d82c590142f0cab9c2b83c0dc14",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage1_pit_gates.py",
+      "lines": 368,
+      "bytes": 21245,
+      "sha256": "c5e504d80160ae57488523920b647feda955097e2e722739b58ae1668c930c0b",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage2_indicator_walkforward.py",
+      "lines": 160,
+      "bytes": 8756,
+      "sha256": "9ec53ed88864b433669a39301fb1e2377354d7ab76f7b3d167d81f1693fc3ffb",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage2_walkforward.py",
+      "lines": 213,
+      "bytes": 12034,
+      "sha256": "6dc0fd8399640f585bb442fd96f84a6b4334787a403c85beac01b6fc3bbc69fb",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage3_boundaries.py",
+      "lines": 328,
+      "bytes": 18804,
+      "sha256": "b522983a30898522c622c19bc4831293cd43044e2e0cddaee52f8e8caca45f1a",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage4_multiple_testing.py",
+      "lines": 153,
+      "bytes": 8982,
+      "sha256": "9010c719013c0cef3c8f7e9d90bb57eed13c6bc1596ca594b01ed6a203550613",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/r8_stage5_regression.py",
+      "lines": 83,
+      "bytes": 4201,
+      "sha256": "27de08e4473281b71446a1407026292bb1c4649e553936351213597e0c89a44e",
+      "role": "stage_script",
+      "evidence_state": "真实"
+    },
+    {
+      "path": "scripts/test_r8_gates.py",
+      "lines": 182,
+      "bytes": 9520,
+      "sha256": "501573e831f961fd457dab03b07918aee214be1efdd5ec085cde84686939884e",
+      "role": "test",
+      "evidence_state": "真实"
+    }
+  ],
+  "r8_scripts_total_bytes": 146144,
+  "reusable_assets_used": [
+    "research/backtest/runner.py",
+    "research/backtest/walkforward.py",
+    "research/backtest/indicators.py",
+    "research/backtest/rules.py",
+    "research/backtest/config.py",
+    "research/backtest/data.py",
+    "research/backtest/test_r6_fixes.py"
+  ],
+  "no_strategy_code_copied": true,
+  "no_indicator_code_copied": true,
+  "unreferenced_r8_scripts": [],
+  "temporary_debug_scripts": [],
+  "evidence_files_count": 23,
+  "evidence_total_bytes": 423917,
+  "note": "R8脚本仅做门禁/盘点/边界/适用性判断与汇总；真实策略/指标计算复用R7既有模块；未复制整份策略或指标代码",
+  "evidence_state": "真实"
+}

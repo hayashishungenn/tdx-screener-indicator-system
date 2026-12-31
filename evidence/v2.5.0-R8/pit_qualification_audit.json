@@ -1,0 +1,813 @@
+{
+  "generated_at": "2026-12-29 11:54:21",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "contract": {
+    "name": "r8_pit_contract_v1",
+    "effective_date_required": true,
+    "expiry_date_optional": true,
+    "rule": "任何历史日期t的资格判定仅可读取 effective_date<=t 且 (expiry_date为空或expiry_date>=t) 的记录",
+    "rules_effective_date_segmented": true,
+    "missing_policy": "缺失历史资格即FAIL_CLOSED，阻断'真实可回放已验证'标记；禁止当前名单/静态股本回填与默认全市场放行",
+    "evidence_labels": [
+      "真实",
+      "合成",
+      "未知",
+      "未测试"
+    ],
+    "reference_design": "仅借鉴Qlib点时数据接口的时间边界契约；未复制Qlib代码"
+  },
+  "share_capital_audit": {
+    "sources": {
+      "gbbq": {
+        "rows": 128598,
+        "symbols": 5585,
+        "min_date": 19901219,
+        "max_date": 20261127
+      },
+      "gpcw": {
+        "rows": 4236,
+        "symbols": 1545,
+        "min_date": 19931231,
+        "max_date": 20260630
+      }
+    },
+    "total_rows": 132834,
+    "gpcw_positive_symbols": 486,
+    "observed_symbols": 5833,
+    "gbbq_covered_symbols": 5585,
+    "gbbq_covered_pct": 95.75,
+    "missing_years": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "yearly": [
+      {
+        "year": 2016,
+        "observed_symbols": 3035,
+        "gbbq_any": 2803,
+        "gbbq_any_pct": 92.36,
+        "gbbq_updated_in_year": 2119,
+        "gbbq_updated_in_year_pct": 69.82,
+        "gbbq_missing": 232,
+        "gbbq_missing_pct": 7.64,
+        "gpcw_any": 427,
+        "gpcw_any_pct": 14.07,
+        "delisted_observed": 234,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.85,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2017,
+        "observed_symbols": 3471,
+        "gbbq_any": 3234,
+        "gbbq_any_pct": 93.17,
+        "gbbq_updated_in_year": 2439,
+        "gbbq_updated_in_year_pct": 70.27,
+        "gbbq_missing": 237,
+        "gbbq_missing_pct": 6.83,
+        "gpcw_any": 447,
+        "gpcw_any_pct": 12.88,
+        "delisted_observed": 239,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.84,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2018,
+        "observed_symbols": 3572,
+        "gbbq_any": 3337,
+        "gbbq_any_pct": 93.42,
+        "gbbq_updated_in_year": 2521,
+        "gbbq_updated_in_year_pct": 70.58,
+        "gbbq_missing": 235,
+        "gbbq_missing_pct": 6.58,
+        "gpcw_any": 449,
+        "gpcw_any_pct": 12.57,
+        "delisted_observed": 237,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.84,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2019,
+        "observed_symbols": 3769,
+        "gbbq_any": 3539,
+        "gbbq_any_pct": 93.9,
+        "gbbq_updated_in_year": 2570,
+        "gbbq_updated_in_year_pct": 68.19,
+        "gbbq_missing": 230,
+        "gbbq_missing_pct": 6.1,
+        "gpcw_any": 450,
+        "gpcw_any_pct": 11.94,
+        "delisted_observed": 232,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.86,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2020,
+        "observed_symbols": 4194,
+        "gbbq_any": 3971,
+        "gbbq_any_pct": 94.68,
+        "gbbq_updated_in_year": 3034,
+        "gbbq_updated_in_year_pct": 72.34,
+        "gbbq_missing": 223,
+        "gbbq_missing_pct": 5.32,
+        "gpcw_any": 456,
+        "gpcw_any_pct": 10.87,
+        "delisted_observed": 225,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.89,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2021,
+        "observed_symbols": 4700,
+        "gbbq_any": 4492,
+        "gbbq_any_pct": 95.57,
+        "gbbq_updated_in_year": 3460,
+        "gbbq_updated_in_year_pct": 73.62,
+        "gbbq_missing": 208,
+        "gbbq_missing_pct": 4.43,
+        "gpcw_any": 472,
+        "gpcw_any_pct": 10.04,
+        "delisted_observed": 210,
+        "delisted_gbbq_any": 2,
+        "delisted_gbbq_any_pct": 0.95,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2022,
+        "observed_symbols": 5109,
+        "gbbq_any": 4919,
+        "gbbq_any_pct": 96.28,
+        "gbbq_updated_in_year": 3822,
+        "gbbq_updated_in_year_pct": 74.81,
+        "gbbq_missing": 190,
+        "gbbq_missing_pct": 3.72,
+        "gpcw_any": 479,
+        "gpcw_any_pct": 9.38,
+        "delisted_observed": 193,
+        "delisted_gbbq_any": 3,
+        "delisted_gbbq_any_pct": 1.55,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2023,
+        "observed_symbols": 5380,
+        "gbbq_any": 5232,
+        "gbbq_any_pct": 97.25,
+        "gbbq_updated_in_year": 3983,
+        "gbbq_updated_in_year_pct": 74.03,
+        "gbbq_missing": 148,
+        "gbbq_missing_pct": 2.75,
+        "gpcw_any": 483,
+        "gpcw_any_pct": 8.98,
+        "delisted_observed": 152,
+        "delisted_gbbq_any": 4,
+        "delisted_gbbq_any_pct": 2.63,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2024,
+        "observed_symbols": 5432,
+        "gbbq_any": 5332,
+        "gbbq_any_pct": 98.16,
+        "gbbq_updated_in_year": 3936,
+        "gbbq_updated_in_year_pct": 72.46,
+        "gbbq_missing": 100,
+        "gbbq_missing_pct": 1.84,
+        "gpcw_any": 483,
+        "gpcw_any_pct": 8.89,
+        "delisted_observed": 104,
+        "delisted_gbbq_any": 4,
+        "delisted_gbbq_any_pct": 3.85,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2025,
+        "observed_symbols": 5499,
+        "gbbq_any": 5448,
+        "gbbq_any_pct": 99.07,
+        "gbbq_updated_in_year": 3796,
+        "gbbq_updated_in_year_pct": 69.03,
+        "gbbq_missing": 51,
+        "gbbq_missing_pct": 0.93,
+        "gpcw_any": 486,
+        "gpcw_any_pct": 8.84,
+        "delisted_observed": 55,
+        "delisted_gbbq_any": 4,
+        "delisted_gbbq_any_pct": 7.27,
+        "evidence_state": "真实"
+      },
+      {
+        "year": 2026,
+        "observed_symbols": 5605,
+        "gbbq_any": 5585,
+        "gbbq_any_pct": 99.64,
+        "gbbq_updated_in_year": 3676,
+        "gbbq_updated_in_year_pct": 65.58,
+        "gbbq_missing": 20,
+        "gbbq_missing_pct": 0.36,
+        "gpcw_any": 486,
+        "gpcw_any_pct": 8.67,
+        "delisted_observed": 24,
+        "delisted_gbbq_any": 4,
+        "delisted_gbbq_any_pct": 16.67,
+        "evidence_state": "真实"
+      }
+    ],
+    "r7_crosscheck": {
+      "all_match": true,
+      "rows": [
+        {
+          "year": 2016,
+          "r8_gbbq_any_pct": 92.36,
+          "r7_gbbq_any_pct": 92.36,
+          "match_any": true,
+          "r8_updated_pct": 69.82,
+          "r7_updated_pct": 69.82,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.85,
+          "r7_delisted_gbbq_pct": 0.85
+        },
+        {
+          "year": 2017,
+          "r8_gbbq_any_pct": 93.17,
+          "r7_gbbq_any_pct": 93.17,
+          "match_any": true,
+          "r8_updated_pct": 70.27,
+          "r7_updated_pct": 70.27,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.84,
+          "r7_delisted_gbbq_pct": 0.84
+        },
+        {
+          "year": 2018,
+          "r8_gbbq_any_pct": 93.42,
+          "r7_gbbq_any_pct": 93.42,
+          "match_any": true,
+          "r8_updated_pct": 70.58,
+          "r7_updated_pct": 70.58,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.84,
+          "r7_delisted_gbbq_pct": 0.84
+        },
+        {
+          "year": 2019,
+          "r8_gbbq_any_pct": 93.9,
+          "r7_gbbq_any_pct": 93.9,
+          "match_any": true,
+          "r8_updated_pct": 68.19,
+          "r7_updated_pct": 68.19,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.86,
+          "r7_delisted_gbbq_pct": 0.86
+        },
+        {
+          "year": 2020,
+          "r8_gbbq_any_pct": 94.68,
+          "r7_gbbq_any_pct": 94.68,
+          "match_any": true,
+          "r8_updated_pct": 72.34,
+          "r7_updated_pct": 72.34,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.89,
+          "r7_delisted_gbbq_pct": 0.89
+        },
+        {
+          "year": 2021,
+          "r8_gbbq_any_pct": 95.57,
+          "r7_gbbq_any_pct": 95.57,
+          "match_any": true,
+          "r8_updated_pct": 73.62,
+          "r7_updated_pct": 73.62,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 0.95,
+          "r7_delisted_gbbq_pct": 0.95
+        },
+        {
+          "year": 2022,
+          "r8_gbbq_any_pct": 96.28,
+          "r7_gbbq_any_pct": 96.28,
+          "match_any": true,
+          "r8_updated_pct": 74.81,
+          "r7_updated_pct": 74.81,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 1.55,
+          "r7_delisted_gbbq_pct": 1.55
+        },
+        {
+          "year": 2023,
+          "r8_gbbq_any_pct": 97.25,
+          "r7_gbbq_any_pct": 97.25,
+          "match_any": true,
+          "r8_updated_pct": 74.03,
+          "r7_updated_pct": 74.03,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 2.63,
+          "r7_delisted_gbbq_pct": 2.63
+        },
+        {
+          "year": 2024,
+          "r8_gbbq_any_pct": 98.16,
+          "r7_gbbq_any_pct": 98.16,
+          "match_any": true,
+          "r8_updated_pct": 72.46,
+          "r7_updated_pct": 72.46,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 3.85,
+          "r7_delisted_gbbq_pct": 3.85
+        },
+        {
+          "year": 2025,
+          "r8_gbbq_any_pct": 99.07,
+          "r7_gbbq_any_pct": 99.07,
+          "match_any": true,
+          "r8_updated_pct": 69.03,
+          "r7_updated_pct": 69.03,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 7.27,
+          "r7_delisted_gbbq_pct": 7.27
+        },
+        {
+          "year": 2026,
+          "r8_gbbq_any_pct": 99.64,
+          "r7_gbbq_any_pct": 99.64,
+          "match_any": true,
+          "r8_updated_pct": 65.58,
+          "r7_updated_pct": 65.58,
+          "match_updated": true,
+          "r8_delisted_gbbq_pct": 16.67,
+          "r7_delisted_gbbq_pct": 16.67
+        }
+      ]
+    },
+    "evidence_state": "真实"
+  },
+  "pit_gates": [
+    {
+      "field": "historical_st_status",
+      "label": "历史ST/风险警示状态",
+      "status": "FAIL_CLOSED",
+      "available": false,
+      "coverage_pct": 0.0,
+      "missing_ranges": [
+        {
+          "start": 20160101,
+          "end": 20261228,
+          "reason": "本地库无历史逐日ST/简称变更表；stocks.name仅20261228当前快照"
+        }
+      ],
+      "current_snapshot_only": true,
+      "current_backfill_blocked": true,
+      "default_universe_fallback_blocked": true,
+      "real_replay_verified_claim_blocked": true,
+      "affected_strategies": [
+        "XG1",
+        "XG2",
+        "XG3",
+        "XG4"
+      ],
+      "affected_indicators": [
+        "I01",
+        "I04"
+      ],
+      "affected_strategy_count": 4,
+      "affected_indicator_count": 2,
+      "dependency_note": "XG1/XG2/XG4公式含ST_OK=NOT(NAMELIKE('ST')...)；XG3周池规则要求主板非ST；I01/I04含NAMELIKE/NAMEINCLUDE或ST语义；禁止用当前194只现名ST快照回填历史。",
+      "note": "当前名称快照含ST/退标识活跃股票194只，仅披露，禁止用于历史资格判定",
+      "evidence_state": "未知"
+    },
+    {
+      "field": "historical_margin_eligibility",
+      "label": "历史融资融券资格",
+      "status": "FAIL_CLOSED",
+      "available": false,
+      "coverage_pct": 0.0,
+      "missing_ranges": [
+        {
+          "start": 20160101,
+          "end": 20261228,
+          "reason": "本地库无历史逐日官方融资融券资格表；仅20261218单日快照记录，非全区间"
+        }
+      ],
+      "current_snapshot_only": true,
+      "current_backfill_blocked": true,
+      "default_universe_fallback_blocked": true,
+      "real_replay_verified_claim_blocked": true,
+      "affected_strategies": [
+        "XG1",
+        "XG2",
+        "XG3",
+        "XG4"
+      ],
+      "affected_indicators": [
+        "I04"
+      ],
+      "affected_strategy_count": 4,
+      "affected_indicator_count": 1,
+      "dependency_note": "XG3观察池选股与I04评分明确非两融优先；XG1/XG2/XG4主板变体配置含非两融优先；本地库无历史逐日两融资格，仅20261218单日快照记录，不能以当前名单代替。",
+      "note": "深交所2026-07-10资格变动披露仅作结构与生效时点参考，未写入历史规则表，禁止回溯套用",
+      "evidence_state": "未知"
+    },
+    {
+      "field": "historical_circulating_shares",
+      "label": "历史流通股本/自由流通股本",
+      "status": "FAIL_CLOSED",
+      "available": true,
+      "coverage_pct": 95.75,
+      "missing_ranges": [
+        {
+          "start": 20160101,
+          "end": 20261228,
+          "reason": "gbbq流通A股逐年覆盖不完整(缺失年份=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026])；FINANCE(46)自由流通股本历史缺失；静态股本回填禁止"
+        }
+      ],
+      "current_snapshot_only": false,
+      "current_backfill_blocked": true,
+      "default_universe_fallback_blocked": true,
+      "real_replay_verified_claim_blocked": true,
+      "affected_strategies": [
+        "XG1",
+        "XG2",
+        "XG3",
+        "XG4"
+      ],
+      "affected_indicators": [
+        "I01",
+        "I04"
+      ],
+      "affected_strategy_count": 4,
+      "affected_indicator_count": 2,
+      "dependency_note": "XG1/XG2含FINANCE(46)自由流通；XG3/I04用流通市值（FINANCE(7)/CAPITAL）；XG4用CAPITAL与f239/f264；share_capital gbbq覆盖不完整且无FINANCE(46)自由流通历史。",
+      "note": "share_capital gbbq有效日记录覆盖观察池95.75%（缺失248/5833）；gpcw仅486只且报告期日非默认PIT；退市股覆盖极低",
+      "evidence_state": "未知"
+    }
+  ],
+  "pit_gate_overall": {
+    "fail_closed_triggered": true,
+    "fail_closed_fields": [
+      "historical_st_status",
+      "historical_margin_eligibility",
+      "historical_circulating_shares"
+    ],
+    "affected_strategies": [
+      "XG1",
+      "XG2",
+      "XG3",
+      "XG4"
+    ],
+    "affected_indicators": [
+      "I01",
+      "I04"
+    ],
+    "blocked_claim": "真实可回放已验证",
+    "status": "FAIL_CLOSED_HOLD"
+  },
+  "current_st_name_snapshot": {
+    "active_symbols": 194,
+    "policy": "仅当前快照披露，禁止历史回填",
+    "evidence_state": "真实"
+  },
+  "rule_effective_date_audit": {
+    "rules_source_sha256": "1565033bd1a14210f84b4890a2e11a7b88127fe8835de93815844df768eec641",
+    "limit_boundary_cases": [
+      {
+        "case": "SH_MAIN_pre_20260706_optimistic",
+        "date": 20260705,
+        "board": "SH_MAIN",
+        "mode": "optimistic",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_5PCT",
+          "rule_status": "known",
+          "st_status": "unknown"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_5PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SH_MAIN_pre_20260706_conservative",
+        "date": 20260705,
+        "board": "SH_MAIN",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.05,
+          "rule_id": "SSE_MAIN_RISK_5PCT",
+          "rule_status": "known",
+          "st_status": "unknown"
+        },
+        "expected": {
+          "limit_pct": 0.05,
+          "rule_id": "SSE_MAIN_RISK_5PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SH_MAIN_post_20260706_optimistic",
+        "date": 20260706,
+        "board": "SH_MAIN",
+        "mode": "optimistic",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT",
+          "rule_status": "known",
+          "st_status": "not_needed_collapsed"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SH_MAIN_post_20260706_conservative",
+        "date": 20260706,
+        "board": "SH_MAIN",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT",
+          "rule_status": "known",
+          "st_status": "not_needed_collapsed"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SH_MAIN_post_20260706_known_st",
+        "date": 20260706,
+        "board": "SH_MAIN",
+        "mode": "conservative",
+        "known_st_dates": [
+          20260706
+        ],
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT",
+          "rule_status": "known",
+          "st_status": "known_st"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_id": "SSE_MAIN_RISK_10PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SZ_MAIN_pre_20200313_unknown",
+        "date": 20200312,
+        "board": "SZ_MAIN",
+        "mode": "optimistic",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SZSE_MAIN_UNKNOWN_PRE2020",
+          "rule_status": "unknown",
+          "st_status": "unknown"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_status": "unknown",
+          "rule_id": "SZSE_MAIN_UNKNOWN_PRE2020"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_status": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SZ_MAIN_20200313_segment",
+        "date": 20200313,
+        "board": "SZ_MAIN",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.05,
+          "rule_id": "SZSE_MAIN_2020_RISK_5PCT",
+          "rule_status": "known",
+          "st_status": "unknown"
+        },
+        "expected": {
+          "limit_pct": 0.05,
+          "rule_status": "known",
+          "rule_id": "SZSE_MAIN_2020_RISK_5PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_status": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "SZ_MAIN_post_20260706",
+        "date": 20260706,
+        "board": "SZ_MAIN",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.1,
+          "rule_id": "SZSE_MAIN_2026_RISK_10PCT",
+          "rule_status": "known",
+          "st_status": "not_needed_collapsed"
+        },
+        "expected": {
+          "limit_pct": 0.1,
+          "rule_id": "SZSE_MAIN_2026_RISK_10PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "CHINEXT_pre_20200824",
+        "date": 20200823,
+        "board": "CHINEXT",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.05,
+          "rule_id": "SZSE_CHINEXT_PRE2020_RISK_5PCT",
+          "rule_status": "known",
+          "st_status": "unknown"
+        },
+        "expected": {
+          "limit_pct": 0.05,
+          "rule_id": "SZSE_CHINEXT_PRE2020_RISK_5PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      },
+      {
+        "case": "CHINEXT_post_20200824",
+        "date": 20200824,
+        "board": "CHINEXT",
+        "mode": "conservative",
+        "known_st_dates": null,
+        "observed": {
+          "limit_pct": 0.2,
+          "rule_id": "SZSE_CHINEXT_20PCT",
+          "rule_status": "known",
+          "st_status": "not_needed_collapsed"
+        },
+        "expected": {
+          "limit_pct": 0.2,
+          "rule_id": "SZSE_CHINEXT_20PCT"
+        },
+        "checks": {
+          "limit_pct": true,
+          "rule_id": true
+        },
+        "all_match": true,
+        "evidence_state": "合成"
+      }
+    ],
+    "all_limit_boundaries_match": true,
+    "fee_boundary_cases": [
+      {
+        "case": "stamp_pre_20230828",
+        "date": 20230827,
+        "observed": 0.001,
+        "expected": 0.001,
+        "match": true,
+        "rule_id": "STAMP_20080919_SELLER_1PERMIL",
+        "evidence_state": "合成"
+      },
+      {
+        "case": "stamp_post_20230828",
+        "date": 20230828,
+        "observed": 0.0005,
+        "expected": 0.0005,
+        "match": true,
+        "rule_id": "STAMP_20230828_HALF",
+        "evidence_state": "合成"
+      },
+      {
+        "case": "transfer_pre_20220429",
+        "date": 20220428,
+        "observed": 2e-05,
+        "expected": 2e-05,
+        "match": true,
+        "rule_id": "TRANSFER_20150801_UNIFIED",
+        "evidence_state": "合成"
+      },
+      {
+        "case": "transfer_post_20220429",
+        "date": 20220429,
+        "observed": 1e-05,
+        "expected": 1e-05,
+        "match": true,
+        "rule_id": "TRANSFER_20220429_HALF",
+        "evidence_state": "合成"
+      }
+    ],
+    "all_fee_boundaries_match": true,
+    "rule_2026_effective_date": 20260706,
+    "rule_2026_used_before_effective_date": false,
+    "early_2026_segments": [],
+    "margin_2026_disclosure_date": 20260710,
+    "margin_2026_disclosure_hardcoded_in_rules_or_config": [],
+    "margin_2026_policy": "仅作披露结构与生效时点语义参考，未写入历史规则或资格表；历史两融资格缺失执行G-04失败关闭",
+    "rule_segment_effective_date_gate": "PASS",
+    "evidence_state": "真实"
+  },
+  "gates": {
+    "G_03_st": "FAIL_CLOSED",
+    "G_04_margin": "FAIL_CLOSED",
+    "G_05_float_shares": "FAIL_CLOSED",
+    "G_06_rule_effective_date": "PASS",
+    "G_07_next_stage_contract": "四态标签函数已定义，待阶段报告抽检"
+  },
+  "stage1_status": "FAIL_CLOSED_HOLD",
+  "pit_record_contract_selftest": [
+    {
+      "record": {
+        "effective_date": 20200101,
+        "expiry_date": 20201231
+      },
+      "as_of": 20200601,
+      "visible": true,
+      "match": true,
+      "evidence_state": "合成"
+    },
+    {
+      "record": {
+        "effective_date": 20200101,
+        "expiry_date": 20201231
+      },
+      "as_of": 20210101,
+      "visible": false,
+      "match": true,
+      "evidence_state": "合成"
+    },
+    {
+      "record": {
+        "effective_date": 20210101,
+        "expiry_date": null
+      },
+      "as_of": 20200601,
+      "visible": false,
+      "match": true,
+      "evidence_state": "合成"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-28 23:15:02",
+  "read_only": true,
+  "db": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_local": "2026-12-28 16:05:45",
+    "mtime_epoch": 1798445145.38142,
+    "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "side_files": [],
+    "side_files_present": []
+  },
+  "pre_sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+  "post_sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+  "db_unchanged": true
+}

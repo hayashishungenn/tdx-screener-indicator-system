@@ -1,0 +1,66 @@
+{
+  "registry_version": "r7-2026-12-29",
+  "status": "Research Only / HOLD",
+  "append_only_note": "新建R7登记表，不修改或删除R6 experiment_registry.json；R6历史条目按只读快照引用",
+  "r6_registry_snapshot": {
+    "path": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/experiment_registry.json",
+    "sha256": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+    "variant_count": 25,
+    "attempts": 8
+  },
+  "r7_trials": [
+    {
+      "trial_id": "R7-G0-ENV",
+      "timestamp": "2026-12-29 09:17:53",
+      "hypothesis": "环境只读与无外联可核验",
+      "modification_summary": "新增证据快照脚本，不修改源码/数据库",
+      "data_range": "repo+DB metadata",
+      "result_hash": "db68f5998b11f0d2e4d40e9c64685df16e679715001fa037959bfacf20cdb868"
+    },
+    {
+      "trial_id": "R7-G1-PROVENANCE",
+      "timestamp": "2026-12-29 09:17:53",
+      "hypothesis": "R6清单哈希可复核且补丁差异可分类",
+      "modification_summary": "只读哈希复核与清单/输出差异审计",
+      "data_range": "R6 acceptance evidence",
+      "result_hash": "d44a5a94ff37b97785b30b7f9d29a9d1ad14ee167b7d6cb4231cf73f3442f3ca"
+    },
+    {
+      "trial_id": "R7-G2-BASELINE",
+      "timestamp": "2026-12-29 09:17:53",
+      "hypothesis": "19项测试与10公式基线可复现",
+      "modification_summary": "重跑19项合成测试与10公式矩阵；合成多截断日",
+      "data_range": "synthetic+formula matrices",
+      "result_hash": "550bd712bd653f616fc08cf674e39a65c8c2c09bb472bebd661f98d193bf9f45"
+    },
+    {
+      "trial_id": "R7-G3-PIT",
+      "timestamp": "2026-12-29 09:17:53",
+      "hypothesis": "逐日资格覆盖与退市上下界可量化",
+      "modification_summary": "只读统计覆盖率与退市边界",
+      "data_range": "2016-01-01..2026-12-28 real DB read-only",
+      "result_hash": "a5da2e6fb14f3665fcc478ceac6eb538d69c4bde7031a89798c055ec72f430ad"
+    },
+    {
+      "trial_id": "R7-G4-METHOD",
+      "timestamp": "2026-12-29 09:17:53",
+      "hypothesis": "走步/成本/DSR/非IID自助法边界可复核",
+      "modification_summary": "只读分析R6输出与固定种子合成自助法",
+      "data_range": "R6 patched outputs + synthetic bootstrap",
+      "result_hash": "a9a2556f2631e6f3ebdd310d5449bc6e8e8427e73df1868b77c2fd45851c3f41"
+    },
+    {
+      "trial_id": "R7-G5-FINALIZE",
+      "timestamp": "2026-12-29 09:19:05",
+      "hypothesis": "门禁汇总、证据不足/故障闭锁区分与版本化哈希归档",
+      "modification_summary": "仅新增R7证据文件，不修改R6与源码",
+      "data_range": "R7 evidence directory",
+      "result_hash": "6a964c11440a09bbddbf7bef6c3f38c63cdbf5598f9a67a5b0a61e98918736d0"
+    }
+  ],
+  "known_trial_universe": {
+    "pre_registered_variants": 25,
+    "additional_attempts": 8,
+    "true_independent_trial_count": "unknown_missing_history"
+  }
+}

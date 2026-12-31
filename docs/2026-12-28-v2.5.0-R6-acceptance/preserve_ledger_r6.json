@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-28 21:43:22",
+  "files": {
+    "AGENTS.md": {
+      "exists": true,
+      "bytes": 16620,
+      "sha256": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7"
+    },
+    "research/weekly/2026-12-24-TDX-Helium-P0-时点复权与公式引擎整改任务书.md": {
+      "exists": true,
+      "bytes": 2675,
+      "sha256": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d"
+    },
+    "research/weekly/2026-12-24-主板选股回测真实性与周池任务书.md": {
+      "exists": true,
+      "bytes": 2885,
+      "sha256": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749"
+    }
+  },
+  "pre_existing_docs_files": {
+    "docs/2026-12-27-independent-audit-baseline-310a61b/2026-12-27-独立深度审查与回测质量核验报告.md": "923fb83cb9771a5a3edf2e5be3c4687d71742f190082b6ab5684f1716edf0e36",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/evidence/backtest_quality_results.json": "7c83e58c937d09cbd6993a6b38b251d19db97674e88afdf0a4cabb8774afbf89",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/evidence/forensic_audit_results.json": "577f686d262ca5c635baa6779562409ed088b640eb16ec0f25d906e605719caa",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/evidence/github_details.json": "14dfbe4c7db3d739bc9a068e533bca29f74c1656c41d718735ce9163a464eff6",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/evidence/github_refs.json": "260b52a2d23758d08ca6a4826f9b04735a76ea3256ab0bf7baffb1178e5a2e7c",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/evidence/source_ledger.csv": "61b70daf4db7800707a0b71b458e1d7fc2aa0c0c60621178ebece2e4e29d50d7",
+    "docs/2026-12-27-independent-audit-baseline-310a61b/tdx-screener-indicator-system-基线310a61b-历史v24-下一阶段开发任务书.md": "402df14f9cc4119c9d32eff514d0c9ea1aa67f899b3af8094b6047c351f79491",
+    "docs/2026-12-28-v2.5.0-R5-Helium-Medium-研究与开发任务书.md": "ffbad9c444be8254dd6f78e59f937f148bfd69658078837bdb1121d9b7abf8df",
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/evidence/github_details_r6.json": "7388c3d253388def32faf346207eac459607c1bff89f34d841979d5158778706",
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/evidence/github_refs_r6.json": "8ebaa88f5281d89678b93b0eaac2d1d078aa3d40cbf3bd438be21c0752bca115",
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/evidence/r5_forensic_probes.json": "9ce56c3dc4866d10fea437ce986cd329364e503dfc13aba3a4a4a388eea6ec08",
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/tdx-screener-indicator-system-v2.5.0-R5-独立深度分析与GitHub参考调研报告.md": "a97c538f35594d5d0177566e4d347fa2acce8f61eef0792bdd416a3179e330d2",
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/tdx-screener-indicator-system-v2.5.0-R6-开发任务书.md": "02f73fd93a95713627d603f31f7fb52ff13778cbda810efd1221aa557e96213c"
+  }
+}

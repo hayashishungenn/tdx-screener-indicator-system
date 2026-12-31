@@ -1,0 +1,343 @@
+{
+  "generated_at": "2026-12-29 12:05:33",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "r7_frozen": {
+    "manifest_total": 36,
+    "matched": 36,
+    "all_match": true,
+    "r7_verdict": "HOLD / Research Only",
+    "evidence_state": "真实"
+  },
+  "existing_r8_files_preserved": {
+    "count": 5,
+    "all_match": true,
+    "files": [
+      {
+        "path": "evidence/v2.5.0-R8/R8-Helium-Medium-raw.json",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "evidence/v2.5.0-R8/R8-Helium-Medium-retry.err",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "evidence/v2.5.0-R8/R8-Helium-Medium-retry.json",
+        "expected": "9b081ff880d8a46fe7715d69697497d298ccb1e7d552d5f7901b396d9b7076f7",
+        "actual": "9b081ff880d8a46fe7715d69697497d298ccb1e7d552d5f7901b396d9b7076f7",
+        "match": true
+      },
+      {
+        "path": "evidence/v2.5.0-R8/R8-Helium-Medium.err",
+        "expected": "78e4286cda09644b8bbffc54f1867789efa453b63f07023927d8a22bba85125d",
+        "actual": "78e4286cda09644b8bbffc54f1867789efa453b63f07023927d8a22bba85125d",
+        "match": true
+      },
+      {
+        "path": "evidence/v2.5.0-R8/R8-taskbook-research-input.md",
+        "expected": "8b4cccdd27a9de7bd8ad2c9b7c54aa2b57d8a1831111afd7f047055c91963edc",
+        "actual": "8b4cccdd27a9de7bd8ad2c9b7c54aa2b57d8a1831111afd7f047055c91963edc",
+        "match": true
+      }
+    ],
+    "evidence_state": "真实"
+  },
+  "database": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "side_files_present": [],
+    "expected_sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "sha256_unchanged": true,
+    "size_mtime_unchanged": true,
+    "query_only_r7": 1,
+    "evidence_state": "真实"
+  },
+  "hygiene": {
+    "generated_at": "2026-12-29 12:05:33",
+    "version": "v2.5.0-R8",
+    "top_dirs": [
+      "01_个股与ETF指标",
+      "02_指数指标",
+      "03_选股策略",
+      "docs",
+      "evidence",
+      "reports",
+      "research",
+      "scripts"
+    ],
+    "expected_top_dirs": [
+      "docs",
+      "evidence",
+      "reports",
+      "research",
+      "scripts",
+      "01_个股与ETF指标",
+      "02_指数指标",
+      "03_选股策略"
+    ],
+    "unexpected_new_top_dirs": [],
+    "github_workflows": [],
+    "pycache_dirs": [],
+    "pyc_files": [],
+    "temp_evidence_files": [],
+    "git": {
+      "branch": "main",
+      "head": "0fe360257993ce702d85fbd100f1baae39eda459",
+      "status_short": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? scripts/r8_common.py\n?? scripts/r8_finalize.py\n?? scripts/r8_gates.py\n?? scripts/r8_stage0_inventory.py\n?? scripts/r8_stage1_pit_gates.py\n?? scripts/r8_stage2_indicator_walkforward.py\n?? scripts/r8_stage2_walkforward.py\n?? scripts/r8_stage3_boundaries.py\n?? scripts/r8_stage4_multiple_testing.py\n?? scripts/r8_stage5_regression.py\n?? scripts/test_r8_gates.py",
+      "remotes": "origin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (fetch)\norigin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (push)",
+      "worktrees": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main"
+    },
+    "git_head_unchanged": true,
+    "single_worktree": true,
+    "no_project_copy_created": true,
+    "no_remote_push_performed": true,
+    "evidence_state": "真实"
+  },
+  "four_state_audit": {
+    "json_files_checked": 11,
+    "per_file": {
+      "asset_inventory.json": {
+        "checked": 432,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "bias_boundary_audit.json": {
+        "checked": 20,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "indicator_walkforward_validation.json": {
+        "checked": 70,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "multiple_testing_applicability.json": {
+        "checked": 3,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "pit_qualification_audit.json": {
+        "checked": 34,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "R8-Helium-Medium-raw.json": {
+        "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+        "checked": 0,
+        "invalid": 0
+      },
+      "R8-Helium-Medium-retry.json": {
+        "checked": 0,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "regression_summary.json": {
+        "checked": 2,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "trial_registry_r8.json": {
+        "checked": 5,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "walkforward_strategy_status.json": {
+        "checked": 0,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "walkforward_strategy_validation.json": {
+        "checked": 2,
+        "invalid": 0,
+        "all_valid": true
+      }
+    },
+    "csv_files_checked": {
+      "pit_share_capital_coverage_by_year.csv": {
+        "checked": 11,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "indicator_walkforward_summary.csv": {
+        "checked": 54,
+        "invalid": 0,
+        "all_valid": true
+      },
+      "bias_boundary_summary.csv": {
+        "checked": 19,
+        "invalid": 0,
+        "all_valid": true
+      }
+    },
+    "total_state_fields": 652,
+    "invalid": 0,
+    "all_valid": true,
+    "allowed_states": [
+      "真实",
+      "合成",
+      "未知",
+      "未测试"
+    ],
+    "evidence_state": "真实"
+  },
+  "acceptance": [
+    {
+      "id": "A-01",
+      "name": "真实资产盘点",
+      "status": "PASS",
+      "evidence": "evidence/v2.5.0-R8/asset_inventory.json/.md",
+      "summary": "8目录扫描401文件；4策略+6指标定位并匹配冻结哈希=True",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-02",
+      "name": "R7冻结保护",
+      "status": "PASS",
+      "evidence": "asset_inventory.json + r8_final_audit.json",
+      "summary": "R7 manifest 36/36；R8既有文件5个哈希未变=True",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-03",
+      "name": "只读访问与基线日数",
+      "status": "PASS",
+      "evidence": "asset_inventory.json DB baseline",
+      "summary": "query_only=1；写拒绝；2670交易日匹配；DB SHA-256与R7一致；R8结束未变=True",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-04",
+      "name": "点时资格门禁与失败关闭",
+      "status": "PASS_FAIL_CLOSED_TRIGGERED",
+      "evidence": "pit_qualification_audit.json/.md",
+      "summary": "ST/两融/流通股本三项均FAIL_CLOSED；未回填当前名单；受影响策略4/指标2-2-1",
+      "evidence_state": "未知"
+    },
+    {
+      "id": "A-05",
+      "name": "四态证据标注",
+      "status": "PASS",
+      "evidence": "r8_final_audit.json four_state_audit + 本报告",
+      "summary": "递归检查652个evidence_state字段，无效0",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-06",
+      "name": "500/1000日走步验证",
+      "status": "PARTIAL_RESOURCE_PAUSED",
+      "evidence": "walkforward_strategy_validation.json; indicator_walkforward_validation.json",
+      "summary": "计划wf500=17折、wf1000=12折；策略真实库执行=PAUSED_RESOURCE_GATE；指标500/1000日滚动前缀9窗口全部通过",
+      "evidence_state": "未测试"
+    },
+    {
+      "id": "A-07",
+      "name": "偏差与交易边界核验",
+      "status": "PASS",
+      "evidence": "bias_boundary_audit.json/.md/.csv",
+      "summary": "19项核验覆盖前视/幸存/费用滑点/停牌涨跌停/退市/规则生效期；缺失字段门禁项保留FAIL_CLOSED",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-08",
+      "name": "多重检验合规处理",
+      "status": "PASS_DECLINED_INSUFFICIENT",
+      "evidence": "multiple_testing_applicability.json/.md",
+      "summary": "PBO/DSR均明示未计算；N未知、缺逐日配置矩阵；未强行输出数值",
+      "evidence_state": "未测试"
+    },
+    {
+      "id": "A-09",
+      "name": "独立回归",
+      "status": "PASS",
+      "evidence": "regression_summary.json; regression_r7_19.txt; regression_r8_gates.txt",
+      "summary": "R7 19/19通过；R8门禁回归15/15通过；失败0阻塞0",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "A-10",
+      "name": "目录与范围合规",
+      "status": "PASS",
+      "evidence": "r8_final_audit.json hygiene + r8_manifest_sha256.json",
+      "summary": "无项目外新建/整仓复制/生产库改动/远端推送；无workflow/pycache/临时文件；DB与R7冻结未变",
+      "evidence_state": "真实"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G-01",
+      "name": "真实文件定位",
+      "status": "PASS",
+      "basis": "4策略+6指标全部定位并匹配冻结哈希",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "G-02",
+      "name": "数据库只读完整性",
+      "status": "PASS",
+      "basis": "mode=ro/query_only=1/写拒绝/2670交易日/哈希一致",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "G-03",
+      "name": "点时ST/风险警示",
+      "status": "FAIL_CLOSED",
+      "basis": "无历史逐日ST表；当前194只现名快照禁止回填；4策略2指标FAIL_CLOSED",
+      "evidence_state": "未知"
+    },
+    {
+      "id": "G-04",
+      "name": "点时融资融券资格",
+      "status": "FAIL_CLOSED",
+      "basis": "无历史逐日两融表；仅20261218单日记录；4策略1指标FAIL_CLOSED",
+      "evidence_state": "未知"
+    },
+    {
+      "id": "G-05",
+      "name": "点时流通股本",
+      "status": "FAIL_CLOSED",
+      "basis": "gbbq总覆盖95.75%且逐年缺口；FINANCE(46)缺失；4策略2指标FAIL_CLOSED",
+      "evidence_state": "未知"
+    },
+    {
+      "id": "G-06",
+      "name": "规则生效期一致性",
+      "status": "PASS",
+      "basis": "2026限价规则起于20260706；2026-07-10两融披露未回溯；费用分段测试通过",
+      "evidence_state": "合成"
+    },
+    {
+      "id": "G-07",
+      "name": "证据四态合规",
+      "status": "PASS",
+      "basis": "递归检查652个evidence_state字段，全部在四态内",
+      "evidence_state": "真实"
+    },
+    {
+      "id": "G-08",
+      "name": "多重检验前提",
+      "status": "PASS_DECLINED_INSUFFICIENT",
+      "basis": "PBO/DSR前提不足，未计算且未输出数值",
+      "evidence_state": "未测试"
+    },
+    {
+      "id": "G-09",
+      "name": "禁止越界写入",
+      "status": "PASS",
+      "basis": "DB/实际名单未改、无推送、无项目外新建、无副本",
+      "evidence_state": "真实"
+    }
+  ],
+  "fail_closed_gates": [
+    "G-03",
+    "G-04",
+    "G-05"
+  ],
+  "overall_verdict": "HOLD / Research Only",
+  "recommendation": "维持 HOLD / Research Only；修复历史PIT资料并按资源门禁止完成策略500/1000日真实库走步后再提请独立复核"
+}

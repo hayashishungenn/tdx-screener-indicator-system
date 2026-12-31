@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-29 13:04:27",
+  "research_version": "v2.5.0-R9",
+  "task_book": {
+    "path": "docs/2026-12-29-v2.5.0-R9-Helium-Medium-最终低内存优化任务书.md",
+    "bytes": 7849,
+    "sha256": "5c152cfa035981ab87347b44ef896006f330c848ff015dad4951ab616d3f2c33",
+    "expected": "5c152cfa035981ab87347b44ef896006f330c848ff015dad4951ab616d3f2c33",
+    "matches": true
+  },
+  "status": "HOLD / Research Only",
+  "git": {
+    "branch": "main",
+    "head": "0fe360257993ce702d85fbd100f1baae39eda459",
+    "status_short": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? scripts/r8_common.py\n?? scripts/r8_cont_finalize.py\n?? scripts/r8_cont_pit_control.py\n?? scripts/r8_cont_prepare.py\n?? scripts/r8_cont_regression.py\n?? scripts/r8_cont_walkforward.py\n?? scripts/r8_finalize.py\n?? scripts/r8_gates.py\n?? scripts/r8_stage0_inventory.py\n?? scripts/r8_stage1_pit_gates.py\n?? scripts/r8_stage2_indicator_walkforward.py\n?? scripts/r8_stage2_walkforward.py\n?? scripts/r8_stage3_boundaries.py\n?? scripts/r8_stage4_multiple_testing.py\n?? scripts/r8_stage5_regression.py\n?? scripts/r9_baseline.py\n?? scripts/test_r8_gates.py",
+    "worktrees": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main"
+  },
+  "target_files_before": [
+    {
+      "path": "research/backtest/data.py",
+      "exists": true,
+      "bytes": 26228,
+      "lines": 509,
+      "sha256": "2050c541441fdd69d21b1a8d37a1672de1650dab130b59ff58c30a7b1b71540a"
+    },
+    {
+      "path": "research/backtest/runner.py",
+      "exists": true,
+      "bytes": 28671,
+      "lines": 544,
+      "sha256": "79aea0f3ed5d91eaeeef892dcd292f6e8db34daebeb15f2f510957b9d35558f6"
+    },
+    {
+      "path": "research/backtest/walkforward.py",
+      "exists": true,
+      "bytes": 19136,
+      "lines": 396,
+      "sha256": "7d6faeb94d97aa3f6d1d87e11e24c98616ce6e8629e30c1116a64061cf721ba6"
+    },
+    {
+      "path": "research/backtest/test_r6_fixes.py",
+      "exists": true,
+      "bytes": 39290,
+      "lines": 682,
+      "sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a"
+    },
+    {
+      "path": "research/backtest/test_r9_low_memory.py",
+      "exists": false,
+      "bytes": null,
+      "lines": null,
+      "sha256": null
+    },
+    {
+      "path": "scripts/test_r8_gates.py",
+      "exists": true,
+      "bytes": 9520,
+      "lines": 182,
+      "sha256": "501573e831f961fd457dab03b07918aee214be1efdd5ec085cde84686939884e"
+    }
+  ],
+  "freezes": {
+    "r7": {
+      "total": 36,
+      "matched": 36,
+      "all_match": true
+    },
+    "r8": {
+      "total": 27,
+      "matched": 27,
+      "all_match": true
+    },
+    "r8_resume": {
+      "total": 11,
+      "matched": 11,
+      "all_match": true
+    }
+  },
+  "database": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "side_files_present": [],
+    "stat_unchanged": true,
+    "evidence_state": "真实"
+  },
+  "resource": {
+    "captured_at": "2026-12-29 13:04:27",
+    "available_gib": 8.041,
+    "total_gib": 31.184,
+    "used_percent": 74.2,
+    "other_heavy_backtests": [],
+    "source": "psutil",
+    "heavy_gate_pass_10gib": false
+  },
+  "commands": {
+    "r7_19": [
+      "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_r6_fixes"
+    ],
+    "r8_15": [
+      "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_r8_gates"
+    ],
+    "r9_unit": [
+      "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_r9_low_memory"
+    ]
+  }
+}

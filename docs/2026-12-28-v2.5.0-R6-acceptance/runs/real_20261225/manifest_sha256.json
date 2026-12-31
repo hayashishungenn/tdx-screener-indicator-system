@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-28 23:01:59",
+  "config_sha256": "91b4e6c6ea09b48764f0943958304dd774d780582d61ab5c4aad24d58c8f5533",
+  "db_precheck": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "sha256": null,
+    "note": "full SHA-256 captured externally by acceptance pre/post check"
+  },
+  "deliverables": [
+    {
+      "rel": "annual_performance.csv",
+      "bytes": 9715,
+      "sha256": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f"
+    },
+    {
+      "rel": "bootstrap_block_length_sensitivity.csv",
+      "bytes": 12775,
+      "sha256": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f"
+    },
+    {
+      "rel": "capacity_sensitivity.csv",
+      "bytes": 39065,
+      "sha256": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef"
+    },
+    {
+      "rel": "config_snapshot.json",
+      "bytes": 10171,
+      "sha256": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed"
+    },
+    {
+      "rel": "coverage.json",
+      "bytes": 19240,
+      "sha256": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae"
+    },
+    {
+      "rel": "delisted_filter_funnel.csv",
+      "bytes": 11318,
+      "sha256": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd"
+    },
+    {
+      "rel": "delisted_filter_funnel_summary.json",
+      "bytes": 4226,
+      "sha256": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a"
+    },
+    {
+      "rel": "delisting_recovery_sensitivity.csv",
+      "bytes": 2344,
+      "sha256": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8"
+    },
+    {
+      "rel": "experiment_registry.json",
+      "bytes": 10440,
+      "sha256": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1"
+    },
+    {
+      "rel": "indicator_matrix.json",
+      "bytes": 25253,
+      "sha256": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3"
+    },
+    {
+      "rel": "limit_policy_sensitivity.csv",
+      "bytes": 115767,
+      "sha256": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e"
+    },
+    {
+      "rel": "min_commission_sensitivity.csv",
+      "bytes": 410,
+      "sha256": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668"
+    },
+    {
+      "rel": "multiple_testing_summary.csv",
+      "bytes": 9419,
+      "sha256": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920"
+    },
+    {
+      "rel": "real_capital_scenarios.csv",
+      "bytes": 40364,
+      "sha256": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2"
+    },
+    {
+      "rel": "rules_registry.json",
+      "bytes": 13128,
+      "sha256": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550"
+    },
+    {
+      "rel": "run_meta.json",
+      "bytes": 37266,
+      "sha256": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b"
+    },
+    {
+      "rel": "signal_counts.csv",
+      "bytes": 1425,
+      "sha256": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92"
+    },
+    {
+      "rel": "strata_summary.csv",
+      "bytes": 112647,
+      "sha256": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08"
+    },
+    {
+      "rel": "strategy_matrix.json",
+      "bytes": 10641,
+      "sha256": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15"
+    },
+    {
+      "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+      "bytes": 10573023,
+      "sha256": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5"
+    },
+    {
+      "rel": "trade_cost_breakdown_xg3.csv",
+      "bytes": 57466,
+      "sha256": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f"
+    },
+    {
+      "rel": "walk_forward_folds.csv",
+      "bytes": 4169,
+      "sha256": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d"
+    },
+    {
+      "rel": "walk_forward_status.json",
+      "bytes": 125,
+      "sha256": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364"
+    },
+    {
+      "rel": "walk_forward_summary.csv",
+      "bytes": 183966,
+      "sha256": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d"
+    },
+    {
+      "rel": "xg3_capital_scenarios.csv",
+      "bytes": 14194,
+      "sha256": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08"
+    },
+    {
+      "rel": "xg3_checks.json",
+      "bytes": 879,
+      "sha256": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5"
+    },
+    {
+      "rel": "xg3_fixed_sample.csv",
+      "bytes": 26525,
+      "sha256": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5"
+    },
+    {
+      "rel": "xg4_subtrigger_diagnostics.csv",
+      "bytes": 3893,
+      "sha256": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846"
+    },
+    {
+      "rel": "xg4_subtrigger_diagnostics.json",
+      "bytes": 17530,
+      "sha256": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e"
+    }
+  ]
+}

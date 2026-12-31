@@ -1,0 +1,798 @@
+{
+  "generated_at": "2026-12-28 23:10:12",
+  "status": "Research Only / HOLD",
+  "tdx_client_compile": "通达信客户端编译：未验收（全部 6 项）",
+  "note": "合成矩阵用于因果/信号抽取/前缀截断验证；不替代通达信客户端编译，也不构成收益证明。全部生产 .txt 公式保持逐字节不变。R3 对 I01/I04 使用含 PIT CAPITAL/FINVALUE 代理的完整价格/110分评分子公式，并验证变值前缀；真实 sh000300 保留 I02/I03/I05/I06 全27个目标信号前缀复核。",
+  "indicators": [
+    {
+      "key": "I01",
+      "file": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+      "sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+      "chart_vs_signal": "主图叠加：MA13/MA60、涨跌停K线变色、POOL1/POOL2/WAVE_PRIO入池标记、TECHBUY启动买点、修复/旗形观察、20日防守线与四级卖点；入池≠买点。",
+      "adjustment_requirement": "第9节要求日线前复权；第10节 PT_OK 硬要求 TQFLAG=0（不复权），同图互斥，属 T6 HOLD；ZDF_LIM 未区分 ST 5%。",
+      "historical_availability": "CAPITAL / FINVALUE(242) / NAMELIKE 为当前快照字段，历史回放非PIT；默认引擎拦截 CAPITAL/FINVALUE/NAMELIKE/NAMEINCLUDE。",
+      "causal_consistency": "价格逻辑使用 BARSLAST+REF(LOW,KEY_BAR)+COUNT 因果；TECHBUY 用 QID_RAW 绕过 BASE_OK，WAVE_RAW 停留 BAVG<=-15 与 XG2 漂移，均属 T6 HOLD。",
+      "engine_default": {
+        "status": "含未来函数/静态快照引用:NAMELIKE",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "CAPITAL",
+        "FINVALUE",
+        "NAMELIKE"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "TECHBUY": {
+          "status": "含未来函数/静态快照引用:NAMELIKE",
+          "count": 0
+        },
+        "POOL1": {
+          "status": "含未来函数/静态快照引用:NAMELIKE",
+          "count": 0
+        },
+        "POOL2": {
+          "status": "含未来函数/静态快照引用:NAMELIKE",
+          "count": 0
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "core_subformula": {
+        "targets": {
+          "TECHBUY": {
+            "ok": true,
+            "full_count": 1,
+            "prefix_count": 1,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          },
+          "SELL_DEF": {
+            "ok": true,
+            "full_count": 1,
+            "prefix_count": 1,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          },
+          "FLAG_OBS": {
+            "ok": true,
+            "full_count": 1,
+            "prefix_count": 1,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          }
+        },
+        "all_prefix_ok": true,
+        "any_nonzero": true,
+        "all_changing": true,
+        "default_status": "OK",
+        "default_signal": "BASE_OK"
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "pt_ok_tqflag_conflict_test": {
+        "tqflag0_count": 248,
+        "tqflag1_count": 0,
+        "mutual_exclusion_confirmed": true
+      },
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    },
+    {
+      "key": "I02",
+      "file": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+      "sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+      "chart_vs_signal": "副图：三周期平均乖离、21日慢KDJ、底部脉冲 S_B3/S_B1/S_B2/S_B4；顶部卖点 SELL_HOT/SELL_DIV/SELL_BRK；底部脉冲不等于全策略买点。",
+      "adjustment_requirement": "日线前复权；建议因果乘法复权，避免 affine-qfq 非正价扭曲 B6/B24/B32 除法。",
+      "historical_availability": "纯价量因果逻辑，无财务/快照字段。",
+      "causal_consistency": "纯价量因果；前缀截断逐位一致（引擎 target_signal 验证）。",
+      "engine_default": {
+        "status": "2026年信号过少(n=5<30)",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "BRK_CONF",
+        "SELL_BRK",
+        "▼风控",
+        "▼高抛",
+        "▼顶背"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "S_B3": {
+          "status": "OK",
+          "count": 0
+        },
+        "S_B1": {
+          "status": "OK",
+          "count": 0
+        },
+        "S_B2": {
+          "status": "OK",
+          "count": 1
+        },
+        "S_B4": {
+          "status": "OK",
+          "count": 0
+        },
+        "SELL_HOT": {
+          "status": "OK",
+          "count": 1
+        },
+        "SELL_DIV": {
+          "status": "OK",
+          "count": 0
+        },
+        "SELL_BRK": {
+          "status": "OK",
+          "count": 7
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "explicit_sell_target_check": {
+        "target": "SELL_BRK",
+        "status": "OK",
+        "count": 7,
+        "signal": "SELL_BRK"
+      },
+      "prefix_test": {
+        "target": "S_B2",
+        "ok": true,
+        "full_count": 1,
+        "prefix_count": 1,
+        "prefix_status": "OK",
+        "cut": 450,
+        "changing_values": true
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    },
+    {
+      "key": "I03",
+      "file": "01_个股与ETF指标/03_个股量价共振副图.txt",
+      "sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+      "chart_vs_signal": "副图：资金动能柱、地量点、SCORE_5D、SIG_A2主力进场、双轨共振、MACD+RSI14顶底背离警示；观察提示不等于买入指令。",
+      "adjustment_requirement": "日线及多周期前复权（量比/价差比值要求正价格复权）。",
+      "historical_availability": "纯价量因果逻辑；变量窗口 REF(...,A1_D+1) 逐bar因果计算。",
+      "causal_consistency": "变量 REF/COUNT 因果；前缀截断逐位一致。",
+      "engine_default": {
+        "status": "2026年信号过少(n=6<30)",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "YZ_UP",
+        "TOP_DIV",
+        "▼顶背"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "SIG_A2": {
+          "status": "OK",
+          "count": 6
+        },
+        "SIG_A1": {
+          "status": "OK",
+          "count": 0
+        },
+        "SIG_B3": {
+          "status": "OK",
+          "count": 0
+        },
+        "DUAL_RES": {
+          "status": "OK",
+          "count": 0
+        },
+        "BOT_DIV": {
+          "status": "OK",
+          "count": 0
+        },
+        "TOP_DIV": {
+          "status": "OK",
+          "count": 0
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "explicit_sell_target_check": {
+        "target": "TOP_DIV",
+        "status": "OK",
+        "count": 0,
+        "signal": "TOP_DIV"
+      },
+      "prefix_test": {
+        "target": "SIG_A2",
+        "ok": true,
+        "full_count": 6,
+        "prefix_count": 5,
+        "prefix_status": "OK",
+        "cut": 450,
+        "changing_values": true
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    },
+    {
+      "key": "I04",
+      "file": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+      "sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+      "chart_vs_signal": "副图110分制观察评分：PASS/SCORE/RANKKEY/PREFER/CAND/BACKUP；仅观察池评分，不等同 XG3 正式复选或买入信号。",
+      "adjustment_requirement": "注释要求日线前复权；但 C>=3 与 CAPYI=FINANCE(7)*C 在客户端受前复权缩放影响，与 Python 未复权价存在口径差异（T6 HOLD）。",
+      "historical_availability": "FINANCE(3/7/52)、FINONE(242,0,0/1/2)、FINVALUE(242)、NAMELIKE/NAMEINCLUDE 为当前快照，历史非PIT；默认引擎拦截 FINANCE/FINONE/FINVALUE/NAMELIKE/NAMEINCLUDE。",
+      "causal_consistency": "价量部分因果；财务字段历史不可精确复现；客户端历史回放为快照口径。",
+      "engine_default": {
+        "status": "含未来函数/静态快照引用:FINANCE",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "FINANCE",
+        "FINONE",
+        "NAMELIKE",
+        "NAMEINCLUDE"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "PASS": {
+          "status": "含未来函数/静态快照引用:FINANCE",
+          "count": 0
+        },
+        "CAND": {
+          "status": "含未来函数/静态快照引用:FINANCE",
+          "count": 0
+        },
+        "PREFER": {
+          "status": "含未来函数/静态快照引用:FINANCE",
+          "count": 0
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "core_subformula": {
+        "targets": {
+          "PASS": {
+            "ok": true,
+            "full_count": 160,
+            "prefix_count": 114,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          },
+          "PREFER": {
+            "ok": true,
+            "full_count": 125,
+            "prefix_count": 79,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          },
+          "SCORE_GT_60": {
+            "ok": true,
+            "full_count": 209,
+            "prefix_count": 114,
+            "prefix_status": "OK",
+            "cut": 450,
+            "changing_values": true
+          }
+        },
+        "all_prefix_ok": true,
+        "any_nonzero": true,
+        "all_changing": true,
+        "default_status": "OK",
+        "default_signal": "CAND"
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "static_snapshot_intercept_confirmed": true,
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    },
+    {
+      "key": "I05",
+      "file": "02_指数指标/01_指数波浪缠论主图.txt",
+      "sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+      "chart_vs_signal": "宽基主图：MA20/60/250、缠论一/二/三买 SIG_C1/C2/C3、SIG_ZDEEP深坑、SIG_RES双底共振、SIG_TOP顶背驰、15日防守线；预警≠必然上涨。",
+      "adjustment_requirement": "宽基指数无除权除息，直接原始点位计算。",
+      "historical_availability": "纯指数价格因果逻辑；五大宽基历史覆盖完整（科创50自20191231）。",
+      "causal_consistency": "纯价格因果（含 REF(LLV(LOW,10),KEY_N) 逐bar因果）；前缀截断逐位一致。",
+      "engine_default": {
+        "status": "2026年信号过少(n=5<30)",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "IS_H40",
+        "IS_L40",
+        "SIG_TOP",
+        "▼顶背驰"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "SIG_C1": {
+          "status": "OK",
+          "count": 1
+        },
+        "SIG_C2": {
+          "status": "OK",
+          "count": 0
+        },
+        "SIG_C3": {
+          "status": "OK",
+          "count": 5
+        },
+        "SIG_ZDEEP": {
+          "status": "OK",
+          "count": 1
+        },
+        "SIG_TOP": {
+          "status": "OK",
+          "count": 0
+        },
+        "SIG_RES": {
+          "status": "OK",
+          "count": 1
+        },
+        "SIG_KDJ": {
+          "status": "OK",
+          "count": 5
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "explicit_sell_target_check": {
+        "target": "SIG_TOP",
+        "status": "OK",
+        "count": 0,
+        "signal": "SIG_TOP"
+      },
+      "prefix_test": {
+        "target": "SIG_C1",
+        "ok": true,
+        "full_count": 1,
+        "prefix_count": 1,
+        "prefix_status": "OK",
+        "cut": 450,
+        "changing_values": true
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    },
+    {
+      "key": "I06",
+      "file": "02_指数指标/02_指数自适应深坑副图.txt",
+      "sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+      "chart_vs_signal": "宽基副图：波动率Z-Score×20、21日慢KDJ、正轴 SIG_ZDEEP/C2/C1/KDJ、负轴与顶部 MACD+RSI14 背离；缺少主图 SIG_C3。",
+      "adjustment_requirement": "宽基指数原始点位，无需复权。",
+      "historical_availability": "纯指数价格因果逻辑，无未来函数；历史宽基完整覆盖。",
+      "causal_consistency": "纯价格因果；前缀截断逐位一致。",
+      "engine_default": {
+        "status": "2026年信号过少(n=5<30)",
+        "signal": null,
+        "count": 0
+      },
+      "forbidden_default": [
+        "IS_H40",
+        "IS_L40",
+        "SIG_TOP",
+        "▼顶背"
+      ],
+      "forbidden_hits": [],
+      "default_sell_name_regex_hit": false,
+      "false_positive_filter_confirmed": true,
+      "target_signals": {
+        "SIG_C1": {
+          "status": "OK",
+          "count": 1
+        },
+        "SIG_C2": {
+          "status": "OK",
+          "count": 0
+        },
+        "SIG_ZDEEP": {
+          "status": "OK",
+          "count": 1
+        },
+        "SIG_TOP": {
+          "status": "OK",
+          "count": 0
+        },
+        "SIG_KDJ": {
+          "status": "OK",
+          "count": 5
+        },
+        "BOT_DIV": {
+          "status": "OK",
+          "count": 0
+        },
+        "TOP_DIV": {
+          "status": "OK",
+          "count": 0
+        }
+      },
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "explicit_sell_target_check": {
+        "target": "SIG_TOP",
+        "status": "OK",
+        "count": 0,
+        "signal": "SIG_TOP"
+      },
+      "prefix_test": {
+        "target": "SIG_C1",
+        "ok": true,
+        "full_count": 1,
+        "prefix_count": 1,
+        "prefix_status": "OK",
+        "cut": 450,
+        "changing_values": true
+      },
+      "prefix_invariant": true,
+      "changing_values_confirmed": true,
+      "namelike_snapshot_intercept_test": {
+        "status": "含未来函数/静态快照引用:NAMEINCLUDE,NAMELIKE",
+        "signal": null,
+        "confirmed": true
+      }
+    }
+  ],
+  "real_index_audit": {
+    "skipped": false,
+    "symbol": "sh000300",
+    "rows": 2669,
+    "first_date": 20160104,
+    "last_date": 20261228,
+    "cut": 2569,
+    "indicators": {
+      "I01": {
+        "mode": "pit_proxy_core_subformula",
+        "core_targets": {
+          "TECHBUY": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "SELL_DEF": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "FLAG_OBS": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          }
+        },
+        "all_prefix_ok": true,
+        "any_nonzero": false,
+        "all_changing": false
+      },
+      "I02": {
+        "mode": "full_formula",
+        "default_status": "2026年信号过少(n=21<30)",
+        "default_signal": null,
+        "default_count": 0,
+        "targets": {
+          "S_B3": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "S_B1": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "S_B2": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "S_B4": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "SELL_HOT": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "SELL_DIV": {
+            "ok": true,
+            "full_count": 43,
+            "prefix_count": 43,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SELL_BRK": {
+            "ok": true,
+            "full_count": 43,
+            "prefix_count": 43,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          }
+        },
+        "all_targets_prefix_equal": true
+      },
+      "I03": {
+        "mode": "full_formula",
+        "default_status": "OK",
+        "default_signal": "IS_SHRINK",
+        "default_count": 122,
+        "targets": {
+          "SIG_A2": {
+            "ok": true,
+            "full_count": 11,
+            "prefix_count": 9,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_A1": {
+            "ok": true,
+            "full_count": 20,
+            "prefix_count": 18,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_B3": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "DUAL_RES": {
+            "ok": true,
+            "full_count": 0,
+            "prefix_count": 0,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": false
+          },
+          "BOT_DIV": {
+            "ok": true,
+            "full_count": 10,
+            "prefix_count": 10,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "TOP_DIV": {
+            "ok": true,
+            "full_count": 13,
+            "prefix_count": 13,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          }
+        },
+        "all_targets_prefix_equal": true
+      },
+      "I04": {
+        "mode": "pit_proxy_core_subformula",
+        "core_targets": {
+          "PASS": {
+            "ok": true,
+            "full_count": 164,
+            "prefix_count": 164,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "PREFER": {
+            "ok": true,
+            "full_count": 129,
+            "prefix_count": 129,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SCORE_GT_60": {
+            "ok": true,
+            "full_count": 2324,
+            "prefix_count": 2224,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          }
+        },
+        "all_prefix_ok": true,
+        "any_nonzero": true,
+        "all_changing": true
+      },
+      "I05": {
+        "mode": "full_formula",
+        "default_status": "OK",
+        "default_signal": "DRAWTEXT:'★二买'",
+        "default_count": 33,
+        "targets": {
+          "SIG_C1": {
+            "ok": true,
+            "full_count": 42,
+            "prefix_count": 38,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_C2": {
+            "ok": true,
+            "full_count": 33,
+            "prefix_count": 31,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_C3": {
+            "ok": true,
+            "full_count": 29,
+            "prefix_count": 29,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_ZDEEP": {
+            "ok": true,
+            "full_count": 21,
+            "prefix_count": 20,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_TOP": {
+            "ok": true,
+            "full_count": 42,
+            "prefix_count": 42,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_RES": {
+            "ok": true,
+            "full_count": 13,
+            "prefix_count": 12,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_KDJ": {
+            "ok": true,
+            "full_count": 21,
+            "prefix_count": 19,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          }
+        },
+        "all_targets_prefix_equal": true
+      },
+      "I06": {
+        "mode": "full_formula",
+        "default_status": "OK",
+        "default_signal": "DRAWTEXT:'▲一买'",
+        "default_count": 42,
+        "targets": {
+          "SIG_C1": {
+            "ok": true,
+            "full_count": 42,
+            "prefix_count": 38,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_C2": {
+            "ok": true,
+            "full_count": 33,
+            "prefix_count": 31,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_ZDEEP": {
+            "ok": true,
+            "full_count": 21,
+            "prefix_count": 20,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_TOP": {
+            "ok": true,
+            "full_count": 42,
+            "prefix_count": 42,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "SIG_KDJ": {
+            "ok": true,
+            "full_count": 21,
+            "prefix_count": 19,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "BOT_DIV": {
+            "ok": true,
+            "full_count": 10,
+            "prefix_count": 10,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          },
+          "TOP_DIV": {
+            "ok": true,
+            "full_count": 13,
+            "prefix_count": 13,
+            "prefix_status": "OK",
+            "cut": 2569,
+            "changing_values": true
+          }
+        },
+        "all_targets_prefix_equal": true
+      }
+    },
+    "target_count": 27,
+    "all_targets_prefix_equal": true
+  },
+  "real_index_target_total": 27
+}

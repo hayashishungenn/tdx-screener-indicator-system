@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-28 21:03:30",
+  "all_ok": true,
+  "total_checks": 31,
+  "failed": [],
+  "checks": [
+    {
+      "check": "T-REG r3 21 suites/145 tests all passed",
+      "ok": true,
+      "info": {
+        "suites": 22,
+        "total_tests": 161,
+        "r3_regression_suites": 21,
+        "r3_regression_tests": 145,
+        "r5_new_tests": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "check": "R5 new suite executed (>0 tests)",
+      "ok": true,
+      "info": 16
+    },
+    {
+      "check": "T-CLI real run exit 0",
+      "ok": true,
+      "info": 318.6
+    },
+    {
+      "check": "T-CLI DB pre/post full SHA unchanged",
+      "ok": true,
+      "info": {
+        "pre": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+        "post": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+        "bytes": 3426447360
+      }
+    },
+    {
+      "check": "real output manifest_sha256 matches files",
+      "ok": true,
+      "info": 21
+    },
+    {
+      "check": "read-only query_only flag recorded",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "freeze manifest checked in real run",
+      "ok": true,
+      "info": 88
+    },
+    {
+      "check": "summary accounting/attribution/cost/strata invariants",
+      "ok": true,
+      "info": []
+    },
+    {
+      "check": "all six configured windows present",
+      "ok": true,
+      "info": [
+        "full_2016_2026",
+        "last_1000d",
+        "last_500d",
+        "test_2024_2026",
+        "train_2016_2020",
+        "valid_2021_2023"
+      ]
+    },
+    {
+      "check": "no optimistic_nonst_ref/current-ST variant rows",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "strong/weak rows present with T-1 rule",
+      "ok": true,
+      "info": [
+        [
+          "XG1_legacy",
+          "strong",
+          "causal_t_minus_1_regime_close_else_cash_switch_cost"
+        ],
+        [
+          "XG1_legacy",
+          "weak",
+          "causal_t_minus_1_regime_close_else_cash_switch_cost"
+        ],
+        [
+          "XG2_legacy",
+          "strong",
+          "causal_t_minus_1_regime_close_else_cash_switch_cost"
+        ]
+      ]
+    },
+    {
+      "check": "regime switch costs applied on benchmark",
+      "ok": true,
+      "info": [
+        [
+          "XG1_legacy",
+          "strong",
+          "4.7404"
+        ],
+        [
+          "XG1_legacy",
+          "weak",
+          "-20.8251"
+        ],
+        [
+          "XG2_legacy",
+          "strong",
+          "4.7404"
+        ],
+        [
+          "XG2_legacy",
+          "weak",
+          "-20.8251"
+        ],
+        [
+          "XG4_legacy",
+          "strong",
+          "4.7404"
+        ],
+        [
+          "XG4_legacy",
+          "weak",
+          "-20.8251"
+        ]
+      ]
+    },
+    {
+      "check": "optimistic upper and conservative lower bound layers present",
+      "ok": true,
+      "info": [
+        "conservative_lower",
+        "optimistic_upper"
+      ]
+    },
+    {
+      "check": "walk-forward rolling+expanding folds with intervals and counts",
+      "ok": true,
+      "info": {
+        "folds": 8,
+        "rows": 48,
+        "modes": [
+          "expanding",
+          "rolling"
+        ]
+      }
+    },
+    {
+      "check": "XG3 fixed sample descriptive only (insufficient_sample, no CI)",
+      "ok": true,
+      "info": {
+        "rows": 14,
+        "signal_day": "20261218"
+      }
+    },
+    {
+      "check": "four-strategy matrix frozen + parity",
+      "ok": true,
+      "info": {
+        "XG1": true,
+        "XG2": true,
+        "XG4": true
+      }
+    },
+    {
+      "check": "six-indicator matrix and real-index 27-target prefix audit",
+      "ok": true,
+      "info": {
+        "indicators": 6,
+        "real_targets": 27
+      }
+    },
+    {
+      "check": "coverage records unknown ST and rule registry",
+      "ok": true,
+      "info": {
+        "historical_st_status": "unknown",
+        "historical_st_coverage": 0.0,
+        "szse_risk_warning_rule_verified": true
+      }
+    },
+    {
+      "check": "synthetic counterexamples T-P1/P2/RULE/ERR passed",
+      "ok": true,
+      "info": [
+        [
+          "T-P1-1",
+          true
+        ],
+        [
+          "T-P1-2",
+          true
+        ],
+        [
+          "T-P1-3/T-ERR",
+          true
+        ],
+        [
+          "T-P2-1",
+          true
+        ],
+        [
+          "T-P2-2",
+          true
+        ],
+        [
+          "T-P2-3",
+          true
+        ],
+        [
+          "T-P2-4",
+          true
+        ],
+        [
+          "T-RULE",
+          true
+        ]
+      ]
+    },
+    {
+      "check": "prefix truncation synthetic+real subset",
+      "ok": true,
+      "info": {
+        "signal_rows_compared": 817,
+        "signal_equal": true,
+        "nav_keys_compared": 20,
+        "nav_rows_compared": 14080,
+        "nav_mismatches": [],
+        "trades_compared": 817,
+        "entries_compared": 213,
+        "exits_compared": 213,
+        "trade_mismatches": [],
+        "all_equal": true
+      }
+    },
+    {
+      "check": "synthetic E2E record and no overwrite",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "synthetic E2E exit 0 & DB unchanged & no code leaks",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "public source checks all ok",
+      "ok": true,
+      "info": 13
+    },
+    {
+      "check": "postcheck DB/R3/R4/formulas/AGENTS core ok",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "AGENTS v1.1 ledger recorded",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "rules registry + R3/R4 in-place continuation evidence",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "XG3 per-trade cost breakdown in CNY reference scale and reconciled",
+      "ok": true,
+      "info": {
+        "rows": 50,
+        "slot_budget": "2000.0",
+        "buy_commission": "0.9994902599674167"
+      }
+    },
+    {
+      "check": "R5 Chinese/English reports, governance and command docs consistent",
+      "ok": true,
+      "info": null
+    },
+    {
+      "check": "deliverables_manifest_r5 matches files",
+      "ok": true,
+      "info": []
+    },
+    {
+      "check": "no individual stock codes in real outputs/reports",
+      "ok": true,
+      "info": []
+    },
+    {
+      "check": "no __pycache__/.pyc residue",
+      "ok": true,
+      "info": []
+    }
+  ],
+  "detail": {
+    "summary_rows": 2919,
+    "insufficient_sample_rows": 1197,
+    "en_bad_table_headers": []
+  },
+  "elapsed_sec": 0.36
+}

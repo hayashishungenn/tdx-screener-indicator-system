@@ -1,0 +1,1646 @@
+{
+  "generated_at": "2026-12-29 09:19:02",
+  "file_count": 273,
+  "all_preserved_unchanged": true,
+  "mismatch_files": [],
+  "files": {
+    ".gitignore": {
+      "status": "match",
+      "actual": "3c51b6d578ed67a780a3ba5b72171ab008068b6c9fe6502c3aa4a54d9ce72aa9",
+      "expected": "3c51b6d578ed67a780a3ba5b72171ab008068b6c9fe6502c3aa4a54d9ce72aa9",
+      "bytes": 355
+    },
+    "01_个股与ETF指标/01_个股穿越牛熊主图.txt": {
+      "status": "match",
+      "actual": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+      "expected": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+      "bytes": 9074
+    },
+    "01_个股与ETF指标/02_个股深坑超跌副图.txt": {
+      "status": "match",
+      "actual": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+      "expected": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+      "bytes": 3640
+    },
+    "01_个股与ETF指标/03_个股量价共振副图.txt": {
+      "status": "match",
+      "actual": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+      "expected": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+      "bytes": 5080
+    },
+    "01_个股与ETF指标/04_个股观察池评分_BYPF.txt": {
+      "status": "match",
+      "actual": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+      "expected": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+      "bytes": 2666
+    },
+    "02_指数指标/01_指数波浪缠论主图.txt": {
+      "status": "match",
+      "actual": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+      "expected": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+      "bytes": 4557
+    },
+    "02_指数指标/02_指数自适应深坑副图.txt": {
+      "status": "match",
+      "actual": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+      "expected": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+      "bytes": 4197
+    },
+    "03_选股策略/01_深坑重拳.txt": {
+      "status": "match",
+      "actual": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "expected": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "bytes": 1013
+    },
+    "03_选股策略/02_深坑波段底.txt": {
+      "status": "match",
+      "actual": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "expected": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "bytes": 1848
+    },
+    "03_选股策略/03_观察池选股.txt": {
+      "status": "match",
+      "actual": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "expected": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "bytes": 483
+    },
+    "03_选股策略/04_急跌反包与极端深坑.txt": {
+      "status": "match",
+      "actual": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "expected": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "bytes": 1255
+    },
+    "AGENTS.md": {
+      "status": "match",
+      "actual": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7",
+      "expected": "a2a4d39130f380bb3b4340bee0f5a45b899f1c59816184b43ad3e2cf61a412e7",
+      "bytes": 16620
+    },
+    "README.en.md": {
+      "status": "match",
+      "actual": "b9b6b5c801dbc7cbe00dbf882ad039c538cdbac4da3306ec40d3511b488e1691",
+      "expected": "b9b6b5c801dbc7cbe00dbf882ad039c538cdbac4da3306ec40d3511b488e1691",
+      "bytes": 7663
+    },
+    "README.md": {
+      "status": "match",
+      "actual": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+      "expected": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+      "bytes": 14032
+    },
+    "docs/2026-12-28-v2.5.0-R5-Helium-Medium-研究与开发任务书.md": {
+      "status": "match",
+      "actual": "ffbad9c444be8254dd6f78e59f937f148bfd69658078837bdb1121d9b7abf8df",
+      "expected": "ffbad9c444be8254dd6f78e59f937f148bfd69658078837bdb1121d9b7abf8df",
+      "bytes": 27141
+    },
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/tdx-screener-indicator-system-v2.5.0-R6-开发任务书.md": {
+      "status": "match",
+      "actual": "02f73fd93a95713627d603f31f7fb52ff13778cbda810efd1221aa557e96213c",
+      "expected": "02f73fd93a95713627d603f31f7fb52ff13778cbda810efd1221aa557e96213c",
+      "bytes": 20601
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/acceptance_evidence_r6.json": {
+      "status": "match",
+      "actual": "42bbdd3c4f0e9605dca24f8a29a6d1435ac8b9ca1d715321a365bfedd6dc8c5e",
+      "expected": "42bbdd3c4f0e9605dca24f8a29a6d1435ac8b9ca1d715321a365bfedd6dc8c5e",
+      "bytes": 93196
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/final_verification_r5.json": {
+      "status": "match",
+      "actual": "b0b00b118603af35d623ee3ba8eef0402881e1bd79feb7219926406ae72cc8c0",
+      "expected": "b0b00b118603af35d623ee3ba8eef0402881e1bd79feb7219926406ae72cc8c0",
+      "bytes": 6861
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/tdx-screener-indicator-system-v2.5.0-R5-治理清单.md": {
+      "status": "match",
+      "actual": "d5071584888192b6277b66cde09e8a989e9b91894d30c96c46e2bc13d72b4e89",
+      "expected": "d5071584888192b6277b66cde09e8a989e9b91894d30c96c46e2bc13d72b4e89",
+      "bytes": 3940
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/archived_r5_summary/tdx-screener-indicator-system-v2.5.0-R5-研究核验报告.md": {
+      "status": "match",
+      "actual": "afe6b178fbba8329b195de65e6f1a47637f0a671ea51a302e94205b8dc2ccb04",
+      "expected": "afe6b178fbba8329b195de65e6f1a47637f0a671ea51a302e94205b8dc2ccb04",
+      "bytes": 50761
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/config_r6_20261225.json": {
+      "status": "match",
+      "actual": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+      "expected": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+      "bytes": 10171
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/config_r6_20261228.json": {
+      "status": "match",
+      "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "bytes": 10171
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/db_postcheck_r6.json": {
+      "status": "match",
+      "actual": "105e27374a6b651436185839cfba36aaa8993311c4a0cd14ee733d8a1206ac3b",
+      "expected": "105e27374a6b651436185839cfba36aaa8993311c4a0cd14ee733d8a1206ac3b",
+      "bytes": 584
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/db_precheck_r6.json": {
+      "status": "match",
+      "actual": "098ca5cb0d0e1a1bdf7ba876cd5f03d62ae2a6cc6a3c6bc1fab04c8cbc2d0224",
+      "expected": "098ca5cb0d0e1a1bdf7ba876cd5f03d62ae2a6cc6a3c6bc1fab04c8cbc2d0224",
+      "bytes": 388
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/deliverables_manifest_r6.json": {
+      "status": "match",
+      "actual": "78fa8d0b6794d864aa2800db48f7fb2fbd4dbff11f940f3183a6ca0543a76161",
+      "expected": "78fa8d0b6794d864aa2800db48f7fb2fbd4dbff11f940f3183a6ca0543a76161",
+      "bytes": 47289
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/error_contracts_r6.json": {
+      "status": "match",
+      "actual": "bfb1d513f700e75fd23b4604a4abda7f0d5628775dd431d0c211ea65f67169d8",
+      "expected": "bfb1d513f700e75fd23b4604a4abda7f0d5628775dd431d0c211ea65f67169d8",
+      "bytes": 1839
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/freeze_manifest_r6.json": {
+      "status": "match",
+      "actual": "2ed2b69f0503b82354745a556b9d51dc7b1215036715e2d22a589fefe027b545",
+      "expected": "2ed2b69f0503b82354745a556b9d51dc7b1215036715e2d22a589fefe027b545",
+      "bytes": 15480
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/freeze_manifest_r6_patched.json": {
+      "status": "match",
+      "actual": "4489d1340065d6079d54d67b99fc231a8f296519cf62929ff104490204ecaa34",
+      "expected": "4489d1340065d6079d54d67b99fc231a8f296519cf62929ff104490204ecaa34",
+      "bytes": 15521
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/frozen_formulas_pre_post_r6.json": {
+      "status": "match",
+      "actual": "88a4e6089c5708cb63faebad448785dc45b59b959ba8c1a60fa54eb520f67852",
+      "expected": "88a4e6089c5708cb63faebad448785dc45b59b959ba8c1a60fa54eb520f67852",
+      "bytes": 4905
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/independent-review-20261229-0347-unittest.log": {
+      "status": "match",
+      "actual": "ee0ce7d249f653ca449d2788f1f5288382d9c3c972d0d69024e71f0ff2962a3c",
+      "expected": "ee0ce7d249f653ca449d2788f1f5288382d9c3c972d0d69024e71f0ff2962a3c",
+      "bytes": 3215
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/independent-review-20261229-0347.json": {
+      "status": "match",
+      "actual": "fbb005c6de846260afb35897a5433428499017671da77371960f7ff3a74b534f",
+      "expected": "fbb005c6de846260afb35897a5433428499017671da77371960f7ff3a74b534f",
+      "bytes": 1738
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/inventory_after_r6.json": {
+      "status": "match",
+      "actual": "7e63234f2c4e9521a0f1daafe43c223a0b9908a0ad63ce69ccefd632c156a745",
+      "expected": "7e63234f2c4e9521a0f1daafe43c223a0b9908a0ad63ce69ccefd632c156a745",
+      "bytes": 2951
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/inventory_before_r6.json": {
+      "status": "match",
+      "actual": "e6e2c0c4b24638321906276fb4c100b0d2237778d1dfd452c3b890b89d6fc165",
+      "expected": "e6e2c0c4b24638321906276fb4c100b0d2237778d1dfd452c3b890b89d6fc165",
+      "bytes": 1791
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/preserve_ledger_r6.json": {
+      "status": "match",
+      "actual": "8b121f884a74d82c38ebf6dbf03326a1b479c0fb19277a6034bd1392b2e9c2ae",
+      "expected": "8b121f884a74d82c38ebf6dbf03326a1b479c0fb19277a6034bd1392b2e9c2ae",
+      "bytes": 2901
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/preserve_postcheck_r6.json": {
+      "status": "match",
+      "actual": "f83eb0d34face33482b34384fd79f38f4ba819853ee7feb6eed605b20519cd7f",
+      "expected": "f83eb0d34face33482b34384fd79f38f4ba819853ee7feb6eed605b20519cd7f",
+      "bytes": 993
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/probes_r6.json": {
+      "status": "match",
+      "actual": "3ffaf465ebcfb937a819be3021e297b660b21c81b12c8d61905666ce8a970c59",
+      "expected": "3ffaf465ebcfb937a819be3021e297b660b21c81b12c8d61905666ce8a970c59",
+      "bytes": 5000
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/r5_r6_metrics_comparison_r6.json": {
+      "status": "match",
+      "actual": "7e1e12cc6c79725b747d1a6baee2b9e58290858e531f133b48e697e09838b7fc",
+      "expected": "7e1e12cc6c79725b747d1a6baee2b9e58290858e531f133b48e697e09838b7fc",
+      "bytes": 47881
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225.record.json": {
+      "status": "match",
+      "actual": "10ba071bc7664418ee87498e6c735c964c8063b647da9b5926a55df31ab29c83",
+      "expected": "10ba071bc7664418ee87498e6c735c964c8063b647da9b5926a55df31ab29c83",
+      "bytes": 6636
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225.stdout.log": {
+      "status": "match",
+      "actual": "a4b67ad398d1ae9907965f4fbb76645ff511cd9865950c7ae42d98834cca9818",
+      "expected": "a4b67ad398d1ae9907965f4fbb76645ff511cd9865950c7ae42d98834cca9818",
+      "bytes": 45152
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/annual_performance.csv": {
+      "status": "match",
+      "actual": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+      "expected": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+      "bytes": 9715
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/bootstrap_block_length_sensitivity.csv": {
+      "status": "match",
+      "actual": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+      "expected": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+      "bytes": 12775
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/capacity_sensitivity.csv": {
+      "status": "match",
+      "actual": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+      "expected": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+      "bytes": 39065
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/config_snapshot.json": {
+      "status": "match",
+      "actual": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+      "expected": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+      "bytes": 10171
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/coverage.json": {
+      "status": "match",
+      "actual": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+      "expected": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+      "bytes": 19240
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisted_filter_funnel.csv": {
+      "status": "match",
+      "actual": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+      "expected": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+      "bytes": 11318
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisted_filter_funnel_summary.json": {
+      "status": "match",
+      "actual": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+      "expected": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+      "bytes": 4226
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/delisting_recovery_sensitivity.csv": {
+      "status": "match",
+      "actual": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+      "expected": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+      "bytes": 2344
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/experiment_registry.json": {
+      "status": "match",
+      "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "bytes": 10440
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/indicator_matrix.json": {
+      "status": "match",
+      "actual": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+      "expected": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+      "bytes": 25253
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/limit_policy_sensitivity.csv": {
+      "status": "match",
+      "actual": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+      "expected": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+      "bytes": 115767
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/manifest_sha256.json": {
+      "status": "match",
+      "actual": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606",
+      "expected": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606",
+      "bytes": 5186
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/min_commission_sensitivity.csv": {
+      "status": "match",
+      "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "bytes": 410
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/multiple_testing_summary.csv": {
+      "status": "match",
+      "actual": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+      "expected": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+      "bytes": 9419
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/real_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+      "expected": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+      "bytes": 40364
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/rules_registry.json": {
+      "status": "match",
+      "actual": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+      "expected": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+      "bytes": 13128
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/run_meta.json": {
+      "status": "match",
+      "actual": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+      "expected": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+      "bytes": 37266
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/signal_counts.csv": {
+      "status": "match",
+      "actual": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+      "expected": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+      "bytes": 1425
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/strata_summary.csv": {
+      "status": "match",
+      "actual": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+      "expected": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+      "bytes": 112647
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/strategy_matrix.json": {
+      "status": "match",
+      "actual": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+      "expected": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+      "bytes": 10641
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/summary_by_strategy_scope_window_cost_regime.csv": {
+      "status": "match",
+      "actual": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+      "expected": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+      "bytes": 10573023
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/trade_cost_breakdown_xg3.csv": {
+      "status": "match",
+      "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "bytes": 57466
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_folds.csv": {
+      "status": "match",
+      "actual": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+      "expected": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+      "bytes": 4169
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_status.json": {
+      "status": "match",
+      "actual": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+      "expected": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+      "bytes": 125
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/walk_forward_summary.csv": {
+      "status": "match",
+      "actual": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+      "expected": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+      "bytes": 183966
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+      "expected": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+      "bytes": 14194
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_checks.json": {
+      "status": "match",
+      "actual": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+      "expected": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+      "bytes": 879
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg3_fixed_sample.csv": {
+      "status": "match",
+      "actual": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+      "expected": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+      "bytes": 26525
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg4_subtrigger_diagnostics.csv": {
+      "status": "match",
+      "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "bytes": 3893
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/xg4_subtrigger_diagnostics.json": {
+      "status": "match",
+      "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "bytes": 17530
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228.record.json": {
+      "status": "match",
+      "actual": "1ffda44665479080494b922b0bf29b3c86fc0a978627eefcb1afd936933ae428",
+      "expected": "1ffda44665479080494b922b0bf29b3c86fc0a978627eefcb1afd936933ae428",
+      "bytes": 6636
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228.stdout.log": {
+      "status": "match",
+      "actual": "5c6e95ee92b1e6eae4eeb822481ae77384d912f45e2f1bb72d027da5b18231db",
+      "expected": "5c6e95ee92b1e6eae4eeb822481ae77384d912f45e2f1bb72d027da5b18231db",
+      "bytes": 45149
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/annual_performance.csv": {
+      "status": "match",
+      "actual": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+      "expected": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+      "bytes": 9713
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/bootstrap_block_length_sensitivity.csv": {
+      "status": "match",
+      "actual": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+      "expected": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+      "bytes": 12780
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/capacity_sensitivity.csv": {
+      "status": "match",
+      "actual": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+      "expected": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+      "bytes": 39345
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/config_snapshot.json": {
+      "status": "match",
+      "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "bytes": 10171
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/coverage.json": {
+      "status": "match",
+      "actual": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+      "expected": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+      "bytes": 19239
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisted_filter_funnel.csv": {
+      "status": "match",
+      "actual": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+      "expected": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+      "bytes": 11321
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisted_filter_funnel_summary.json": {
+      "status": "match",
+      "actual": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+      "expected": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+      "bytes": 4227
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/delisting_recovery_sensitivity.csv": {
+      "status": "match",
+      "actual": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+      "expected": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+      "bytes": 2345
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/experiment_registry.json": {
+      "status": "match",
+      "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "bytes": 10440
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/indicator_matrix.json": {
+      "status": "match",
+      "actual": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+      "expected": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+      "bytes": 25253
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/limit_policy_sensitivity.csv": {
+      "status": "match",
+      "actual": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+      "expected": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+      "bytes": 116133
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/manifest_sha256.json": {
+      "status": "match",
+      "actual": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a",
+      "expected": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a",
+      "bytes": 5186
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/min_commission_sensitivity.csv": {
+      "status": "match",
+      "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "bytes": 410
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/multiple_testing_summary.csv": {
+      "status": "match",
+      "actual": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+      "expected": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+      "bytes": 9454
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/real_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+      "expected": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+      "bytes": 40614
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/rules_registry.json": {
+      "status": "match",
+      "actual": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+      "expected": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+      "bytes": 13128
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/run_meta.json": {
+      "status": "match",
+      "actual": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+      "expected": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+      "bytes": 37266
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/signal_counts.csv": {
+      "status": "match",
+      "actual": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+      "expected": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+      "bytes": 1425
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/strata_summary.csv": {
+      "status": "match",
+      "actual": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+      "expected": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+      "bytes": 112654
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/strategy_matrix.json": {
+      "status": "match",
+      "actual": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+      "expected": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+      "bytes": 10641
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/summary_by_strategy_scope_window_cost_regime.csv": {
+      "status": "match",
+      "actual": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+      "expected": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+      "bytes": 10591212
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/trade_cost_breakdown_xg3.csv": {
+      "status": "match",
+      "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "bytes": 57466
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_folds.csv": {
+      "status": "match",
+      "actual": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+      "expected": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+      "bytes": 4170
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_status.json": {
+      "status": "match",
+      "actual": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+      "expected": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+      "bytes": 125
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/walk_forward_summary.csv": {
+      "status": "match",
+      "actual": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+      "expected": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+      "bytes": 185441
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+      "expected": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+      "bytes": 14194
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_checks.json": {
+      "status": "match",
+      "actual": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+      "expected": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+      "bytes": 879
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg3_fixed_sample.csv": {
+      "status": "match",
+      "actual": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+      "expected": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+      "bytes": 26651
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg4_subtrigger_diagnostics.csv": {
+      "status": "match",
+      "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "bytes": 3893
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/xg4_subtrigger_diagnostics.json": {
+      "status": "match",
+      "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "bytes": 17530
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/annual_performance.csv": {
+      "status": "match",
+      "actual": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+      "expected": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+      "bytes": 9713
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/bootstrap_block_length_sensitivity.csv": {
+      "status": "match",
+      "actual": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+      "expected": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+      "bytes": 12780
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/capacity_sensitivity.csv": {
+      "status": "match",
+      "actual": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+      "expected": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+      "bytes": 39345
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/config_snapshot.json": {
+      "status": "match",
+      "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+      "bytes": 10171
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/coverage.json": {
+      "status": "match",
+      "actual": "2f6b19d67e9c1a721a6d721e0b91aa66263d365e986008712d716c36b910e20b",
+      "expected": "2f6b19d67e9c1a721a6d721e0b91aa66263d365e986008712d716c36b910e20b",
+      "bytes": 19240
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/delisted_filter_funnel.csv": {
+      "status": "match",
+      "actual": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+      "expected": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+      "bytes": 11321
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/delisted_filter_funnel_summary.json": {
+      "status": "match",
+      "actual": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+      "expected": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+      "bytes": 4227
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/delisting_recovery_sensitivity.csv": {
+      "status": "match",
+      "actual": "3a93740fb3b480d14fd26256711e684a749e4c753ec80c7f7d6120320206afe5",
+      "expected": "3a93740fb3b480d14fd26256711e684a749e4c753ec80c7f7d6120320206afe5",
+      "bytes": 2349
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/experiment_registry.json": {
+      "status": "match",
+      "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+      "bytes": 10440
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/indicator_matrix.json": {
+      "status": "match",
+      "actual": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+      "expected": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+      "bytes": 25253
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/limit_policy_sensitivity.csv": {
+      "status": "match",
+      "actual": "32b065e1cc3d2b69e73288a0ec30040c8609e77ceb292ebe1f6a7e2b7436fc6b",
+      "expected": "32b065e1cc3d2b69e73288a0ec30040c8609e77ceb292ebe1f6a7e2b7436fc6b",
+      "bytes": 116155
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/manifest_sha256.json": {
+      "status": "match",
+      "actual": "abfb7c7fa1c77b959cb66e0f34b2b5366e01bf319253b29035db7be7f60ccb4e",
+      "expected": "abfb7c7fa1c77b959cb66e0f34b2b5366e01bf319253b29035db7be7f60ccb4e",
+      "bytes": 5186
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/min_commission_sensitivity.csv": {
+      "status": "match",
+      "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+      "bytes": 410
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/multiple_testing_summary.csv": {
+      "status": "match",
+      "actual": "23e61d9758a76512230866098c807fcfeb190249bf6d72353f3f9651828f51ab",
+      "expected": "23e61d9758a76512230866098c807fcfeb190249bf6d72353f3f9651828f51ab",
+      "bytes": 9452
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/real_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+      "expected": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+      "bytes": 40614
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/rules_registry.json": {
+      "status": "match",
+      "actual": "492ad405062af957176a35f01fdda45aee59516375b572570b15c6e071a40893",
+      "expected": "492ad405062af957176a35f01fdda45aee59516375b572570b15c6e071a40893",
+      "bytes": 13128
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/run_meta.json": {
+      "status": "match",
+      "actual": "f7c43bc703820bd11dc23356bcff48c420a5ccc08dbd19d2565801b9fba4930c",
+      "expected": "f7c43bc703820bd11dc23356bcff48c420a5ccc08dbd19d2565801b9fba4930c",
+      "bytes": 37290
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/signal_counts.csv": {
+      "status": "match",
+      "actual": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+      "expected": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+      "bytes": 1425
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/strata_summary.csv": {
+      "status": "match",
+      "actual": "428cc95dea043f03c453bc9948e69f2be96a6b8cf8af6050533f16eb27efa0fb",
+      "expected": "428cc95dea043f03c453bc9948e69f2be96a6b8cf8af6050533f16eb27efa0fb",
+      "bytes": 112675
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/strategy_matrix.json": {
+      "status": "match",
+      "actual": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+      "expected": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+      "bytes": 10641
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/summary_by_strategy_scope_window_cost_regime.csv": {
+      "status": "match",
+      "actual": "e041383d3cc103febd82fa69b9fc84ecd4e8655407189e641b5c04fe84fc2b1c",
+      "expected": "e041383d3cc103febd82fa69b9fc84ecd4e8655407189e641b5c04fe84fc2b1c",
+      "bytes": 10593586
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/trade_cost_breakdown_xg3.csv": {
+      "status": "match",
+      "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+      "bytes": 57466
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/walk_forward_folds.csv": {
+      "status": "match",
+      "actual": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+      "expected": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+      "bytes": 4170
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/walk_forward_status.json": {
+      "status": "match",
+      "actual": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+      "expected": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+      "bytes": 125
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/walk_forward_summary.csv": {
+      "status": "match",
+      "actual": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+      "expected": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+      "bytes": 185441
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/xg3_capital_scenarios.csv": {
+      "status": "match",
+      "actual": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+      "expected": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+      "bytes": 14194
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/xg3_checks.json": {
+      "status": "match",
+      "actual": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+      "expected": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+      "bytes": 879
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/xg3_fixed_sample.csv": {
+      "status": "match",
+      "actual": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+      "expected": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+      "bytes": 26651
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/xg4_subtrigger_diagnostics.csv": {
+      "status": "match",
+      "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+      "bytes": 3893
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/xg4_subtrigger_diagnostics.json": {
+      "status": "match",
+      "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+      "bytes": 17530
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/build_configs_r6.py": {
+      "status": "match",
+      "actual": "35e15ff5fe161227dfdf451b1a095f3d5e8379b70287e2635cda77620d76daf1",
+      "expected": "35e15ff5fe161227dfdf451b1a095f3d5e8379b70287e2635cda77620d76daf1",
+      "bytes": 2944
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/build_report_r6.py": {
+      "status": "match",
+      "actual": "1f9f70934076b35ba3332ba041fc7a12dd851035b07a65b771acfd582d9d1b13",
+      "expected": "1f9f70934076b35ba3332ba041fc7a12dd851035b07a65b771acfd582d9d1b13",
+      "bytes": 28137
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/check_zero_refs_r6.py": {
+      "status": "match",
+      "actual": "72ce4e45e8e7a5063536798f45051e3c231da9b11299db41b61acf4fc3f8b0d0",
+      "expected": "72ce4e45e8e7a5063536798f45051e3c231da9b11299db41b61acf4fc3f8b0d0",
+      "bytes": 2734
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/compare_r5_r6.py": {
+      "status": "match",
+      "actual": "6b554d283c71a44d5574487fe8a424e2112da56c248902b492258a1f4aab421e",
+      "expected": "6b554d283c71a44d5574487fe8a424e2112da56c248902b492258a1f4aab421e",
+      "bytes": 8107
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/finalize_evidence_r6.py": {
+      "status": "match",
+      "actual": "3a5c289a33de920d94a1820659673da69033bc3e37168102811c771a9f263ff3",
+      "expected": "3a5c289a33de920d94a1820659673da69033bc3e37168102811c771a9f263ff3",
+      "bytes": 8582
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/r6_preflight.py": {
+      "status": "match",
+      "actual": "b1f6b6c4c0c3da783d27c3d1c21307cbf545765d5cc2fd6b405293a73302e5b1",
+      "expected": "b1f6b6c4c0c3da783d27c3d1c21307cbf545765d5cc2fd6b405293a73302e5b1",
+      "bytes": 9929
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/run_real_cli_r6.py": {
+      "status": "match",
+      "actual": "261e897380b6d50c32558cb8c85398d30456667a1a30a6b2f8d55ca62239c697",
+      "expected": "261e897380b6d50c32558cb8c85398d30456667a1a30a6b2f8d55ca62239c697",
+      "bytes": 3821
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/run_tests_r6.py": {
+      "status": "match",
+      "actual": "f65c79f208dc87927593c26eb10ff7477f2ea4ab36206e4e13fed144c81b73e2",
+      "expected": "f65c79f208dc87927593c26eb10ff7477f2ea4ab36206e4e13fed144c81b73e2",
+      "bytes": 3883
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_error_contracts_r6.py": {
+      "status": "match",
+      "actual": "3a4be95ce8638c1360d96cab251aba0b4a276b9f57cbd99f94e28ef7b4507d94",
+      "expected": "3a4be95ce8638c1360d96cab251aba0b4a276b9f57cbd99f94e28ef7b4507d94",
+      "bytes": 5844
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_probes_r6.py": {
+      "status": "match",
+      "actual": "8cc0e4ad2ab50eaca3378dcc969b41c78d621f35b43345fd504ee2b161ba9245",
+      "expected": "8cc0e4ad2ab50eaca3378dcc969b41c78d621f35b43345fd504ee2b161ba9245",
+      "bytes": 9258
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/verify_truncation_r6.py": {
+      "status": "match",
+      "actual": "5b6f840d81c09a09dc36cca2ac5a9b458e42bebc09c8dd9c7532defbb99a2c9d",
+      "expected": "5b6f840d81c09a09dc36cca2ac5a9b458e42bebc09c8dd9c7532defbb99a2c9d",
+      "bytes": 13155
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/scripts/workspace_postcheck_r6.py": {
+      "status": "match",
+      "actual": "04f722940adf8e0c9bb6ef1434ab6b4fafc2be371ab35858940e1022fd76d57d",
+      "expected": "04f722940adf8e0c9bb6ef1434ab6b4fafc2be371ab35858940e1022fd76d57d",
+      "bytes": 4577
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/tdx-screener-indicator-system-v2.5.0-R6-治理与验收报告.md": {
+      "status": "match",
+      "actual": "e880ff1f813b54c72e4a0352baf084a6a110f981b7748b8d7f7208c26bbe93c9",
+      "expected": "e880ff1f813b54c72e4a0352baf084a6a110f981b7748b8d7f7208c26bbe93c9",
+      "bytes": 25455
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_causal_truncation.log": {
+      "status": "match",
+      "actual": "6714a8e81a0df141cb3dd194c28db17aa710109754bd23dedb8a26876e0bdc16",
+      "expected": "6714a8e81a0df141cb3dd194c28db17aa710109754bd23dedb8a26876e0bdc16",
+      "bytes": 807
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_cli.log": {
+      "status": "match",
+      "actual": "d9c657acb255b4b6debaa74d0eba3958c1394ea5bc3d20b619fd2f8a7ce75dee",
+      "expected": "d9c657acb255b4b6debaa74d0eba3958c1394ea5bc3d20b619fd2f8a7ce75dee",
+      "bytes": 369
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_indicators.log": {
+      "status": "match",
+      "actual": "a3e177bf5914bf5823008e342dcbeb971a12c27e773c163e4e3207230d9771ab",
+      "expected": "a3e177bf5914bf5823008e342dcbeb971a12c27e773c163e4e3207230d9771ab",
+      "bytes": 242
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r1_portfolio.log": {
+      "status": "match",
+      "actual": "9499a7933c3e50005352d2515d83b030ed8051e952ab45e6b20d0c79582a18f8",
+      "expected": "9499a7933c3e50005352d2515d83b030ed8051e952ab45e6b20d0c79582a18f8",
+      "bytes": 2084
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r3_cli.log": {
+      "status": "match",
+      "actual": "c6ab90f61a59a13ae9dd545fa57de182279fefd067bfe45d46ffb8368d88bcff",
+      "expected": "c6ab90f61a59a13ae9dd545fa57de182279fefd067bfe45d46ffb8368d88bcff",
+      "bytes": 410
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r3_fixes.log": {
+      "status": "match",
+      "actual": "474c06684b697b08bd34c9cda97679364eb09ee567c97376a1ef2e405460310a",
+      "expected": "474c06684b697b08bd34c9cda97679364eb09ee567c97376a1ef2e405460310a",
+      "bytes": 3173
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r5_fixes.log": {
+      "status": "match",
+      "actual": "87ba9b5e9309a2e01212eed1843b671c3830696a156e5fccfefa4d10ba4b2f19",
+      "expected": "87ba9b5e9309a2e01212eed1843b671c3830696a156e5fccfefa4d10ba4b2f19",
+      "bytes": 2526
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_backtest__test_r6_fixes.log": {
+      "status": "match",
+      "actual": "c147a85219436e1db01872ffc315dcfabb59e1ea7faa8823e65d551e59d36aa0",
+      "expected": "c147a85219436e1db01872ffc315dcfabb59e1ea7faa8823e65d551e59d36aa0",
+      "bytes": 3038
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_factors.log": {
+      "status": "match",
+      "actual": "2b2ea473d8dd4b039ef343187d27f935503bf38f9cac536f8f9fbf0c13bc1b50",
+      "expected": "2b2ea473d8dd4b039ef343187d27f935503bf38f9cac536f8f9fbf0c13bc1b50",
+      "bytes": 655
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_r1_factors_pit.log": {
+      "status": "match",
+      "actual": "a9af724e008de024304845a5c657d572a8a643fe4a24d98bf2912c31a3584f03",
+      "expected": "a9af724e008de024304845a5c657d572a8a643fe4a24d98bf2912c31a3584f03",
+      "bytes": 397
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly__test_risk.log": {
+      "status": "match",
+      "actual": "fa6376bdf50ba4ff825528f4c9080549d09ab515ea1a4b870c050eab0f6abf90",
+      "expected": "fa6376bdf50ba4ff825528f4c9080549d09ab515ea1a4b870c050eab0f6abf90",
+      "bytes": 507
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen__test_r1_fixes.log": {
+      "status": "match",
+      "actual": "b216efd282c255a0d3a3f1a97da3297742661c166b60f42d585dfd79ad3be454",
+      "expected": "b216efd282c255a0d3a3f1a97da3297742661c166b60f42d585dfd79ad3be454",
+      "bytes": 617
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen__test_weekly_pool.log": {
+      "status": "match",
+      "actual": "083c005081d32c39b64391e66a48e07e9e14324051ba30e2826bb8631d9c6182",
+      "expected": "083c005081d32c39b64391e66a48e07e9e14324051ba30e2826bb8631d9c6182",
+      "bytes": 2337
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_backtest_truthfulness.log": {
+      "status": "match",
+      "actual": "1f7aec2fca5f05f5a2d1c28084831b3624cbef066a56f9dbdea5e111bc3dcb0f",
+      "expected": "1f7aec2fca5f05f5a2d1c28084831b3624cbef066a56f9dbdea5e111bc3dcb0f",
+      "bytes": 1236
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_r1_fixes.log": {
+      "status": "match",
+      "actual": "d1b851033c7b950ccba9ad0c9ddd10055f616025f2e8eba9b165e1452e0402b3",
+      "expected": "d1b851033c7b950ccba9ad0c9ddd10055f616025f2e8eba9b165e1452e0402b3",
+      "bytes": 799
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/research_weekly_screen_mainboard__test_strategy.log": {
+      "status": "match",
+      "actual": "e007f5a3c49f5b2d8afcf4ed86ba6d2fa63ac4060b338c0155859d299f5166a0",
+      "expected": "e007f5a3c49f5b2d8afcf4ed86ba6d2fa63ac4060b338c0155859d299f5166a0",
+      "bytes": 3333
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_external_entries.log": {
+      "status": "match",
+      "actual": "1e1999598172b7201274e15878e1503d36e0fd31a92f217e68e08a936d04095f",
+      "expected": "1e1999598172b7201274e15878e1503d36e0fd31a92f217e68e08a936d04095f",
+      "bytes": 651
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_q4_limit_streaks.log": {
+      "status": "match",
+      "actual": "2afc6c81df0f65cb4888c20bfe4b42c507679487574d5a1a16bb8c679d36bdf3",
+      "expected": "2afc6c81df0f65cb4888c20bfe4b42c507679487574d5a1a16bb8c679d36bdf3",
+      "bytes": 262
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_v22.log": {
+      "status": "match",
+      "actual": "be22bbbb50e4196471cba6eee0b07df9fa59f2b8c0a4b1ccd8b6a3e630496ff7",
+      "expected": "be22bbbb50e4196471cba6eee0b07df9fa59f2b8c0a4b1ccd8b6a3e630496ff7",
+      "bytes": 556
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_v23.log": {
+      "status": "match",
+      "actual": "d20f612d6568ae2531813432dcef44ccb0f91f242d1dc00279f1f9bcb0481f24",
+      "expected": "d20f612d6568ae2531813432dcef44ccb0f91f242d1dc00279f1f9bcb0481f24",
+      "bytes": 1015
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_backtest_watch_pool.log": {
+      "status": "match",
+      "actual": "83c35835bd82e1cdf282c2ea0e9355d72d59f36bf163e2c21c811f93cb4e66c4",
+      "expected": "83c35835bd82e1cdf282c2ea0e9355d72d59f36bf163e2c21c811f93cb4e66c4",
+      "bytes": 755
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_r1_tdx_engine.log": {
+      "status": "match",
+      "actual": "54548f51862e8550bc27f0fa4c9eecca3d294f77c4af4b8734b70d3b5feaf01c",
+      "expected": "54548f51862e8550bc27f0fa4c9eecca3d294f77c4af4b8734b70d3b5feaf01c",
+      "bytes": 844
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_logs_r6/scripts__test_tdx_engine.log": {
+      "status": "match",
+      "actual": "168d9eb901703d753dc06a299037836eb1e8b702a6546c5cc9a4e0d35bef79f3",
+      "expected": "168d9eb901703d753dc06a299037836eb1e8b702a6546c5cc9a4e0d35bef79f3",
+      "bytes": 2092
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/test_summary_r6.json": {
+      "status": "match",
+      "actual": "e49d31dadc3a33cb142dbad364b0e5ba4b9a8dfb8286b785417c56f1e33ebddd",
+      "expected": "e49d31dadc3a33cb142dbad364b0e5ba4b9a8dfb8286b785417c56f1e33ebddd",
+      "bytes": 14754
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/truncation_check_r6.json": {
+      "status": "match",
+      "actual": "0eb88d777140d2356460ea7b7c3c666acef5bd0fea64f4263d4b9f3037f07526",
+      "expected": "0eb88d777140d2356460ea7b7c3c666acef5bd0fea64f4263d4b9f3037f07526",
+      "bytes": 1718
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/workspace_postcheck_r6.json": {
+      "status": "match",
+      "actual": "59eee251625bfee6a405cf623d7be2b8bf32921ae9424048a7f7f35f95fc9f7d",
+      "expected": "59eee251625bfee6a405cf623d7be2b8bf32921ae9424048a7f7f35f95fc9f7d",
+      "bytes": 6041
+    },
+    "docs/2026-12-28-v2.5.0-R6-acceptance/zero_reference_check_r6.json": {
+      "status": "match",
+      "actual": "3d1bf0cc656a1330a019e1e304403437f5a870269191cb42b3c66928546eeda4",
+      "expected": "3d1bf0cc656a1330a019e1e304403437f5a870269191cb42b3c66928546eeda4",
+      "bytes": 991
+    },
+    "docs/通达信选股与指标-v2.5.0-R7-开发任务书.md": {
+      "status": "match",
+      "actual": "1fe1282ff24d202791bbee1a8195ff1cf9f9a0dac63d43d8cac7c0184af36f02",
+      "expected": "1fe1282ff24d202791bbee1a8195ff1cf9f9a0dac63d43d8cac7c0184af36f02",
+      "bytes": 16754
+    },
+    "research/backtest/README.md": {
+      "status": "match",
+      "actual": "96dd503622b8e97af21917a9341c292bed499dabe322a2bbdceec35e0cc43fca",
+      "expected": "96dd503622b8e97af21917a9341c292bed499dabe322a2bbdceec35e0cc43fca",
+      "bytes": 4566
+    },
+    "research/backtest/__init__.py": {
+      "status": "match",
+      "actual": "7153e879f22fdf83b8d0dec8b68eab57cd2e1cb47e4f658a7d48ad2dede42920",
+      "expected": "7153e879f22fdf83b8d0dec8b68eab57cd2e1cb47e4f658a7d48ad2dede42920",
+      "bytes": 277
+    },
+    "research/backtest/config.py": {
+      "status": "match",
+      "actual": "bf4f645afe82266ced68a656e4b20128552dc87672c143b3871461e0ae66d722",
+      "expected": "bf4f645afe82266ced68a656e4b20128552dc87672c143b3871461e0ae66d722",
+      "bytes": 13128
+    },
+    "research/backtest/data.py": {
+      "status": "match",
+      "actual": "2050c541441fdd69d21b1a8d37a1672de1650dab130b59ff58c30a7b1b71540a",
+      "expected": "2050c541441fdd69d21b1a8d37a1672de1650dab130b59ff58c30a7b1b71540a",
+      "bytes": 26228
+    },
+    "research/backtest/diagnostics.py": {
+      "status": "match",
+      "actual": "4b7dc312c4be1512edd0e1ad173de37678a8bb8bd5cd6bbef53a93cfa8be793e",
+      "expected": "4b7dc312c4be1512edd0e1ad173de37678a8bb8bd5cd6bbef53a93cfa8be793e",
+      "bytes": 44961
+    },
+    "research/backtest/fixtures/public_sources/csdc_2022_transfer.md": {
+      "status": "match",
+      "actual": "46ee16e1204087c6a3f71370617a55f280f872c6be34891e50b26564bdf96711",
+      "expected": "46ee16e1204087c6a3f71370617a55f280f872c6be34891e50b26564bdf96711",
+      "bytes": 8234
+    },
+    "research/backtest/fixtures/public_sources/csrc_sh_2026.md": {
+      "status": "match",
+      "actual": "3382feda8d45abf0aafab528f3233e8ab4f8ef4190165d5ea6a9b4f36de9c894",
+      "expected": "3382feda8d45abf0aafab528f3233e8ab4f8ef4190165d5ea6a9b4f36de9c894",
+      "bytes": 5324
+    },
+    "research/backtest/fixtures/public_sources/mof_2023_stamp.md": {
+      "status": "match",
+      "actual": "bb46e345fa5eda26e0ee81f829c11d2c346b68ad7b2c24a82b141e8dc58d77c1",
+      "expected": "bb46e345fa5eda26e0ee81f829c11d2c346b68ad7b2c24a82b141e8dc58d77c1",
+      "bytes": 3055
+    },
+    "research/backtest/fixtures/public_sources/raw_c_20260424_10816474.shtml.md": {
+      "status": "match",
+      "actual": "d3b5d4edf15501bc033c507ffc0487b5280624a95bbd01b6e105990403813eb5",
+      "expected": "d3b5d4edf15501bc033c507ffc0487b5280624a95bbd01b6e105990403813eb5",
+      "bytes": 10208
+    },
+    "research/backtest/fixtures/public_sources/raw_c_20260424_10816482.shtml.md": {
+      "status": "match",
+      "actual": "d13f0a5f1b66ff04b1ba978c8b6bfe406d1e11173de400396d1d9dae582eb18a",
+      "expected": "d13f0a5f1b66ff04b1ba978c8b6bfe406d1e11173de400396d1d9dae582eb18a",
+      "bytes": 11930
+    },
+    "research/backtest/fixtures/public_sources/raw_c_20260424_10816492.shtml.md": {
+      "status": "match",
+      "actual": "65101804e812d4bd3b364ac3c305860b82a308195fe42c9597655eff248d1226",
+      "expected": "65101804e812d4bd3b364ac3c305860b82a308195fe42c9597655eff248d1226",
+      "bytes": 11921
+    },
+    "research/backtest/fixtures/public_sources/sina_2015_transfer.md": {
+      "status": "match",
+      "actual": "d459bd671544edb9791299d5722ea2d1b91b33ae9995acdab85ea55d44a50bd0",
+      "expected": "d459bd671544edb9791299d5722ea2d1b91b33ae9995acdab85ea55d44a50bd0",
+      "bytes": 7297
+    },
+    "research/backtest/fixtures/public_sources/sta_2023_stamp.md": {
+      "status": "match",
+      "actual": "6c4efdcf7a869d5a154d3bb0da1ab6d217c7f18ca1220c5ef6a5342d8b3379ff",
+      "expected": "6c4efdcf7a869d5a154d3bb0da1ab6d217c7f18ca1220c5ef6a5342d8b3379ff",
+      "bytes": 4349
+    },
+    "research/backtest/fixtures/public_sources/szse_2015_fee.md": {
+      "status": "match",
+      "actual": "67752c25e3b6d1596f141d1c0de3a5ec5aac804e4131a08c20e7785736fccc47",
+      "expected": "67752c25e3b6d1596f141d1c0de3a5ec5aac804e4131a08c20e7785736fccc47",
+      "bytes": 7295
+    },
+    "research/backtest/fixtures/public_sources/szse_consult_2025.md": {
+      "status": "match",
+      "actual": "98fcdc9058cf1cb6c0d66069aa7a223a972c332c38a35d2d5fec5df631964fc6",
+      "expected": "98fcdc9058cf1cb6c0d66069aa7a223a972c332c38a35d2d5fec5df631964fc6",
+      "bytes": 7070
+    },
+    "research/backtest/fixtures/public_sources/szse_exrights_investor.md": {
+      "status": "match",
+      "actual": "6ab798ad0c037f0066aea09e690d4f932b4ed52b3d65e389ac00bc0e1ef16ba0",
+      "expected": "6ab798ad0c037f0066aea09e690d4f932b4ed52b3d65e389ac00bc0e1ef16ba0",
+      "bytes": 4711
+    },
+    "research/backtest/fixtures/public_sources/szse_guide_2026.md": {
+      "status": "match",
+      "actual": "ef745f17f232629972fb1f02b4ccea23ee39263735f6c69966164331fe7e1fa2",
+      "expected": "ef745f17f232629972fb1f02b4ccea23ee39263735f6c69966164331fe7e1fa2",
+      "bytes": 8061
+    },
+    "research/backtest/fixtures/public_sources/szse_news_2025.md": {
+      "status": "match",
+      "actual": "553920812f42277b84237ae1e077a0bd2f43eb02738359b130bbab9bc083d6d6",
+      "expected": "553920812f42277b84237ae1e077a0bd2f43eb02738359b130bbab9bc083d6d6",
+      "bytes": 8280
+    },
+    "research/backtest/fixtures/public_sources/szse_rule_2026_notice.md": {
+      "status": "match",
+      "actual": "1ef9600e5d82a71dc4615d646570dc514dd78b28409d7408ea8307fac65b6e64",
+      "expected": "1ef9600e5d82a71dc4615d646570dc514dd78b28409d7408ea8307fac65b6e64",
+      "bytes": 7167
+    },
+    "research/backtest/indicators.py": {
+      "status": "match",
+      "actual": "fd0c4f4b0e910dedaafe6d564f6b455a1771dc610ddbb1a0c42941fcf3d1c82a",
+      "expected": "fd0c4f4b0e910dedaafe6d564f6b455a1771dc610ddbb1a0c42941fcf3d1c82a",
+      "bytes": 27525
+    },
+    "research/backtest/metrics.py": {
+      "status": "match",
+      "actual": "324dd9070f241be9848deb2425f76d6e7ee3ce90cbeb18d2159b531aeded7075",
+      "expected": "324dd9070f241be9848deb2425f76d6e7ee3ce90cbeb18d2159b531aeded7075",
+      "bytes": 57275
+    },
+    "research/backtest/portfolio.py": {
+      "status": "match",
+      "actual": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+      "expected": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+      "bytes": 40033
+    },
+    "research/backtest/rules.py": {
+      "status": "match",
+      "actual": "1565033bd1a14210f84b4890a2e11a7b88127fe8835de93815844df768eec641",
+      "expected": "1565033bd1a14210f84b4890a2e11a7b88127fe8835de93815844df768eec641",
+      "bytes": 20520
+    },
+    "research/backtest/runner.py": {
+      "status": "match",
+      "actual": "79aea0f3ed5d91eaeeef892dcd292f6e8db34daebeb15f2f510957b9d35558f6",
+      "expected": "79aea0f3ed5d91eaeeef892dcd292f6e8db34daebeb15f2f510957b9d35558f6",
+      "bytes": 28671
+    },
+    "research/backtest/signals.py": {
+      "status": "match",
+      "actual": "858d300ce132dc0eb21b15e9c69b4a201fc6bcf34380b139acf3b67af4dc1175",
+      "expected": "858d300ce132dc0eb21b15e9c69b4a201fc6bcf34380b139acf3b67af4dc1175",
+      "bytes": 17518
+    },
+    "research/backtest/strategy_matrix.py": {
+      "status": "match",
+      "actual": "12b7fe3a2d0c1973b2676135492039493055101aff166391ea35c565b1277fb4",
+      "expected": "12b7fe3a2d0c1973b2676135492039493055101aff166391ea35c565b1277fb4",
+      "bytes": 22565
+    },
+    "research/backtest/test_r1_causal_truncation.py": {
+      "status": "match",
+      "actual": "16676e67ad80380838e9d5302fea8ddd5be738282033ccac4e35fd4c114096bd",
+      "expected": "16676e67ad80380838e9d5302fea8ddd5be738282033ccac4e35fd4c114096bd",
+      "bytes": 6500
+    },
+    "research/backtest/test_r1_cli.py": {
+      "status": "match",
+      "actual": "95c3012d4676b747e6f82b2ef7aa56c5f496d9b8ccb3942f3002a35976c82929",
+      "expected": "95c3012d4676b747e6f82b2ef7aa56c5f496d9b8ccb3942f3002a35976c82929",
+      "bytes": 10860
+    },
+    "research/backtest/test_r1_indicators.py": {
+      "status": "match",
+      "actual": "1a440204e0f495cd9a443fca2582f64eb1677370e997aee0025a6f8d2859ec01",
+      "expected": "1a440204e0f495cd9a443fca2582f64eb1677370e997aee0025a6f8d2859ec01",
+      "bytes": 1537
+    },
+    "research/backtest/test_r1_portfolio.py": {
+      "status": "match",
+      "actual": "3fd44b89d75d7874b75220fb96525efd6f6a5966fb7b0f9c55306542078ecd27",
+      "expected": "3fd44b89d75d7874b75220fb96525efd6f6a5966fb7b0f9c55306542078ecd27",
+      "bytes": 15383
+    },
+    "research/backtest/test_r3_cli.py": {
+      "status": "match",
+      "actual": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+      "expected": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+      "bytes": 5463
+    },
+    "research/backtest/test_r3_fixes.py": {
+      "status": "match",
+      "actual": "ce01f5abf6f064d67546e1622e8f3474972a61456c6010409aa0e433d47b0f0a",
+      "expected": "ce01f5abf6f064d67546e1622e8f3474972a61456c6010409aa0e433d47b0f0a",
+      "bytes": 40764
+    },
+    "research/backtest/test_r5_fixes.py": {
+      "status": "match",
+      "actual": "e6a0395af8dcb4a05d4802d044e617207e68d45d870c1741ed89ce31e61f7861",
+      "expected": "e6a0395af8dcb4a05d4802d044e617207e68d45d870c1741ed89ce31e61f7861",
+      "bytes": 47055
+    },
+    "research/backtest/test_r6_fixes.py": {
+      "status": "match",
+      "actual": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+      "expected": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+      "bytes": 39290
+    },
+    "research/backtest/walkforward.py": {
+      "status": "match",
+      "actual": "7d6faeb94d97aa3f6d1d87e11e24c98616ce6e8629e30c1116a64061cf721ba6",
+      "expected": "7d6faeb94d97aa3f6d1d87e11e24c98616ce6e8629e30c1116a64061cf721ba6",
+      "bytes": 19136
+    },
+    "research/weekly/2026-12-24-TDX-Helium-P0-整改报告.md": {
+      "status": "match",
+      "actual": "7d63f38fe1422ec7ebb63ba4156c7978bd1b7661e1684d7688e2fc099541f331",
+      "expected": "7d63f38fe1422ec7ebb63ba4156c7978bd1b7661e1684d7688e2fc099541f331",
+      "bytes": 19127
+    },
+    "research/weekly/2026-12-24-TDX-Helium-P0-时点复权与公式引擎整改任务书.md": {
+      "status": "match",
+      "actual": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d",
+      "expected": "4a5848c181027867b01fc4e29e31a1d7b8b8637d975e4fa903ad57b9cb888b9d",
+      "bytes": 2675
+    },
+    "research/weekly/2026-12-24-主板选股回测真实性与周池任务书.md": {
+      "status": "match",
+      "actual": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749",
+      "expected": "f6d0452051e56f00ff53aacc13a173cdd5031154a352c58041ffab2a1a147749",
+      "bytes": 2885
+    },
+    "research/weekly/2026-12-24-主板选股回测真实性与周池核验报告.md": {
+      "status": "match",
+      "actual": "415472f14dbc3cf5bf3abe2521f902d465793ebd66f0d8bd0814ecc1d60f0b1f",
+      "expected": "415472f14dbc3cf5bf3abe2521f902d465793ebd66f0d8bd0814ecc1d60f0b1f",
+      "bytes": 24639
+    },
+    "research/weekly/2026-12-24-对照数据/summary_tables.md": {
+      "status": "match",
+      "actual": "564b489daf80101fbf0383f880f6b8b153f074473c29d6bc4f5ef63fdfee8ad6",
+      "expected": "564b489daf80101fbf0383f880f6b8b153f074473c29d6bc4f5ef63fdfee8ad6",
+      "bytes": 10250
+    },
+    "research/weekly/2026-12-24-独立现状审查.md": {
+      "status": "match",
+      "actual": "437365bf7f8b1b3c400bf7080b3a2a6fbe2c510acd02e8cc6702ea5c6c9bc21d",
+      "expected": "437365bf7f8b1b3c400bf7080b3a2a6fbe2c510acd02e8cc6702ea5c6c9bc21d",
+      "bytes": 13924
+    },
+    "research/weekly/README.md": {
+      "status": "match",
+      "actual": "5fd0fa212a9fe050dd9644f8d5b7bb8b71a0d0c73da92ac9fb21cc6a921a8823",
+      "expected": "5fd0fa212a9fe050dd9644f8d5b7bb8b71a0d0c73da92ac9fb21cc6a921a8823",
+      "bytes": 6319
+    },
+    "research/weekly/adjustment.py": {
+      "status": "match",
+      "actual": "06335d2f2a6eede6b234803942c7e2418aaac0c62c52176a823bcb71d7d1f062",
+      "expected": "06335d2f2a6eede6b234803942c7e2418aaac0c62c52176a823bcb71d7d1f062",
+      "bytes": 4500
+    },
+    "research/weekly/entry.py": {
+      "status": "match",
+      "actual": "9dd5df81d2190faa28b45bf6a67490dc362092b4f5d80003b7214a931268250b",
+      "expected": "9dd5df81d2190faa28b45bf6a67490dc362092b4f5d80003b7214a931268250b",
+      "bytes": 3082
+    },
+    "research/weekly/factors.py": {
+      "status": "match",
+      "actual": "335ef82f15aad01a9060def01f80de4dc322e6d52b49fb5c32030794188c57d2",
+      "expected": "335ef82f15aad01a9060def01f80de4dc322e6d52b49fb5c32030794188c57d2",
+      "bytes": 11929
+    },
+    "research/weekly/live.py": {
+      "status": "match",
+      "actual": "8ac2c2843f0d065cbfd485c1b5a84a4888f643e1d527344f792a8bc72c634e7b",
+      "expected": "8ac2c2843f0d065cbfd485c1b5a84a4888f643e1d527344f792a8bc72c634e7b",
+      "bytes": 1344
+    },
+    "research/weekly/market_calendar.py": {
+      "status": "match",
+      "actual": "ce72a8568b94ca3e8d75c452f476b9aec914fb5393ae642e0f70af451e7199fb",
+      "expected": "ce72a8568b94ca3e8d75c452f476b9aec914fb5393ae642e0f70af451e7199fb",
+      "bytes": 2342
+    },
+    "research/weekly/pit.py": {
+      "status": "match",
+      "actual": "245a6fa922f511bbeca86982468343f0815c6a4b81836e391c717bd261213b76",
+      "expected": "245a6fa922f511bbeca86982468343f0815c6a4b81836e391c717bd261213b76",
+      "bytes": 10814
+    },
+    "research/weekly/pool.py": {
+      "status": "match",
+      "actual": "8103afe37d3cb2a1d47d3f1c715ce49963baa2b1045c86bad6be860f03c3855f",
+      "expected": "8103afe37d3cb2a1d47d3f1c715ce49963baa2b1045c86bad6be860f03c3855f",
+      "bytes": 1781
+    },
+    "research/weekly/regime/README.md": {
+      "status": "match",
+      "actual": "84e1b90629ec4a6c53c7aac3579e583e1336adad9006ac277365028eb58b1e56",
+      "expected": "84e1b90629ec4a6c53c7aac3579e583e1336adad9006ac277365028eb58b1e56",
+      "bytes": 3530
+    },
+    "research/weekly/regime/regime.py": {
+      "status": "match",
+      "actual": "97b54e8bc41194d00f4bb6ecfcded4c2249239a07e480d22c7acd0d08a2f0b75",
+      "expected": "97b54e8bc41194d00f4bb6ecfcded4c2249239a07e480d22c7acd0d08a2f0b75",
+      "bytes": 3758
+    },
+    "research/weekly/risk_filter.py": {
+      "status": "match",
+      "actual": "a8188b91c57d71ea871410bfd9a38381818d31645446f81fe9eada1eb7dc8b80",
+      "expected": "a8188b91c57d71ea871410bfd9a38381818d31645446f81fe9eada1eb7dc8b80",
+      "bytes": 8185
+    },
+    "research/weekly/screen/README.md": {
+      "status": "match",
+      "actual": "ce1f12f8afbc811301c4e6a66d6db426aa3c2b791c42061704b021ab91c29cf3",
+      "expected": "ce1f12f8afbc811301c4e6a66d6db426aa3c2b791c42061704b021ab91c29cf3",
+      "bytes": 8909
+    },
+    "research/weekly/screen/mainboard/README.md": {
+      "status": "match",
+      "actual": "a7b0a1024324b9a47d2d1afe12479cfc6828548b8074b2e33d650c94933f714a",
+      "expected": "a7b0a1024324b9a47d2d1afe12479cfc6828548b8074b2e33d650c94933f714a",
+      "bytes": 7527
+    },
+    "research/weekly/screen/mainboard/atlas.py": {
+      "status": "match",
+      "actual": "0c833e48efa9ab4a6a28489104025190b6dfc4ffca8f764f0f44aa93faeffbf2",
+      "expected": "0c833e48efa9ab4a6a28489104025190b6dfc4ffca8f764f0f44aa93faeffbf2",
+      "bytes": 29245
+    },
+    "research/weekly/screen/mainboard/backtest_truthfulness.py": {
+      "status": "match",
+      "actual": "1a6c1bcf58d5247da5f7fc5dd516d3f84b70b46e747aca046719cf436ed5776c",
+      "expected": "1a6c1bcf58d5247da5f7fc5dd516d3f84b70b46e747aca046719cf436ed5776c",
+      "bytes": 33504
+    },
+    "research/weekly/screen/mainboard/bars.py": {
+      "status": "match",
+      "actual": "0ddb1affee742b14639bddf47faa3f6b9a98f9780573d79b93829debbbe6ec07",
+      "expected": "0ddb1affee742b14639bddf47faa3f6b9a98f9780573d79b93829debbbe6ec07",
+      "bytes": 3672
+    },
+    "research/weekly/screen/mainboard/simulate.py": {
+      "status": "match",
+      "actual": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+      "expected": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+      "bytes": 13695
+    },
+    "research/weekly/screen/mainboard/strategy.py": {
+      "status": "match",
+      "actual": "aef22265b84646f0a8888f063f6f025637760e9b7b30d4de8731a4eb032f261f",
+      "expected": "aef22265b84646f0a8888f063f6f025637760e9b7b30d4de8731a4eb032f261f",
+      "bytes": 13414
+    },
+    "research/weekly/screen/mainboard/test_backtest_truthfulness.py": {
+      "status": "match",
+      "actual": "9c8f1b970500ea54d76326ada0a2c8bc663d10c543d776b2773a4f277ebd5ddf",
+      "expected": "9c8f1b970500ea54d76326ada0a2c8bc663d10c543d776b2773a4f277ebd5ddf",
+      "bytes": 6528
+    },
+    "research/weekly/screen/mainboard/test_r1_fixes.py": {
+      "status": "match",
+      "actual": "47c14a5d8a4862336c43c6424ef9156995bf5aab4e523503841ae0cc207d0a0d",
+      "expected": "47c14a5d8a4862336c43c6424ef9156995bf5aab4e523503841ae0cc207d0a0d",
+      "bytes": 6690
+    },
+    "research/weekly/screen/mainboard/test_strategy.py": {
+      "status": "match",
+      "actual": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+      "expected": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+      "bytes": 27624
+    },
+    "research/weekly/screen/mainboard/waves.py": {
+      "status": "match",
+      "actual": "58691a71bfbee22a72e875fc60cbbbe5014519db199bfb08c70c55856a032129",
+      "expected": "58691a71bfbee22a72e875fc60cbbbe5014519db199bfb08c70c55856a032129",
+      "bytes": 6668
+    },
+    "research/weekly/screen/test_r1_fixes.py": {
+      "status": "match",
+      "actual": "e6d1b47fb4bbbdf4db5e5a1ddc1f87bd9c9590bdac3a2b5b11c2cb0f75902bdf",
+      "expected": "e6d1b47fb4bbbdf4db5e5a1ddc1f87bd9c9590bdac3a2b5b11c2cb0f75902bdf",
+      "bytes": 6038
+    },
+    "research/weekly/screen/test_weekly_pool.py": {
+      "status": "match",
+      "actual": "9cf8fe46f4293b3ccfbe575fc5d15ada6b9b6bc266b7784b972b2d69d6a823f2",
+      "expected": "9cf8fe46f4293b3ccfbe575fc5d15ada6b9b6bc266b7784b972b2d69d6a823f2",
+      "bytes": 13446
+    },
+    "research/weekly/screen/weekly_labels.py": {
+      "status": "match",
+      "actual": "10ad8f129d0e3c29ad46c44305342bda02bafd4efb1778560dfd7c7d7a3ef69e",
+      "expected": "10ad8f129d0e3c29ad46c44305342bda02bafd4efb1778560dfd7c7d7a3ef69e",
+      "bytes": 5138
+    },
+    "research/weekly/screen/weekly_pool.py": {
+      "status": "match",
+      "actual": "3d474d9ecad892c3b42b13451b2506c1346422c93c784871ab5f7d5f03a287e0",
+      "expected": "3d474d9ecad892c3b42b13451b2506c1346422c93c784871ab5f7d5f03a287e0",
+      "bytes": 20127
+    },
+    "research/weekly/screen/融合周池复测.md": {
+      "status": "match",
+      "actual": "bbed7778a69620c911fbada88a616d808a0bd0aad9d8354d0c6e9b87e2014c7d",
+      "expected": "bbed7778a69620c911fbada88a616d808a0bd0aad9d8354d0c6e9b87e2014c7d",
+      "bytes": 2907
+    },
+    "research/weekly/test_factors.py": {
+      "status": "match",
+      "actual": "ebcefcc6727081bcd2efd069570d0209a41a554d675ea7531c424b4a8b48ccb4",
+      "expected": "ebcefcc6727081bcd2efd069570d0209a41a554d675ea7531c424b4a8b48ccb4",
+      "bytes": 7429
+    },
+    "research/weekly/test_r1_factors_pit.py": {
+      "status": "match",
+      "actual": "6aa83e177e95b2562459d02f8493fe609e9f11a2e0290942c9585b810f232cf1",
+      "expected": "6aa83e177e95b2562459d02f8493fe609e9f11a2e0290942c9585b810f232cf1",
+      "bytes": 1722
+    },
+    "research/weekly/test_risk.py": {
+      "status": "match",
+      "actual": "40f7e56404b9574224ee6a56ca1ba562882448fad893b3ed70500a033e158059",
+      "expected": "40f7e56404b9574224ee6a56ca1ba562882448fad893b3ed70500a033e158059",
+      "bytes": 3824
+    },
+    "research/weekly/themes.py": {
+      "status": "match",
+      "actual": "b696c20d64fec2e3703cc2e198c33dd5748cbe923505d7e8054fd8f19181507e",
+      "expected": "b696c20d64fec2e3703cc2e198c33dd5748cbe923505d7e8054fd8f19181507e",
+      "bytes": 5099
+    },
+    "research/weekly/财务验证.md": {
+      "status": "match",
+      "actual": "934ab0990f57c46db1239a4f5d97b12bff3f70ac03ca96a2ba8f101c42d66806",
+      "expected": "934ab0990f57c46db1239a4f5d97b12bff3f70ac03ca96a2ba8f101c42d66806",
+      "bytes": 3326
+    },
+    "research_cli.py": {
+      "status": "match",
+      "actual": "2c35a664c5c2dae4975d333a746ac9d124282b009ca0dffc5e0528a95a0c5ee2",
+      "expected": "2c35a664c5c2dae4975d333a746ac9d124282b009ca0dffc5e0528a95a0c5ee2",
+      "bytes": 27276
+    },
+    "scripts/README.md": {
+      "status": "match",
+      "actual": "a54e930c765b447767bb71465f86516e05bfd794c2c9c4464b58ec72c4f475d5",
+      "expected": "a54e930c765b447767bb71465f86516e05bfd794c2c9c4464b58ec72c4f475d5",
+      "bytes": 2177
+    },
+    "scripts/analyze_top500_price_structure.py": {
+      "status": "match",
+      "actual": "87a65854266465f045a91fc27343d65fe6b2682a069a5ff2275aa9ea14f3e994",
+      "expected": "87a65854266465f045a91fc27343d65fe6b2682a069a5ff2275aa9ea14f3e994",
+      "bytes": 7754
+    },
+    "scripts/backtest_11year.py": {
+      "status": "match",
+      "actual": "0d4736977c9756c38743a9083708324d8662b7149bfc9d0e57253b4823d23260",
+      "expected": "0d4736977c9756c38743a9083708324d8662b7149bfc9d0e57253b4823d23260",
+      "bytes": 15998
+    },
+    "scripts/backtest_bear_lianban.py": {
+      "status": "match",
+      "actual": "6153ac3f4b4ed20e405722548e0df0093f08a4887184a40f0b1979e943b9c4b2",
+      "expected": "6153ac3f4b4ed20e405722548e0df0093f08a4887184a40f0b1979e943b9c4b2",
+      "bytes": 15521
+    },
+    "scripts/backtest_dec04_confirmations.py": {
+      "status": "match",
+      "actual": "8914ece56c4687f5e923723a4d1253c9d74bd585b1e91bd129fc70b0e844ecc1",
+      "expected": "8914ece56c4687f5e923723a4d1253c9d74bd585b1e91bd129fc70b0e844ecc1",
+      "bytes": 5382
+    },
+    "scripts/backtest_external_entries.py": {
+      "status": "match",
+      "actual": "4fc47836348557d26073626e9c0cd83bec5ca2387109026731c301922ffe00ff",
+      "expected": "4fc47836348557d26073626e9c0cd83bec5ca2387109026731c301922ffe00ff",
+      "bytes": 12088
+    },
+    "scripts/backtest_q4_limit_streaks.py": {
+      "status": "match",
+      "actual": "23c2e0de9654f2d3165ac59ba230a801479fd60a4faad995cdab3fee70f3e708",
+      "expected": "23c2e0de9654f2d3165ac59ba230a801479fd60a4faad995cdab3fee70f3e708",
+      "bytes": 8687
+    },
+    "scripts/backtest_seven_setups.py": {
+      "status": "match",
+      "actual": "6a4b3e9cce1c2f09c3a6001fb1e6285b682cb518c9b7b3083dbcaa2efc7d8bd7",
+      "expected": "6a4b3e9cce1c2f09c3a6001fb1e6285b682cb518c9b7b3083dbcaa2efc7d8bd7",
+      "bytes": 10106
+    },
+    "scripts/backtest_top500_setups.py": {
+      "status": "match",
+      "actual": "4f9e429b6fb005d44c5746cecb84cb75159070e2a641fc560e961fc57c1814de",
+      "expected": "4f9e429b6fb005d44c5746cecb84cb75159070e2a641fc560e961fc57c1814de",
+      "bytes": 5096
+    },
+    "scripts/backtest_trend_candidates.py": {
+      "status": "match",
+      "actual": "181e3640f575ef70859ae6b459e91ff8458cec743e5d180406e399fa3113e7ea",
+      "expected": "181e3640f575ef70859ae6b459e91ff8458cec743e5d180406e399fa3113e7ea",
+      "bytes": 12784
+    },
+    "scripts/backtest_v21.py": {
+      "status": "match",
+      "actual": "da253207b0f2b0c9066979521b484344575be27f927dcff1522de470c20fabf8",
+      "expected": "da253207b0f2b0c9066979521b484344575be27f927dcff1522de470c20fabf8",
+      "bytes": 42033
+    },
+    "scripts/backtest_v22_portfolio.py": {
+      "status": "match",
+      "actual": "4e2c43039d4629fc38e495d9d05ddcd63e8db3639d2d8261eae7bd7eb105394a",
+      "expected": "4e2c43039d4629fc38e495d9d05ddcd63e8db3639d2d8261eae7bd7eb105394a",
+      "bytes": 11524
+    },
+    "scripts/backtest_v23_portfolio.py": {
+      "status": "match",
+      "actual": "3837ea9f09da4c3d8b87a1d9d22db1dd80a35c263e6fbd6b44a1c778cc74c8dc",
+      "expected": "3837ea9f09da4c3d8b87a1d9d22db1dd80a35c263e6fbd6b44a1c778cc74c8dc",
+      "bytes": 10190
+    },
+    "scripts/backtest_w_pivots.py": {
+      "status": "match",
+      "actual": "eeec1436563c2ca09a4cf6cccb03ef20583c0d70d320ea8f0a13bf9564edceaf",
+      "expected": "eeec1436563c2ca09a4cf6cccb03ef20583c0d70d320ea8f0a13bf9564edceaf",
+      "bytes": 6829
+    },
+    "scripts/backtest_watch_pool.py": {
+      "status": "match",
+      "actual": "507785cbeaedcd3482adc563a9ac478b7a88bff24bf591c219d79eabbfc5bd44",
+      "expected": "507785cbeaedcd3482adc563a9ac478b7a88bff24bf591c219d79eabbfc5bd44",
+      "bytes": 9002
+    },
+    "scripts/dedup_formulas.py": {
+      "status": "match",
+      "actual": "38aefa617363083124a15aec0b03f79f54854d905ff88dbd43d2d2adb0df6916",
+      "expected": "38aefa617363083124a15aec0b03f79f54854d905ff88dbd43d2d2adb0df6916",
+      "bytes": 18381
+    },
+    "scripts/export_seven_setups_by_stock.py": {
+      "status": "match",
+      "actual": "8bb6503c8e412f1112b09af4317f36cb2262080754b500e94de16491ff7ab56c",
+      "expected": "8bb6503c8e412f1112b09af4317f36cb2262080754b500e94de16491ff7ab56c",
+      "bytes": 3528
+    },
+    "scripts/monitor_4stage_growth.py": {
+      "status": "match",
+      "actual": "5eadb85d5ff29f0bf45fe7b699ca5b4d7ea4f21131430226ff8ecef875a4a52a",
+      "expected": "5eadb85d5ff29f0bf45fe7b699ca5b4d7ea4f21131430226ff8ecef875a4a52a",
+      "bytes": 15055
+    },
+    "scripts/scan_mainline_latest.py": {
+      "status": "match",
+      "actual": "44ec851501053a45b64fbb98016dca1cb0e0cf3c42611ee021cfb2fc530e5a63",
+      "expected": "44ec851501053a45b64fbb98016dca1cb0e0cf3c42611ee021cfb2fc530e5a63",
+      "bytes": 14770
+    },
+    "scripts/tdx_engine.py": {
+      "status": "match",
+      "actual": "c242a7150294de9269dd2a65d94a0c0c8ae98bf99f7cca1bb7156ba1b4d68e00",
+      "expected": "c242a7150294de9269dd2a65d94a0c0c8ae98bf99f7cca1bb7156ba1b4d68e00",
+      "bytes": 57778
+    },
+    "scripts/test_backtest_external_entries.py": {
+      "status": "match",
+      "actual": "5ae3dcb42aefbb96dcdbc0a6dce55eed740c41d7382510c9d051f469781a791b",
+      "expected": "5ae3dcb42aefbb96dcdbc0a6dce55eed740c41d7382510c9d051f469781a791b",
+      "bytes": 2608
+    },
+    "scripts/test_backtest_q4_limit_streaks.py": {
+      "status": "match",
+      "actual": "f3124011f3452def1e342e13122d7cf48f8bc3c5ff07429ede70837c3b09cfc4",
+      "expected": "f3124011f3452def1e342e13122d7cf48f8bc3c5ff07429ede70837c3b09cfc4",
+      "bytes": 538
+    },
+    "scripts/test_backtest_v22.py": {
+      "status": "match",
+      "actual": "d4726aa129a49f00fef884bbb1e8d8da5d464f841237e00a95a66036e1701567",
+      "expected": "d4726aa129a49f00fef884bbb1e8d8da5d464f841237e00a95a66036e1701567",
+      "bytes": 2595
+    },
+    "scripts/test_backtest_v23.py": {
+      "status": "match",
+      "actual": "3a963ab8b94d3fefe8617815def304c8a08664eafb31363ce3456ce3fadf6d57",
+      "expected": "3a963ab8b94d3fefe8617815def304c8a08664eafb31363ce3456ce3fadf6d57",
+      "bytes": 5216
+    },
+    "scripts/test_backtest_watch_pool.py": {
+      "status": "match",
+      "actual": "8bcf32a14e5bd1c8e1e11677c605153d2760feccb11db6b5049b9c10a56583e3",
+      "expected": "8bcf32a14e5bd1c8e1e11677c605153d2760feccb11db6b5049b9c10a56583e3",
+      "bytes": 2774
+    },
+    "scripts/test_r1_tdx_engine.py": {
+      "status": "match",
+      "actual": "93f81376b94bd5535abc78c415c2283e5f090294f80c7b81bde52e00c4599f77",
+      "expected": "93f81376b94bd5535abc78c415c2283e5f090294f80c7b81bde52e00c4599f77",
+      "bytes": 3674
+    },
+    "scripts/test_tdx_engine.py": {
+      "status": "match",
+      "actual": "da38d6fe4b71a8a6d8185cac93ea2dbfd885a9c85c8568af152491381b37e346",
+      "expected": "da38d6fe4b71a8a6d8185cac93ea2dbfd885a9c85c8568af152491381b37e346",
+      "bytes": 10030
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-29 13:17:22",
+  "research_version": "v2.5.0-R9",
+  "status": "FAILED_STOPPED_ROLLBACK / HOLD / Research Only",
+  "evidence_dir": "evidence",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "v2.5.0-R9-after-sample-breakpoint.json",
+      "bytes": 417,
+      "sha256": "98f9ae4d17d7f018680f199f49e5622889f423f56de35b41cfac5b452204bf66"
+    },
+    {
+      "path": "v2.5.0-R9-baseline.json",
+      "bytes": 4620,
+      "sha256": "4ae6a963587aa077bbfd3e49142dce7c4d44e148a261f45ad7782de3ce65511b"
+    },
+    {
+      "path": "v2.5.0-R9-before-sample.json",
+      "bytes": 353341,
+      "sha256": "be6ceeeeabe3790491575012b45ba8c17ce330c388d22f933763386df179c681"
+    },
+    {
+      "path": "v2.5.0-R9-final-report.md",
+      "bytes": 4037,
+      "sha256": "7b3e43b21b9c88454eca03a1547bab563361d7cb3ded543ab65baf8eb0b1f7e4"
+    },
+    {
+      "path": "v2.5.0-R9-rollback-verification.json",
+      "bytes": 6138,
+      "sha256": "4074dd317eccb0a4978e6679502a9ba7d9066a494ba039615675675f43174776"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/r9_baseline.py",
+      "bytes": 4556,
+      "sha256": "c74ed3fab3931eb2900e05241ddd86a71d7a71e7fccad919caeba368893bcdbc"
+    },
+    {
+      "path": "scripts/r9_sample_bench.py",
+      "bytes": 16955,
+      "sha256": "f1ca7251e90921a102701b3ba5108f6e7de2136ec3d4ca9b6b4de3e0124a7134"
+    },
+    {
+      "path": "scripts/r9_finalize.py",
+      "bytes": 10737,
+      "sha256": "b4beba23c722dfaf0d9238ea9872891f5e916d0d775c11d1b8b4a4a8ae0f97b7"
+    }
+  ],
+  "r7_manifest_sha256": "6edc3d8905b095b3a5fb2619409bc633de1ae4ff403a0761d21dbcb5ec992008",
+  "r8_manifest_sha256": "7fa3e194d56c6597a6d335d74b588c1cb22226610f91318ef05d4df30e5dbe92",
+  "db_sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47"
+}

@@ -1,0 +1,2039 @@
+{
+  "rqalpha": {
+    "sha": "4384c20ad791a2b72491eff3b8abfeefefb13b1f",
+    "license_head": [
+      "版权所有 2019 深圳米筐科技有限公司（下称“米筐科技”）",
+      "",
+      "除非遵守当前许可，否则不得使用本软件。",
+      "",
+      "    * 非商业用途（非商业用途指个人出于非商业目的使用本软件，或者高校、研究所等非营利机构出于教育、科研等目的使用本软件）："
+    ],
+    "sim_dir": [
+      [
+        "README.rst",
+        "file"
+      ],
+      [
+        "__init__.py",
+        "file"
+      ],
+      [
+        "matcher",
+        "dir"
+      ],
+      [
+        "mod.py",
+        "file"
+      ],
+      [
+        "signal_broker.py",
+        "file"
+      ],
+      [
+        "simulation_broker.py",
+        "file"
+      ],
+      [
+        "simulation_event_source.py",
+        "file"
+      ],
+      [
+        "slippage.py",
+        "file"
+      ],
+      [
+        "testing.py",
+        "file"
+      ],
+      [
+        "validator.py",
+        "file"
+      ]
+    ],
+    "slippage_lines": [
+      [
+        1,
+        "# -*- coding: utf-8 -*-"
+      ],
+      [
+        2,
+        "# 版权所有 2019 深圳米筐科技有限公司（下称“米筐科技”）"
+      ],
+      [
+        3,
+        "#"
+      ],
+      [
+        4,
+        "# 除非遵守当前许可，否则不得使用本软件。"
+      ],
+      [
+        5,
+        "#"
+      ],
+      [
+        6,
+        "#     * 非商业用途（非商业用途指个人出于非商业目的使用本软件，或者高校、研究所等非营利机构出于教育、科研等目的使用本软件）："
+      ],
+      [
+        7,
+        "#         遵守 Apache License 2.0（下称“Apache 2.0 许可”），"
+      ],
+      [
+        8,
+        "#         您可以在以下位置获得 Apache 2.0 许可的副本：http://www.apache.org/licenses/LICENSE-2.0。"
+      ],
+      [
+        9,
+        "#         除非法律有要求或以书面形式达成协议，否则本软件分发时需保持当前许可“原样”不变，且不得附加任何条件。"
+      ],
+      [
+        10,
+        "#"
+      ],
+      [
+        11,
+        "#     * 商业用途（商业用途指个人出于任何商业目的使用本软件，或者法人或其他组织出于任何目的使用本软件）："
+      ],
+      [
+        12,
+        "#         未经米筐科技授权，任何个人不得出于任何商业目的使用本软件（包括但不限于向第三方提供、销售、出租、出借、转让本软件、"
+      ],
+      [
+        13,
+        "#         本软件的衍生产品、引用或借鉴了本软件功能或源代码的产品或服务），任何法人或其他组织不得出于任何目的使用本软件，"
+      ],
+      [
+        14,
+        "#         否则米筐科技有权追究相应的知识产权侵权责任。"
+      ],
+      [
+        15,
+        "#         在此前提下，对本软件的使用同样需要遵守 Apache 2.0 许可，Apache 2.0 许可与本许可冲突之处，以本许可为准。"
+      ],
+      [
+        16,
+        "#         详细的授权流程，请联系 public@ricequant.com 获取。"
+      ],
+      [
+        17,
+        ""
+      ],
+      [
+        18,
+        ""
+      ],
+      [
+        19,
+        "import importlib"
+      ],
+      [
+        20,
+        "from abc import ABC, abstractmethod"
+      ],
+      [
+        21,
+        "from rqalpha.utils import is_valid_price"
+      ],
+      [
+        22,
+        ""
+      ],
+      [
+        23,
+        "from rqalpha.const import SIDE"
+      ],
+      [
+        24,
+        "from rqalpha.utils.exception import patch_user_exc"
+      ],
+      [
+        25,
+        "from rqalpha.environment import Environment"
+      ],
+      [
+        26,
+        "from rqalpha.model.order import Order"
+      ],
+      [
+        27,
+        "from rqalpha.const import POSITION_EFFECT, ORDER_TYPE"
+      ],
+      [
+        28,
+        ""
+      ],
+      [
+        29,
+        "from rqalpha.utils.i18n import gettext as _"
+      ],
+      [
+        30,
+        ""
+      ],
+      [
+        31,
+        ""
+      ],
+      [
+        32,
+        "class SlippageDecider(object):"
+      ],
+      [
+        33,
+        "    def __init__(self, module_name, rate):"
+      ],
+      [
+        34,
+        "        try:"
+      ],
+      [
+        35,
+        "            if \".\" not in module_name:"
+      ],
+      [
+        36,
+        "                module = importlib.import_module(\"rqalpha.mod.rqalpha_mod_sys_simulation.slippage\")"
+      ],
+      [
+        37,
+        "                slippage_cls = getattr(module, module_name)"
+      ],
+      [
+        38,
+        "            else:"
+      ],
+      [
+        39,
+        "                paths = module_name.split(\".\")"
+      ],
+      [
+        40,
+        "                module_paths, cls_name = paths[:-1], paths[-1]"
+      ],
+      [
+        41,
+        "                module = importlib.import_module(\".\".join(module_paths))"
+      ],
+      [
+        42,
+        "                slippage_cls = getattr(module, cls_name)"
+      ],
+      [
+        43,
+        "        except (ImportError, AttributeError):"
+      ],
+      [
+        44,
+        "            raise RuntimeError(_(\"Missing SlippageModel {}\").format(module_name))"
+      ],
+      [
+        45,
+        ""
+      ],
+      [
+        46,
+        "        self.decider: BaseSlippage = slippage_cls(rate)"
+      ],
+      [
+        47,
+        ""
+      ],
+      [
+        48,
+        "    def get_trade_price(self, order, price):"
+      ],
+      [
+        49,
+        "        return self.decider.get_trade_price(order, price)"
+      ],
+      [
+        50,
+        ""
+      ],
+      [
+        51,
+        ""
+      ],
+      [
+        52,
+        "class BaseSlippage(ABC):"
+      ],
+      [
+        53,
+        "    @abstractmethod"
+      ],
+      [
+        54,
+        "    def get_trade_price(self, order: Order, price: float) -> float:"
+      ],
+      [
+        55,
+        "        raise NotImplementedError"
+      ],
+      [
+        56,
+        ""
+      ],
+      [
+        57,
+        ""
+      ],
+      [
+        58,
+        "class PriceRatioSlippage(BaseSlippage):"
+      ],
+      [
+        59,
+        "    def __init__(self, rate=0.):"
+      ],
+      [
+        60,
+        "        # Rate必须在0~1之间"
+      ],
+      [
+        61,
+        "        if 0 <= rate < 1:"
+      ],
+      [
+        62,
+        "            self.rate = rate"
+      ],
+      [
+        63,
+        "        else:"
+      ],
+      [
+        64,
+        "            raise patch_user_exc(ValueError(_(\"invalid slippage rate value: value range is [0, 1)\")))"
+      ],
+      [
+        65,
+        ""
+      ],
+      [
+        66,
+        "    def get_trade_price(self, order: Order, price: float) -> float:"
+      ],
+      [
+        67,
+        "        if order.position_effect == POSITION_EFFECT.EXERCISE:"
+      ],
+      [
+        68,
+        "            raise NotImplementedError(\"PriceRatioSlippage cannot handle exercise order\")"
+      ],
+      [
+        69,
+        "        temp_price = price + price * self.rate * (1 if order.side == SIDE.BUY else -1)"
+      ],
+      [
+        70,
+        ""
+      ],
+      [
+        71,
+        "        env = Environment.get_instance()"
+      ],
+      [
+        72,
+        "        limit_up = env.price_board.get_limit_up(order.order_book_id)"
+      ],
+      [
+        73,
+        "        limit_down = env.price_board.get_limit_down(order.order_book_id)"
+      ],
+      [
+        74,
+        "        if is_valid_price(limit_up):"
+      ],
+      [
+        75,
+        "            temp_price = min(temp_price, limit_up)"
+      ],
+      [
+        76,
+        "        if is_valid_price(limit_down):"
+      ],
+      [
+        77,
+        "            temp_price = max(temp_price, limit_down)"
+      ],
+      [
+        78,
+        "        return temp_price"
+      ],
+      [
+        79,
+        ""
+      ],
+      [
+        80,
+        ""
+      ],
+      [
+        81,
+        "class TickSizeSlippage(BaseSlippage):"
+      ],
+      [
+        82,
+        "    def __init__(self, rate=0.):"
+      ],
+      [
+        83,
+        "        if 0 <= rate:"
+      ],
+      [
+        84,
+        "            self.rate = rate"
+      ],
+      [
+        85,
+        "        else:"
+      ],
+      [
+        86,
+        "            raise patch_user_exc(ValueError(_(\"invalid slippage rate value: value range is greater than 0\")))"
+      ],
+      [
+        87,
+        ""
+      ],
+      [
+        88,
+        "    def get_trade_price(self, order: Order, price: float) -> float:"
+      ],
+      [
+        89,
+        "        if order.position_effect == POSITION_EFFECT.EXERCISE:"
+      ],
+      [
+        90,
+        "            raise NotImplementedError(\"TickSizeSlippage cannot handle exercise order\")"
+      ],
+      [
+        91,
+        "        tick_size = Environment.get_instance().data_proxy.instrument(order.order_book_id).tick_size()"
+      ],
+      [
+        92,
+        ""
+      ],
+      [
+        93,
+        "        price = price + tick_size * self.rate * (1 if order.side == SIDE.BUY else -1)"
+      ],
+      [
+        94,
+        ""
+      ],
+      [
+        95,
+        "        if price <= 0:"
+      ],
+      [
+        96,
+        "            raise patch_user_exc(ValueError(_("
+      ],
+      [
+        97,
+        "                \"invalid slippage rate value {} which cause price <= 0\""
+      ],
+      [
+        98,
+        "            ).format(self.rate)))"
+      ],
+      [
+        99,
+        ""
+      ],
+      [
+        100,
+        "        return price"
+      ],
+      [
+        101,
+        ""
+      ],
+      [
+        102,
+        ""
+      ],
+      [
+        103,
+        "class LimitPriceSlippage(BaseSlippage):"
+      ],
+      [
+        104,
+        "    \"\"\"使用（限价单）挂单价作为成交价，模拟限价单的最坏情况\"\"\""
+      ],
+      [
+        105,
+        "    def __init__(self, _):"
+      ],
+      [
+        106,
+        "        pass"
+      ],
+      [
+        107,
+        ""
+      ],
+      [
+        108,
+        "    def get_trade_price(self, order: Order, price: float) -> float:"
+      ],
+      [
+        109,
+        "        if order.type == ORDER_TYPE.LIMIT:"
+      ],
+      [
+        110,
+        "            return order.price"
+      ],
+      [
+        111,
+        "        else:"
+      ],
+      [
+        112,
+        "            return price"
+      ]
+    ],
+    "deciders_key": [
+      [
+        29,
+        "STOCK_PIT_TAX_CHANGE_DATE = datetime(2023, 8, 28)"
+      ],
+      [
+        32,
+        "class AbstractStockTransactionCostDecider(AbstractTransactionCostDecider):"
+      ],
+      [
+        33,
+        "    def batch_estimate(self, delta_quantities: Series, prices: Series) -> Series:"
+      ],
+      [
+        37,
+        "class CommissionProfile(NamedTuple):"
+      ],
+      [
+        38,
+        "    commission_rate: float"
+      ],
+      [
+        39,
+        "    min_commission: float"
+      ],
+      [
+        42,
+        "class CommissionMixin:"
+      ],
+      [
+        43,
+        "    commission_map: MutableMapping[int, float]"
+      ],
+      [
+        45,
+        "    def _calculate_commission("
+      ],
+      [
+        47,
+        "        cost_commission: float,"
+      ],
+      [
+        48,
+        "        min_commission: float,"
+      ],
+      [
+        52,
+        "            return max(cost_commission, min_commission)"
+      ],
+      [
+        54,
+        "        commission = self.commission_map[order_id]"
+      ],
+      [
+        55,
+        "        if cost_commission > commission:"
+      ],
+      [
+        56,
+        "            if commission == min_commission:"
+      ],
+      [
+        57,
+        "                self.commission_map[order_id] = 0"
+      ],
+      [
+        58,
+        "                return cost_commission"
+      ],
+      [
+        60,
+        "                self.commission_map[order_id] = 0"
+      ],
+      [
+        61,
+        "                return cost_commission - commission"
+      ],
+      [
+        63,
+        "            if commission == min_commission:"
+      ],
+      [
+        64,
+        "                self.commission_map[order_id] -= cost_commission"
+      ],
+      [
+        65,
+        "                return commission"
+      ],
+      [
+        67,
+        "                self.commission_map[order_id] -= cost_commission"
+      ],
+      [
+        71,
+        "class StockTransactionCostDecider(CommissionMixin, AbstractStockTransactionCostDecider):"
+      ],
+      [
+        72,
+        "    def __init__(self, commission_multiplier, min_commission, tax_multiplier, pit_tax, event_bus):"
+      ],
+      [
+        73,
+        "        self.commission_rate = 0.0008"
+      ],
+      [
+        74,
+        "        self.commission_multiplier = commission_multiplier"
+      ],
+      [
+        75,
+        "        self.commission_map = defaultdict(lambda: min_commission)"
+      ],
+      [
+        76,
+        "        self.min_commission = min_commission"
+      ],
+      [
+        78,
+        "        self.tax_rate = 0.0005"
+      ],
+      [
+        79,
+        "        if pit_tax:"
+      ],
+      [
+        80,
+        "            event_bus.add_listener(EVENT.PRE_BEFORE_TRADING, self._update_tax_rate)"
+      ],
+      [
+        81,
+        "        self.tax_multiplier = tax_multiplier"
+      ],
+      [
+        85,
+        "    def _update_tax_rate(self, event):"
+      ],
+      [
+        87,
+        "            self.tax_rate = 0.001"
+      ],
+      [
+        89,
+        "            self.tax_rate = 0.0005"
+      ],
+      [
+        91,
+        "    def _calc_commission(self, args: TransactionCostArgs) -> float:"
+      ],
+      [
+        94,
+        "        1.  定义一个剩余手续费的概念，根据order_id存储在commission_map中，默认为min_commission"
+      ],
+      [
+        96,
+        "        3.  如果cost_money > commission"
+      ],
+      [
+        97,
+        "            3.1 如果commission 等于 min_commission，说明这是第一笔trade，此时，直接commission置0，返回cost_money即可"
+      ],
+      [
+        98,
+        "            3.2 如果commission 不等于 min_commission, 则说明这不是第一笔trade,此时，直接cost_money - commission即可"
+      ],
+      [
+        99,
+        "        4.  如果cost_money <= commission"
+      ],
+      [
+        100,
+        "            4.1 如果commission 等于 min_commission, 说明是第一笔trade, 此时，返回min_commission(提前把最小手续费收了)"
+      ],
+      [
+        101,
+        "            4.2 如果commission 不等于 min_commission， 说明不是第一笔trade, 之前的trade中min_commission已经收过了，所以返回0."
+      ],
+      [
+        103,
+        "        cost_commission = args.price * args.quantity * self.commission_rate * self.commission_multiplier"
+      ]
+    ],
+    "position_model_key": [
+      [
+        42,
+        "def _int_to_date(d):"
+      ],
+      [
+        48,
+        "class StockPosition(Position):"
+      ],
+      [
+        58,
+        "    dividend_reinvestment = False"
+      ],
+      [
+        59,
+        "    dividend_tax_enabled: bool = False"
+      ],
+      [
+        60,
+        "    cash_return_by_stock_delisted = True"
+      ],
+      [
+        61,
+        "    t_plus_enabled = True"
+      ],
+      [
+        65,
+        "    def __init__(self, instrument, direction, init_quantity=0, init_price=None):"
+      ],
+      [
+        67,
+        "        self._dividend_receivable: Deque[Tuple[date, float]] = deque()"
+      ],
+      [
+        69,
+        "        self._non_closable = 0"
+      ],
+      [
+        72,
+        "        self._daily_dividend: float = 0."
+      ],
+      [
+        73,
+        "        self._daily_split: float = 1."
+      ],
+      [
+        76,
+        "        # 历史现金分红记录：Series[date, dividend_per_share]"
+      ],
+      [
+        77,
+        "        self._historical_dividends: pd.Series[int, float] = pd.Series(dtype=float)"
+      ],
+      [
+        80,
+        "    def unadjusted_prev_close(self) -> float:"
+      ],
+      [
+        86,
+        "    def dividend_receivable(self) -> float:"
+      ],
+      [
+        90,
+        "        return sum(v for _, v in self._dividend_receivable)"
+      ],
+      [
+        93,
+        "    def equity(self) -> float:"
+      ],
+      [
+        97,
+        "        return super(StockPosition, self).equity + self.dividend_receivable"
+      ],
+      [
+        100,
+        "    def market_value_local(self) -> float:"
+      ],
+      [
+        104,
+        "    def trading_pnl(self) -> float:"
+      ],
+      [
+        105,
+        "        trade_quantity = self._quantity - self._logical_old_quantity * self._daily_split"
+      ],
+      [
+        109,
+        "    def position_pnl(self) -> float:"
+      ],
+      [
+        113,
+        "        return (self._logical_old_quantity * self._daily_split * ("
+      ],
+      [
+        114,
+        "            self.last_price - self.unadjusted_prev_close / self._daily_split"
+      ],
+      [
+        115,
+        "        ) + self._daily_dividend) * self._direction_factor"
+      ],
+      [
+        118,
+        "    def closable(self) -> int:"
+      ],
+      [
+        122,
+        "        if self.t_plus_enabled:"
+      ],
+      [
+        123,
+        "            return self._quantity - order_quantity - self._non_closable"
+      ],
+      [
+        126,
+        "    def set_state(self, state):"
+      ],
+      [
+        128,
+        "        self._dividend_receivable = state.get(\"dividend_receivable\")"
+      ],
+      [
+        130,
+        "        self._non_closable = state.get(\"non_closable\", 0)"
+      ],
+      [
+        131,
+        "        self._historical_dividends = self._restore_historical_dividends(state.get(\"historical_dividends\"))"
+      ],
+      [
+        133,
+        "    def get_state(self):"
+      ],
+      [
+        136,
+        "            \"dividend_receivable\": self._dividend_receivable,"
+      ],
+      [
+        138,
+        "            \"non_closable\": self._non_closable,"
+      ],
+      [
+        139,
+        "            \"historical_dividends\": ["
+      ],
+      [
+        140,
+        "                (int(dividend_date), float(dividend_per_share))"
+      ],
+      [
+        141,
+        "                for dividend_date, dividend_per_share in self._historical_dividends.items()"
+      ],
+      [
+        147,
+        "    def _restore_historical_dividends(historical_dividends):"
+      ],
+      [
+        148,
+        "        if historical_dividends is None:"
+      ],
+      [
+        150,
+        "        if isinstance(historical_dividends, pd.Series):"
+      ],
+      [
+        151,
+        "            return historical_dividends"
+      ],
+      [
+        152,
+        "        if isinstance(historical_dividends, dict):"
+      ],
+      [
+        153,
+        "            historical_dividends = historical_dividends.items()"
+      ],
+      [
+        155,
+        "            int(dividend_date): float(dividend_per_share)"
+      ]
+    ],
+    "matcher_file": "matcher/bar_matcher.py",
+    "matcher_key": [
+      [
+        "dir_files",
+        [
+          "__init__.py",
+          "bar_matcher.py",
+          "base.py",
+          "signal_matcher.py",
+          "tick_matcher.py"
+        ]
+      ],
+      [
+        6,
+        "from rqalpha.mod.utils import round_order_quantity"
+      ],
+      [
+        12,
+        "class DefaultBarMatcher(BaseMatcher):"
+      ],
+      [
+        16,
+        "    def __init__(self, env: Environment, mod_config, partial_fill_on_insufficient_cash: bool = False):"
+      ],
+      [
+        21,
+        "    def _create_deal_price_decider(self, matching_type):"
+      ],
+      [
+        29,
+        "    def _current_bar_close_decider(self, order_book_id, _):"
+      ],
+      [
+        35,
+        "    def _next_bar_open_decider(self, order_book_id, _):"
+      ],
+      [
+        41,
+        "    def _vwap_decider(self, order_book_id, _):"
+      ],
+      [
+        45,
+        "            return bar.total_turnover / bar.volume / contract_multiplier"
+      ],
+      [
+        49,
+        "    def _open_auction_deal_price_decider(self, order_book_id, _):"
+      ],
+      [
+        52,
+        "    def _get_bar_volume(self, order, open_auction=False):"
+      ],
+      [
+        54,
+        "            volume = self._env.data_proxy.get_open_auction_volume(order.order_book_id, self._env.trading_dt)"
+      ],
+      [
+        57,
+        "                _, volume = self._env.data_proxy.get_algo_bar(order.order_book_id, order.style, self._env.calendar_dt)"
+      ],
+      [
+        59,
+        "                volume = self._env.get_bar(order.order_book_id).volume"
+      ],
+      [
+        60,
+        "        return volume"
+      ],
+      [
+        62,
+        "    def _get_deal_price("
+      ],
+      [
+        79,
+        "            reason = _(\"Order Rejected: {order_book_id} miss market data or bar no volume.\").format("
+      ],
+      [
+        85,
+        "    def _get_liquidity_limited_fill(self, order: Order, instrument: Instrument, open_auction: bool = False) -> int:"
+      ],
+      [
+        87,
+        "            bar_volume = self._get_bar_volume(order, open_auction=open_auction)"
+      ],
+      [
+        88,
+        "            if bar_volume == 0:"
+      ],
+      [
+        89,
+        "                reason = _(\"Order Cancelled: {order_book_id} bar no volume\").format(order_book_id=order.order_book_id)"
+      ],
+      [
+        92,
+        "        if self._volume_limit:"
+      ],
+      [
+        93,
+        "            volume = self._get_bar_volume(order, open_auction=open_auction)"
+      ],
+      [
+        94,
+        "            if volume == volume:"
+      ],
+      [
+        95,
+        "                volume_limit = round(volume * self._volume_percent) - self._turnover[order.order_book_id]"
+      ],
+      [
+        96,
+        "                volume_limit = round_order_quantity(instrument, volume_limit)"
+      ],
+      [
+        97,
+        "                if volume_limit <= 0:"
+      ],
+      [
+        99,
+        "                        reason = _(\"Order Cancelled: market order {order_book_id} volume {order_volume} due to volume limit\").format("
+      ],
+      [
+        100,
+        "                            order_book_id=order.order_book_id, order_volume=order.quantity"
+      ],
+      [
+        104,
+        "                fill = min(order.unfilled_quantity, volume_limit)"
+      ],
+      [
+        112,
+        "    def _handle_unfilled_order(self, account: Account, order: Order, open_auction: bool):"
+      ],
+      [
+        115,
+        "                \"Order Cancelled: market order {order_book_id} volume {order_volume} is\""
+      ],
+      [
+        116,
+        "                \" larger than {volume_percent_limit} percent of current bar volume, fill {filled_volume} actually\""
+      ],
+      [
+        119,
+        "                order_volume=order.quantity,"
+      ],
+      [
+        120,
+        "                filled_volume=order.filled_quantity,"
+      ],
+      [
+        121,
+        "                volume_percent_limit=self._volume_percent * 100.0"
+      ],
+      [
+        125,
+        "    def match(self, account, order, open_auction):"
+      ],
+      [
+        135,
+        "    def update(self, event):"
+      ]
+    ]
+  },
+  "qlib": {
+    "sha": "8a165037314818e6d6b93dc165841e5582063a74",
+    "exchange_key": [
+      [
+        28,
+        "class Exchange:"
+      ],
+      [
+        29,
+        "    # `quote_df` is a pd.DataFrame class that contains basic information for backtesting"
+      ],
+      [
+        38,
+        "    def __init__("
+      ],
+      [
+        46,
+        "        limit_threshold: Union[Tuple[str, str], float, None] = None,"
+      ],
+      [
+        50,
+        "        min_cost: float = 5.0,"
+      ],
+      [
+        71,
+        "        :param limit_threshold: Union[Tuple[str, str], float, None]"
+      ],
+      [
+        109,
+        "        :param trade_unit:       trade unit, 100 for China A market."
+      ],
+      [
+        111,
+        "                                 **NOTE**: `trade_unit` is included in the `kwargs`. It is necessary because we must"
+      ],
+      [
+        112,
+        "                                 distinguish `not set` and `disable trade_unit`"
+      ],
+      [
+        113,
+        "        :param min_cost:         min cost, default 5"
+      ],
+      [
+        135,
+        "        self.trade_unit = kwargs.pop(\"trade_unit\", C.trade_unit)"
+      ],
+      [
+        139,
+        "        if limit_threshold is None:"
+      ],
+      [
+        140,
+        "            limit_threshold = C.limit_threshold"
+      ],
+      [
+        149,
+        "        self.limit_type = self._get_limit_type(limit_threshold)"
+      ],
+      [
+        150,
+        "        if limit_threshold is None:"
+      ],
+      [
+        152,
+        "                self.logger.warning(f\"limit_threshold not set. The stocks hit the limit may be bought/sold\")"
+      ],
+      [
+        153,
+        "        elif self.limit_type == self.LT_FLT and abs(cast(float, limit_threshold)) > 0.1:"
+      ],
+      [
+        155,
+        "                self.logger.warning(f\"limit_threshold may not be set to a reasonable value\")"
+      ],
+      [
+        180,
+        "            assert isinstance(limit_threshold, tuple)"
+      ],
+      [
+        181,
+        "            for exp in limit_threshold:"
+      ],
+      [
+        189,
+        "        self.min_cost = min_cost"
+      ],
+      [
+        192,
+        "        self.limit_threshold: Union[Tuple[str, str], float, None] = limit_threshold"
+      ],
+      [
+        201,
+        "    def get_quote_from_qlib(self) -> None:"
+      ],
+      [
+        227,
+        "            if self.trade_unit is not None:"
+      ],
+      [
+        228,
+        "                self.logger.warning(f\"trade unit {self.trade_unit} is not supported in adjusted_price mode.\")"
+      ],
+      [
+        234,
+        "        self._update_limit(self.limit_threshold)"
+      ],
+      [
+        259,
+        "    LT_FLT = \"float\"  # float:  the trading limitation is based on `abs($change) < limit_threshold`"
+      ],
+      [
+        262,
+        "    def _get_limit_type(self, limit_threshold: Union[tuple, float, None]) -> str:"
+      ],
+      [
+        264,
+        "        if isinstance(limit_threshold, tuple):"
+      ],
+      [
+        266,
+        "        elif isinstance(limit_threshold, float):"
+      ],
+      [
+        268,
+        "        elif limit_threshold is None:"
+      ],
+      [
+        271,
+        "            raise NotImplementedError(f\"This type of `limit_threshold` is not supported\")"
+      ],
+      [
+        273,
+        "    def _update_limit(self, limit_threshold: Union[Tuple, float, None]) -> None:"
+      ],
+      [
+        276,
+        "        # check limit_threshold"
+      ],
+      [
+        277,
+        "        limit_type = self._get_limit_type(limit_threshold)"
+      ],
+      [
+        283,
+        "            limit_threshold = cast(tuple, limit_threshold)"
+      ],
+      [
+        285,
+        "            self.quote_df[\"limit_buy\"] = self.quote_df[limit_threshold[0]].astype(\"bool\") | suspended"
+      ],
+      [
+        286,
+        "            self.quote_df[\"limit_sell\"] = self.quote_df[limit_threshold[1]].astype(\"bool\") | suspended"
+      ],
+      [
+        288,
+        "            limit_threshold = cast(float, limit_threshold)"
+      ],
+      [
+        289,
+        "            self.quote_df[\"limit_buy\"] = self.quote_df[\"$change\"].ge(limit_threshold) | suspended"
+      ],
+      [
+        291,
+        "                self.quote_df[\"$change\"].le(-limit_threshold) | suspended"
+      ],
+      [
+        295,
+        "    def _get_vol_limit(volume_threshold: Union[tuple, dict, None]) -> Tuple[Optional[list], Optional[list], set]:"
+      ],
+      [
+        338,
+        "    def check_stock_limit("
+      ],
+      [
+        378,
+        "    def check_stock_suspended("
+      ],
+      [
+        404,
+        "    def is_stock_tradable("
+      ],
+      [
+        413,
+        "            self.check_stock_suspended(stock_id, start_time, end_time)"
+      ],
+      [
+        414,
+        "            or self.check_stock_limit(stock_id, start_time, end_time, direction)"
+      ],
+      [
+        417,
+        "    def check_order(self, order: Order) -> bool:"
+      ],
+      [
+        419,
+        "        return self.is_stock_tradable(order.stock_id, order.start_time, order.end_time, order.direction)"
+      ],
+      [
+        421,
+        "    def deal_order("
+      ],
+      [
+        457,
+        "            # 2) `trade_unit` of trade_cost will be lost in user account"
+      ],
+      [
+        465,
+        "    def get_quote_info("
+      ],
+      [
+        475,
+        "    def get_close("
+      ],
+      [
+        484,
+        "    def get_volume("
+      ],
+      [
+        494,
+        "    def get_deal_price("
+      ]
+    ],
+    "gen_key": [
+      [
+        16,
+        "def task_generator(tasks, generators) -> list:"
+      ],
+      [
+        53,
+        "class TaskGen(metaclass=abc.ABCMeta):"
+      ],
+      [
+        55,
+        "    The base class for generating different tasks"
+      ],
+      [
+        59,
+        "        input: a specific task template and rolling steps"
+      ],
+      [
+        72,
+        "    def generate(self, task: dict) -> List[dict]:"
+      ],
+      [
+        87,
+        "    def __call__(self, *args, **kwargs):"
+      ],
+      [
+        94,
+        "def handler_mod(task: dict, rolling_gen):"
+      ],
+      [
+        128,
+        "def trunc_segments(ta: TimeAdjuster, segments: Dict[str, pd.Timestamp], days, test_key=\"test\"):"
+      ],
+      [
+        142,
+        "class RollingGen(TaskGen):"
+      ],
+      [
+        143,
+        "    ROLL_EX = TimeAdjuster.SHIFT_EX  # fixed start date, expanding end date"
+      ],
+      [
+        144,
+        "    ROLL_SD = TimeAdjuster.SHIFT_SD  # fixed segments size, slide it from start date"
+      ],
+      [
+        146,
+        "    def __init__("
+      ],
+      [
+        148,
+        "        step: int = 40,"
+      ],
+      [
+        149,
+        "        rtype: str = ROLL_EX,"
+      ],
+      [
+        153,
+        "        trunc_days: int = None,"
+      ],
+      [
+        161,
+        "        step : int"
+      ],
+      [
+        162,
+        "            step to rolling"
+      ],
+      [
+        168,
+        "        trunc_days: int"
+      ],
+      [
+        173,
+        "        self.step = step"
+      ],
+      [
+        180,
+        "        self.trunc_days = trunc_days"
+      ],
+      [
+        183,
+        "    def _update_task_segs(self, task, segs):"
+      ],
+      [
+        189,
+        "    def gen_following_tasks(self, task: dict, test_end: pd.Timestamp) -> List[dict]:"
+      ],
+      [
+        212,
+        "                    if k == self.train_key and self.rtype == self.ROLL_EX:"
+      ],
+      [
+        217,
+        "                    segments[k] = self.ta.shift(seg, step=self.step, rtype=rtype)"
+      ],
+      [
+        230,
+        "    def generate(self, task: dict) -> List[dict]:"
+      ],
+      [
+        292,
+        "        segments[self.test_key] = (self.ta.get(test_start_idx), self.ta.get(test_start_idx + self.step - 1))"
+      ],
+      [
+        293,
+        "        if self.trunc_days is not None:"
+      ],
+      [
+        294,
+        "            trunc_segments(self.ta, segments, self.trunc_days, self.test_key)"
+      ],
+      [
+        306,
+        "class MultiHorizonGenBase(TaskGen):"
+      ],
+      [
+        307,
+        "    def __init__(self, horizon: List[int] = [5], label_leak_n=2):"
+      ],
+      [
+        328,
+        "    def set_horizon(self, task: dict, hr: int):"
+      ],
+      [
+        340,
+        "    def generate(self, task: dict):"
+      ]
+    ],
+    "pit_lines": [
+      [
+        1,
+        "# Copyright (c) Microsoft Corporation."
+      ],
+      [
+        2,
+        "# Licensed under the MIT License."
+      ],
+      [
+        3,
+        "\"\"\""
+      ],
+      [
+        4,
+        "Qlib follow the logic below to supporting point-in-time database"
+      ],
+      [
+        5,
+        ""
+      ],
+      [
+        6,
+        "For each stock, the format of its data is <observe_time, feature>. Expression Engine support calculation on such format of data"
+      ],
+      [
+        7,
+        ""
+      ],
+      [
+        8,
+        "To calculate the feature value f_t at a specific observe time t,  data with format <period_time, feature> will be used."
+      ],
+      [
+        9,
+        "For example, the average earning of last 4 quarters (period_time) on 20190719 (observe_time)"
+      ],
+      [
+        10,
+        ""
+      ],
+      [
+        11,
+        "The calculation of both <period_time, feature> and <observe_time, feature> data rely on expression engine. It consists of 2 phases."
+      ],
+      [
+        12,
+        "1) calculation <period_time, feature> at each observation time t and it will collasped into a point (just like a normal feature)"
+      ],
+      [
+        13,
+        "2) concatenate all th collasped data, we will get data with format <observe_time, feature>."
+      ],
+      [
+        14,
+        "Qlib will use the operator `P` to perform the collapse."
+      ],
+      [
+        15,
+        "\"\"\""
+      ],
+      [
+        16,
+        ""
+      ],
+      [
+        17,
+        "import numpy as np"
+      ],
+      [
+        18,
+        "import pandas as pd"
+      ],
+      [
+        19,
+        "from qlib.data.ops import ElemOperator"
+      ],
+      [
+        20,
+        "from qlib.log import get_module_logger"
+      ],
+      [
+        21,
+        "from .data import Cal"
+      ],
+      [
+        22,
+        ""
+      ],
+      [
+        23,
+        ""
+      ],
+      [
+        24,
+        "class P(ElemOperator):"
+      ],
+      [
+        25,
+        "    def _load_internal(self, instrument, start_index, end_index, freq):"
+      ],
+      [
+        26,
+        "        _calendar = Cal.calendar(freq=freq)"
+      ],
+      [
+        27,
+        "        resample_data = np.empty(end_index - start_index + 1, dtype=\"float32\")"
+      ],
+      [
+        28,
+        ""
+      ],
+      [
+        29,
+        "        for cur_index in range(start_index, end_index + 1):"
+      ],
+      [
+        30,
+        "            cur_time = _calendar[cur_index]"
+      ],
+      [
+        31,
+        "            # To load expression accurately, more historical data are required"
+      ],
+      [
+        32,
+        "            start_ws, end_ws = self.feature.get_extended_window_size()"
+      ],
+      [
+        33,
+        "            if end_ws > 0:"
+      ],
+      [
+        34,
+        "                raise ValueError("
+      ],
+      [
+        35,
+        "                    \"PIT database does not support referring to future period (e.g. expressions like `Ref('$$roewa_q', -1)` are not supported\""
+      ],
+      [
+        36,
+        "                )"
+      ],
+      [
+        37,
+        ""
+      ],
+      [
+        38,
+        "            # The calculated value will always the last element, so the end_offset is zero."
+      ],
+      [
+        39,
+        "            try:"
+      ],
+      [
+        40,
+        "                s = self._load_feature(instrument, -start_ws, 0, cur_time)"
+      ],
+      [
+        41,
+        "                resample_data[cur_index - start_index] = s.iloc[-1] if len(s) > 0 else np.nan"
+      ],
+      [
+        42,
+        "            except FileNotFoundError:"
+      ],
+      [
+        43,
+        "                get_module_logger(\"base\").warning(f\"WARN: period data not found for {str(self)}\")"
+      ],
+      [
+        44,
+        "                return pd.Series(dtype=\"float32\", name=str(self))"
+      ],
+      [
+        45,
+        ""
+      ],
+      [
+        46,
+        "        resample_series = pd.Series("
+      ],
+      [
+        47,
+        "            resample_data, index=pd.RangeIndex(start_index, end_index + 1), dtype=\"float32\", name=str(self)"
+      ],
+      [
+        48,
+        "        )"
+      ],
+      [
+        49,
+        "        return resample_series"
+      ],
+      [
+        50,
+        ""
+      ],
+      [
+        51,
+        "    def _load_feature(self, instrument, start_index, end_index, cur_time):"
+      ],
+      [
+        52,
+        "        return self.feature.load(instrument, start_index, end_index, cur_time)"
+      ],
+      [
+        53,
+        ""
+      ],
+      [
+        54,
+        "    def get_longest_back_rolling(self):"
+      ],
+      [
+        55,
+        "        # The period data will collapse as a normal feature. So no extending and looking back"
+      ],
+      [
+        56,
+        "        return 0"
+      ],
+      [
+        57,
+        ""
+      ],
+      [
+        58,
+        "    def get_extended_window_size(self):"
+      ],
+      [
+        59,
+        "        # The period data will collapse as a normal feature. So no extending and looking back"
+      ],
+      [
+        60,
+        "        return 0, 0"
+      ],
+      [
+        61,
+        ""
+      ],
+      [
+        62,
+        ""
+      ],
+      [
+        63,
+        "class PRef(P):"
+      ],
+      [
+        64,
+        "    def __init__(self, feature, period):"
+      ],
+      [
+        65,
+        "        super().__init__(feature)"
+      ],
+      [
+        66,
+        "        self.period = period"
+      ],
+      [
+        67,
+        ""
+      ],
+      [
+        68,
+        "    def __str__(self):"
+      ],
+      [
+        69,
+        "        return f\"{super().__str__()}[{self.period}]\""
+      ],
+      [
+        70,
+        ""
+      ],
+      [
+        71,
+        "    def _load_feature(self, instrument, start_index, end_index, cur_time):"
+      ],
+      [
+        72,
+        "        return self.feature.load(instrument, start_index, end_index, cur_time, self.period)"
+      ]
+    ]
+  },
+  "arch": {
+    "sha": "5ab73f66e3ea213e59aa605e84873e5aef142811",
+    "license_head": [
+      "# License",
+      "",
+      "**Copyright (c) 2017 Kevin Sheppard. All rights reserved.**",
+      "",
+      "Developed by: Kevin Sheppard (<kevin.sheppard@economics.ox.ac.uk>,  ",
+      "<kevin.k.sheppard@gmail.com>)"
+    ],
+    "boot_key": [
+      [
+        184,
+        "def optimal_block_length(x: ArrayLike1D | ArrayLike2D) -> pd.DataFrame:"
+      ],
+      [
+        2155,
+        "class CircularBlockBootstrap(IIDBootstrap):"
+      ],
+      [
+        2340,
+        "class StationaryBootstrap(CircularBlockBootstrap):"
+      ]
+    ],
+    "mc_key": [
+      [
+        53,
+        "def _bootstrap_class(bootstrap: str) -> type[CircularBlockBootstrap]:"
+      ],
+      [
+        71,
+        "def _check_data(name: str, value: object, **kwargs: Any) -> np.ndarray:"
+      ],
+      [
+        85,
+        "def _require_columns(name: str, arr: np.ndarray, minimum: int, value: object) -> None:"
+      ],
+      [
+        95,
+        "def _check_resampling("
+      ],
+      [
+        104,
+        "def _info_to_str("
+      ],
+      [
+        125,
+        "class _KernelVariance:"
+      ],
+      [
+        144,
+        "    def __init__(self, bootstrap: CircularBlockBootstrap, t: int) -> None:"
+      ],
+      [
+        167,
+        "    def _implied_kernel(bootstrap: CircularBlockBootstrap, t: int) -> Float64Array:"
+      ],
+      [
+        212,
+        "        def bartlett(lag: Float64Array) -> Float64Array:"
+      ],
+      [
+        223,
+        "    def __call__(self, x: Float64Array) -> Float64Array:"
+      ],
+      [
+        243,
+        "class MultipleComparison:"
+      ],
+      [
+        248,
+        "    def __init__(self) -> None:"
+      ],
+      [
+        256,
+        "    def bootstrap(self) -> CircularBlockBootstrap:"
+      ],
+      [
+        270,
+        "    def __str__(self) -> str:"
+      ],
+      [
+        273,
+        "    def __repr__(self) -> str:"
+      ],
+      [
+        276,
+        "    def _repr_html_(self) -> str:"
+      ],
+      [
+        279,
+        "    def reset(self) -> None:"
+      ],
+      [
+        286,
+        "class MCS(MultipleComparison):"
+      ],
+      [
+        340,
+        "    def __init__("
+      ],
+      [
+        399,
+        "    def _testing(self) -> bool:"
+      ],
+      [
+        404,
+        "    def _testing(self, value: bool) -> None:"
+      ],
+      [
+        407,
+        "    def _has_been_computed(self) -> None:"
+      ],
+      [
+        411,
+        "    def _format_pvalues(self, eliminated: Sequence[tuple[int, float]]) -> pd.DataFrame:"
+      ],
+      [
+        429,
+        "    def compute(self) -> None:"
+      ],
+      [
+        441,
+        "    def _compute_r(self) -> None:"
+      ],
+      [
+        503,
+        "    def _compute_max(self) -> None:"
+      ],
+      [
+        570,
+        "    def included(self) -> list[Hashable]:"
+      ],
+      [
+        587,
+        "    def excluded(self) -> list[Hashable]:"
+      ],
+      [
+        604,
+        "    def pvalues(self) -> pd.DataFrame:"
+      ],
+      [
+        621,
+        "class StepM(MultipleComparison):"
+      ],
+      [
+        701,
+        "    def __init__("
+      ],
+      [
+        752,
+        "    def compute(self) -> None:"
+      ],
+      [
+        778,
+        "    def superior_models(self) -> list[int] | Sequence[Hashable]:"
+      ],
+      [
+        796,
+        "class SPA(MultipleComparison, metaclass=DocStringInheritor):"
+      ],
+      [
+        918,
+        "    def __init__("
+      ]
+    ]
+  },
+  "alphalens": {
+    "sha": "f1468f161d1ef3cf8ff8225df07be7bec7701ff1",
+    "utils_key": [
+      [
+        31,
+        "class NonMatchingTimezoneError(Exception):"
+      ],
+      [
+        35,
+        "class MaxLossExceededError(Exception):"
+      ],
+      [
+        39,
+        "def rethrow(exception, additional_message):"
+      ],
+      [
+        54,
+        "def non_unique_bin_edges_error(func):"
+      ],
+      [
+        79,
+        "    def dec(*args, **kwargs):"
+      ],
+      [
+        91,
+        "def quantize_factor("
+      ],
+      [
+        147,
+        "    def quantile_calc(x, _quantiles, _bins, _zero_aware, _no_raise):"
+      ],
+      [
+        182,
+        "def infer_trading_calendar(factor_idx, prices_idx):"
+      ],
+      [
+        227,
+        "def compute_forward_returns("
+      ],
+      [
+        383,
+        "def backshift_returns_series(series, N):"
+      ],
+      [
+        416,
+        "def demean_forward_returns(factor_data, grouper=None):"
+      ],
+      [
+        457,
+        "def print_table(table, name=None, fmt=None):"
+      ],
+      [
+        491,
+        "def get_clean_factor("
+      ],
+      [
+        707,
+        "def get_clean_factor_and_forward_returns("
+      ],
+      [
+        896,
+        "def rate_of_return(period_ret, base_period):"
+      ],
+      [
+        923,
+        "def std_conversion(period_std, base_period):"
+      ],
+      [
+        948,
+        "def get_forward_returns_columns(columns, require_exact_day_multiple=False):"
+      ],
+      [
+        970,
+        "def timedelta_to_string(timedelta):"
+      ],
+      [
+        1003,
+        "def timedelta_strings_to_integers(sequence):"
+      ],
+      [
+        1020,
+        "def turnover_periods_from_columns(columns):"
+      ],
+      [
+        1032,
+        "def add_custom_calendar_timedelta(input, timedelta, freq):"
+      ],
+      [
+        1055,
+        "def make_naive_ts(t):"
+      ],
+      [
+        1059,
+        "def diff_custom_calendar_timedeltas(start, end, freq):"
+      ]
+    ],
+    "perf_key": [
+      [
+        28,
+        "def _reindex_to_freq(result, freq):"
+      ],
+      [
+        38,
+        "def factor_information_coefficient(factor_data, group_adjust=False, by_group=False):"
+      ],
+      [
+        64,
+        "    def src_ic(group):"
+      ],
+      [
+        90,
+        "def mean_information_coefficient("
+      ],
+      [
+        141,
+        "def factor_weights(factor_data, demeaned=True, group_adjust=False, equal_weight=False):"
+      ],
+      [
+        182,
+        "    def to_weights(group, _demeaned, _equal_weight):"
+      ],
+      [
+        227,
+        "def factor_returns("
+      ],
+      [
+        284,
+        "def factor_alpha_beta("
+      ],
+      [
+        363,
+        "def cumulative_returns(returns):"
+      ],
+      [
+        386,
+        "def positions(weights, period, freq=None):"
+      ],
+      [
+        487,
+        "def mean_return_by_quantile("
+      ],
+      [
+        558,
+        "def compute_mean_returns_spread(mean_returns, upper_quant, lower_quant, std_err=None):"
+      ],
+      [
+        617,
+        "def quantile_turnover(quantile_factor, quantile, period=1):"
+      ],
+      [
+        652,
+        "    def f(xs):"
+      ],
+      [
+        655,
+        "    def g(xs):"
+      ],
+      [
+        662,
+        "def factor_rank_autocorrelation(factor_data, period=1):"
+      ],
+      [
+        710,
+        "def common_start_returns("
+      ],
+      [
+        800,
+        "def average_cumulative_return_by_quantile("
+      ],
+      [
+        865,
+        "    def cumulative_return_around_event(q_fact, demean_by):"
+      ],
+      [
+        876,
+        "    def average_cumulative_return(q_fact, demean_by):"
+      ],
+      [
+        944,
+        "def factor_cumulative_returns("
+      ],
+      [
+        1017,
+        "def factor_positions("
+      ],
+      [
+        1092,
+        "def create_pyfolio_input("
+      ]
+    ]
+  },
+  "lean": {
+    "sha": "b8e3449b351389bdec58cd12b4c8995c02cef98e",
+    "date": "2026-12-24T15:08:39Z",
+    "license": "Apache-2.0",
+    "stars": 23200,
+    "msg": "Retry failed OCC option chain downloads in live trading (#10435)"
+  }
+}

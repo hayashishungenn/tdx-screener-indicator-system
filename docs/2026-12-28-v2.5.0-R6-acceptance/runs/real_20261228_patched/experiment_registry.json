@@ -1,0 +1,304 @@
+{
+  "registry_version": "r6-2026-12-28",
+  "status": "Research Only / HOLD",
+  "research_version": "v2.5.0-R6",
+  "selection_rule": "No best-parameter selection; every pre-registered variant, ablation, cost scenario and window is reported, including failed/abandoned attempts.",
+  "variants": [
+    {
+      "variant_key": "XG1_legacy",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_legacy_isolated_lt5",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "ablation_isolated_lt5",
+      "kind": "same_day_mainboard_count",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_legacy_resonance_ge10",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "ablation_resonance_ge10",
+      "kind": "same_day_mainboard_count",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_legacy_resonance_ge5",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "ablation_resonance_ge5",
+      "kind": "same_day_mainboard_count",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_main",
+      "strategy": "XG1",
+      "scope": "mainboard",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_no_c_lt_m60",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "ablation_no_C_lt_MA60",
+      "kind": "single_variable",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_no_no_crs",
+      "strategy": "XG1",
+      "scope": "legacy",
+      "variant": "ablation_no_NO_CRS",
+      "kind": "single_variable",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_price_only_active",
+      "strategy": "XG1",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_active",
+      "kind": "price_only_delisted_sensitivity_active",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG1_price_only_all",
+      "strategy": "XG1",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_all",
+      "kind": "price_only_delisted_sensitivity_all",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_kdj_filter",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "ablation_KDJ21_low_cross",
+      "kind": "single_variable_filter",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_kdj_macd_resonance",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "ablation_KDJ_MACD_resonance",
+      "kind": "single_variable_filter",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_legacy",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_macd_filter",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "ablation_MACD_underwater_cross",
+      "kind": "single_variable_filter",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_main",
+      "strategy": "XG2",
+      "scope": "mainboard",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_price_only_active",
+      "strategy": "XG2",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_active",
+      "kind": "price_only_delisted_sensitivity_active",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_price_only_all",
+      "strategy": "XG2",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_all",
+      "kind": "price_only_delisted_sensitivity_all",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_wave_prio",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "ablation_WAVE_PRIO",
+      "kind": "MA30_5d_slope_up",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG2_weak_rebound",
+      "strategy": "XG2",
+      "scope": "legacy",
+      "variant": "ablation_weak_rebound",
+      "kind": "MA30_5d_slope_down",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_S_DROP2",
+      "strategy": "XG4",
+      "scope": "legacy",
+      "variant": "ablation_S_DROP2",
+      "kind": "sub_trigger",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_S_GAPUP",
+      "strategy": "XG4",
+      "scope": "legacy",
+      "variant": "ablation_S_GAPUP",
+      "kind": "sub_trigger",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_S_HALVE",
+      "strategy": "XG4",
+      "scope": "legacy",
+      "variant": "ablation_S_HALVE",
+      "kind": "sub_trigger",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_legacy",
+      "strategy": "XG4",
+      "scope": "legacy",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_main",
+      "strategy": "XG4",
+      "scope": "mainboard",
+      "variant": "baseline",
+      "kind": "frozen_formula_wide_bound_no_st_backfill",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_price_only_active",
+      "strategy": "XG4",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_active",
+      "kind": "price_only_delisted_sensitivity_active",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    },
+    {
+      "variant_key": "XG4_price_only_all",
+      "strategy": "XG4",
+      "scope": "price_only",
+      "variant": "delisted_sensitivity_all",
+      "kind": "price_only_delisted_sensitivity_all",
+      "adopted_as": "pre_registered_variant_not_selected_by_performance"
+    }
+  ],
+  "variant_count": 25,
+  "cost_scenarios": [
+    "baseline",
+    "gross",
+    "high",
+    "high30",
+    "low",
+    "stamp_flat_0_05",
+    "stamp_flat_0_10"
+  ],
+  "windows": [
+    "full_2016_2026",
+    "last_1000d",
+    "last_500d",
+    "test_2024_2026",
+    "train_2016_2020",
+    "valid_2021_2023"
+  ],
+  "capacities": [
+    5,
+    10,
+    50
+  ],
+  "bootstrap": {
+    "resamples": 1000,
+    "block_length": "ppw_optimal",
+    "min_block_length_mode": "holding_days",
+    "sensitivity_block_lengths": [
+      5,
+      20
+    ],
+    "seed": 20261227,
+    "method": "stationary",
+    "batch_method": "iid_signal_day"
+  },
+  "attempts": [
+    {
+      "id": "R1-NAV-DUP-OVERWRITE",
+      "stage": "R1",
+      "status": "failed_and_fixed",
+      "note": "同标的重复信号覆盖持仓导致NAV为负；增加already_held拒买与NAV非负断言，废弃旧运行目录"
+    },
+    {
+      "id": "R1-CASH-OVERDRAW",
+      "stage": "R1",
+      "status": "failed_and_fixed",
+      "note": "固定槽位预算超过剩余现金导致现金为负；改为预算约束并保留no_cash分支"
+    },
+    {
+      "id": "R2-CE-R2-01..10",
+      "stage": "R2",
+      "status": "failed_and_fixed",
+      "note": "10项R2反例已在R3修复并复跑；反例脚本保留为回归测试"
+    },
+    {
+      "id": "R3-CE-R3-01..08",
+      "stage": "R3",
+      "status": "fixed_in_R5",
+      "note": "强弱市1日前视、开盘收盘泄露、窗口KeyError、gpcw覆盖gbbq、佣金含税费、XG4 top_ok等；R4半成品+R5补全"
+    },
+    {
+      "id": "R4-INTERRUPTED",
+      "stage": "R4",
+      "status": "interrupted_not_accepted",
+      "note": "R4中断候选未验收，仅71源文件+1合成输入；R5原位延续并重跑全部验收"
+    },
+    {
+      "id": "R5-CONSERVATIVE-LIMIT-BOUND",
+      "stage": "R5",
+      "status": "adopted_as_sensitivity_not_selection",
+      "note": "历史ST状态unknown，乐观上界/保守下界并列披露，不据此选择参数或门槛"
+    },
+    {
+      "id": "R6-P0-P1-REMEDIATION",
+      "stage": "R6",
+      "status": "fixed_and_documented",
+      "note": "滑点钳制/止盈漏判/配股隔离/退市日期与回收率/100股整手+5元保底/走步2016-2026/PPW+DSR/漏斗/除权事件全部修复并回归"
+    },
+    {
+      "id": "PARAM-GRID-SEARCH",
+      "stage": "R6",
+      "status": "not_performed_prohibited",
+      "note": "未做参数网格搜索；生产公式与门槛冻结；全部变体预先登记并全量披露"
+    }
+  ],
+  "blind_sample_labels": {
+    "full_2016_2026": "viewed_non_blind",
+    "last_1000d": "viewed_non_blind",
+    "last_500d": "viewed_non_blind",
+    "test_2024_2026": "viewed_non_blind",
+    "train_2016_2020": "viewed_non_blind",
+    "valid_2021_2023": "viewed_non_blind",
+    "post_20261228_future": "pre_registered_not_evaluated_blind_holdout",
+    "note": "None of the evaluated historical windows are blind out-of-sample; R1-R6 iterations viewed them. Only post-20261228 is pre-registered future holdout."
+  },
+  "walk_forward_note": "Single non-redundant purged walk-forward fold set covers 2018-2026; rolling and expanding share identical test windows because production parameters are frozen; train_rows_expanding reports the true growing length."
+}

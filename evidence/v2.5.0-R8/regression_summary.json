@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-29 12:00:04",
+  "research_version": "v2.5.0-R8",
+  "status": "HOLD / Research Only",
+  "r7_existing_count_expected": 19,
+  "r7_passed": true,
+  "r8_passed": true,
+  "total_passed": 2,
+  "total_failed": 0,
+  "blocked": 0,
+  "suites": [
+    {
+      "suite": "R7_existing_19_test_r6_fixes",
+      "command": [
+        "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_r6_fixes"
+      ],
+      "cwd": "D:\\Projects\\tdx-screener-indicator-system\\research\\backtest",
+      "returncode": 0,
+      "elapsed_sec": 1.122,
+      "ran": 19,
+      "elapsed_sec_reported": 0.412,
+      "ok_tail": true,
+      "skipped_lines": 0,
+      "expected_failure_lines": 0,
+      "failure_lines": 0,
+      "error_lines": 0,
+      "ok_lines": 19,
+      "expected_count": 19,
+      "count_matches": true,
+      "passed": true,
+      "log": "evidence/v2.5.0-R8/regression_r7_19.txt",
+      "log_sha256": "e941f47b0c324ed080a117fcd94675cca67cec4ce7b0ef79a6d385b493fd6171",
+      "evidence_state": "真实"
+    },
+    {
+      "suite": "R8_new_gate_regressions",
+      "command": [
+        "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_r8_gates"
+      ],
+      "cwd": "D:\\Projects\\tdx-screener-indicator-system\\scripts",
+      "returncode": 0,
+      "elapsed_sec": 0.177,
+      "ran": 15,
+      "elapsed_sec_reported": 0.009,
+      "ok_tail": true,
+      "skipped_lines": 0,
+      "expected_failure_lines": 0,
+      "failure_lines": 0,
+      "error_lines": 0,
+      "ok_lines": 15,
+      "expected_count": null,
+      "count_matches": true,
+      "passed": true,
+      "log": "evidence/v2.5.0-R8/regression_r8_gates.txt",
+      "log_sha256": "37f8a01909c64e9c1e12df35aa60ccd49b0f5fab920c80e4fb8e44b3babfea94",
+      "evidence_state": "真实"
+    }
+  ],
+  "r8_gate_test_coverage": [
+    "缺失ST时点失败关闭",
+    "缺失融资融券资格失败关闭",
+    "缺失流通股本失败关闭",
+    "规则生效期防误套(2026限价/两融披露/印花税/过户费)",
+    "合成数据防冒充真实证据",
+    "四态标签严格校验",
+    "PBO/DSR前提不足拒算",
+    "只读数据库防写入保护"
+  ],
+  "all_ok": true
+}

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-29 12:49:03",
+  "research_version": "v2.5.0-R8",
+  "baseline_version": "v2.5.0-R7",
+  "continuation_scope": "R8 续验：补齐真实只读库 500/1000 日走步（可执行代理验证，PIT失败关闭降级）",
+  "status": "HOLD / Research Only",
+  "original_r7_freeze": {
+    "manifest_total": 36,
+    "matched": 36,
+    "mismatched": 0,
+    "missing": 0,
+    "all_match": true,
+    "verdict": "HOLD / Research Only",
+    "evidence_state": "真实"
+  },
+  "original_r8_freeze": {
+    "manifest_total": 27,
+    "matched": 27,
+    "mismatched": 0,
+    "missing": 0,
+    "all_match": true,
+    "verdict": "HOLD / Research Only",
+    "fail_closed_gates": [
+      "G-03",
+      "G-04",
+      "G-05"
+    ],
+    "evidence_state": "真实"
+  },
+  "original_r8_existing_preserved": {
+    "manifest_file": "D:\\Projects\\tdx-screener-indicator-system\\evidence\\v2.5.0-R8\\r8_manifest_sha256.json",
+    "manifest_sha256": "7fa3e194d56c6597a6d335d74b588c1cb22226610f91318ef05d4df30e5dbe92",
+    "evidence_state": "真实"
+  },
+  "database": {
+    "path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "bytes": 3426447360,
+    "mtime_epoch": 1798445145.3814201,
+    "sha256": "4995c3fa1755ab9ed63d7196bce30c49103ead6369c13204d423da42a222db47",
+    "matches_original_r8": true,
+    "matches_r7": true,
+    "stat_unchanged": true,
+    "side_files_present": [],
+    "query_only_probe": true,
+    "evidence_state": "真实",
+    "query_only_flag": 1,
+    "trading_days_2016_2026": 2670,
+    "write_blocked": true,
+    "write_error": "attempt to write a readonly database"
+  },
+  "resource_at_start": {
+    "captured_at": "2026-12-29 12:49:02",
+    "available_gib": 9.196,
+    "total_gib": 31.184,
+    "used_percent": 70.5,
+    "other_heavy_backtests": [],
+    "source": "psutil",
+    "heavy_gate_pass_10gib": false
+  },
+  "git": {
+    "branch": "main",
+    "head": "0fe360257993ce702d85fbd100f1baae39eda459",
+    "status_short": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? scripts/r8_common.py\n?? scripts/r8_cont_prepare.py\n?? scripts/r8_finalize.py\n?? scripts/r8_gates.py\n?? scripts/r8_stage0_inventory.py\n?? scripts/r8_stage1_pit_gates.py\n?? scripts/r8_stage2_indicator_walkforward.py\n?? scripts/r8_stage2_walkforward.py\n?? scripts/r8_stage3_boundaries.py\n?? scripts/r8_stage4_multiple_testing.py\n?? scripts/r8_stage5_regression.py\n?? scripts/test_r8_gates.py",
+    "worktrees": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main"
+  },
+  "output_location": {
+    "supervisor_existing_evidence_dir": "evidence/v2.5.0-R8",
+    "continuation_evidence_dir": "evidence/v2.5.0-R8-resume-20261229",
+    "no_overwrite_of_existing": true
+  },
+  "gate": {
+    "original_frozen_ok": true,
+    "db_readonly_ok": true,
+    "heavy_resource_gate_now": {
+      "passed": false,
+      "available_gib": 9.196,
+      "threshold_gib": 10.0,
+      "other_heavy_backtests": [],
+      "note": "资源不足，重任务暂停并保留阶段证据"
+    },
+    "status": "PASS"
+  }
+}

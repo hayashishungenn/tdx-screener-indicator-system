@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-29 09:19:05",
+  "git": {
+    "branch": "main",
+    "head": "0fe360257993ce702d85fbd100f1baae39eda459",
+    "status_short": "?? AGENTS.md\n?? docs/\n?? evidence/\n?? \"research/weekly/2026-12-24-TDX-Helium-P0-\\346\\227\\266\\347\\202\\271\\345\\244\\215\\346\\235\\203\\344\\270\\216\\345\\205\\254\\345\\274\\217\\345\\274\\225\\346\\223\\216\\346\\225\\264\\346\\224\\271\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"\n?? \"research/weekly/2026-12-24-\\344\\270\\273\\346\\235\\277\\351\\200\\211\\350\\202\\241\\345\\233\\236\\346\\265\\213\\347\\234\\237\\345\\256\\236\\346\\200\\247\\344\\270\\216\\345\\221\\250\\346\\261\\240\\344\\273\\273\\345\\212\\241\\344\\271\\246.md\"",
+    "worktrees": "worktree D:/Projects/tdx-screener-indicator-system\nHEAD 0fe360257993ce702d85fbd100f1baae39eda459\nbranch refs/heads/main",
+    "remotes": "origin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (fetch)\norigin\thttps://github.com/hayashishungenn/tdx-screener-indicator-system.git (push)"
+  },
+  "repo_hygiene": {
+    "github_workflows": [],
+    "pycache_dirs": [],
+    "pyc_files": [],
+    "temp_dirs_remaining": [],
+    "evidence_files_count": 37,
+    "git_unmodified_vs_g0_head": true,
+    "branch_is_main": true,
+    "single_worktree": true
+  }
+}

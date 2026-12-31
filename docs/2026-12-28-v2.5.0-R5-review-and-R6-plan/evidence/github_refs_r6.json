@@ -1,0 +1,1093 @@
+{
+  "ricequant/rqalpha": {
+    "repo": "ricequant/rqalpha",
+    "url": "https://github.com/ricequant/rqalpha",
+    "stars": 6959,
+    "license": "NOASSERTION",
+    "default_branch": "master",
+    "latest_commit_sha": "4384c20ad791a2b72491eff3b8abfeefefb13b1f",
+    "latest_commit_date": "2026-12-10T05:50:40Z",
+    "latest_commit_msg": "Merge pull request #1069 from ricequant/develop",
+    "files": {
+      "rqalpha/mod/rqalpha_mod_sys_simulation/matcher.py": {
+        "exists": false,
+        "error": "Command '['gh', 'api', 'repos/ricequant/rqalpha/contents/rqalpha/mod/rqalpha_mod_sys_simulation/matcher.py?ref=4384c20ad791a2b72491eff3b8abfeefefb13b1f']' retur"
+      },
+      "rqalpha/mod/rqalpha_mod_sys_simulation/slippage.py": {
+        "exists": true,
+        "lines": 112,
+        "file_last_commit_sha": "5fb9aad2fb03",
+        "file_last_commit_date": "2026-10-09T06:22:02Z",
+        "file_last_commit_msg": "Merge pull request #1045 from ricequant/RQSDK-881",
+        "key_defs": [
+          [
+            32,
+            "class SlippageDecider(object):"
+          ],
+          [
+            33,
+            "def __init__(self, module_name, rate):"
+          ],
+          [
+            48,
+            "def get_trade_price(self, order, price):"
+          ],
+          [
+            52,
+            "class BaseSlippage(ABC):"
+          ],
+          [
+            54,
+            "def get_trade_price(self, order: Order, price: float) -> float:"
+          ],
+          [
+            58,
+            "class PriceRatioSlippage(BaseSlippage):"
+          ],
+          [
+            59,
+            "def __init__(self, rate=0.):"
+          ],
+          [
+            66,
+            "def get_trade_price(self, order: Order, price: float) -> float:"
+          ],
+          [
+            81,
+            "class TickSizeSlippage(BaseSlippage):"
+          ],
+          [
+            82,
+            "def __init__(self, rate=0.):"
+          ],
+          [
+            88,
+            "def get_trade_price(self, order: Order, price: float) -> float:"
+          ],
+          [
+            103,
+            "class LimitPriceSlippage(BaseSlippage):"
+          ],
+          [
+            105,
+            "def __init__(self, _):"
+          ],
+          [
+            108,
+            "def get_trade_price(self, order: Order, price: float) -> float:"
+          ]
+        ]
+      },
+      "rqalpha/mod/rqalpha_mod_sys_transaction_cost/deciders.py": {
+        "exists": true,
+        "lines": 195,
+        "file_last_commit_sha": "ee7c38c0b23b",
+        "file_last_commit_date": "2026-09-07T10:29:07Z",
+        "file_last_commit_msg": "feat: support ETF commission profiles (#1035)",
+        "key_defs": [
+          [
+            32,
+            "class AbstractStockTransactionCostDecider(AbstractTransactionCostDecider):"
+          ],
+          [
+            33,
+            "def batch_estimate(self, delta_quantities: Series, prices: Series) -> Series:"
+          ],
+          [
+            37,
+            "class CommissionProfile(NamedTuple):"
+          ],
+          [
+            42,
+            "class CommissionMixin:"
+          ],
+          [
+            45,
+            "def _calculate_commission("
+          ],
+          [
+            71,
+            "class StockTransactionCostDecider(CommissionMixin, AbstractStockTransactionCostDecider):"
+          ],
+          [
+            72,
+            "def __init__(self, commission_multiplier, min_commission, tax_multiplier, pit_tax, event_bus):"
+          ],
+          [
+            85,
+            "def _update_tax_rate(self, event):"
+          ],
+          [
+            91,
+            "def _calc_commission(self, args: TransactionCostArgs) -> float:"
+          ],
+          [
+            106,
+            "def _calc_tax(self, args: TransactionCostArgs) -> float:"
+          ],
+          [
+            112,
+            "def calc(self, args: TransactionCostArgs) -> TransactionCost:"
+          ],
+          [
+            115,
+            "def batch_estimate(self, delta_quantities: Series, prices: Series) -> Series:"
+          ],
+          [
+            121,
+            "class ETFTransactionCostDecider(CommissionMixin, AbstractStockTransactionCostDecider):"
+          ],
+          [
+            124,
+            "def __init__("
+          ],
+          [
+            134,
+            "def _get_profile(self, instrument: Instrument) -> CommissionProfile:"
+          ],
+          [
+            142,
+            "def _calc_commission(self, args: TransactionCostArgs) -> float:"
+          ],
+          [
+            149,
+            "def calc(self, args: TransactionCostArgs) -> TransactionCost:"
+          ],
+          [
+            152,
+            "def batch_estimate(self, delta_quantities: Series, prices: Series) -> Series:"
+          ],
+          [
+            166,
+            "class FuturesTransactionCostDecider(AbstractTransactionCostDecider):"
+          ],
+          [
+            167,
+            "def __init__(self, commission_multiplier):"
+          ],
+          [
+            173,
+            "def _calc_commission(self, args: TransactionCostArgs) -> float:"
+          ],
+          [
+            194,
+            "def calc(self, args: TransactionCostArgs) -> TransactionCost:"
+          ]
+        ]
+      },
+      "rqalpha/mod/rqalpha_mod_sys_accounts/position_model.py": {
+        "exists": true,
+        "lines": 748,
+        "file_last_commit_sha": "5fb9aad2fb03",
+        "file_last_commit_date": "2026-10-09T06:22:02Z",
+        "file_last_commit_msg": "Merge pull request #1045 from ricequant/RQSDK-881",
+        "key_defs": [
+          [
+            42,
+            "def _int_to_date(d):"
+          ],
+          [
+            48,
+            "class StockPosition(Position):"
+          ],
+          [
+            65,
+            "def __init__(self, instrument, direction, init_quantity=0, init_price=None):"
+          ],
+          [
+            80,
+            "def unadjusted_prev_close(self) -> float:"
+          ],
+          [
+            86,
+            "def dividend_receivable(self) -> float:"
+          ],
+          [
+            93,
+            "def equity(self) -> float:"
+          ],
+          [
+            100,
+            "def market_value_local(self) -> float:"
+          ],
+          [
+            104,
+            "def trading_pnl(self) -> float:"
+          ],
+          [
+            109,
+            "def position_pnl(self) -> float:"
+          ],
+          [
+            118,
+            "def closable(self) -> int:"
+          ],
+          [
+            126,
+            "def set_state(self, state):"
+          ],
+          [
+            133,
+            "def get_state(self):"
+          ],
+          [
+            147,
+            "def _restore_historical_dividends(historical_dividends):"
+          ],
+          [
+            159,
+            "def before_trading(self, trading_date: date) -> float:"
+          ],
+          [
+            173,
+            "def apply_trade(self, trade: Trade) -> Tuple[float, float]:"
+          ],
+          [
+            182,
+            "def settlement(self, trading_date: date) -> float:"
+          ],
+          [
+            229,
+            "def _market_tplus(self):"
+          ],
+          [
+            233,
+            "def _all_dividends(self) -> Optional[ndarray]:"
+          ],
+          [
+            238,
+            "def _all_splits(self) -> Optional[ndarray]:"
+          ],
+          [
+            246,
+            "def _get_dividends_or_splits(self, events: Optional[ndarray], trading_date: date, date_field: str):"
+          ],
+          [
+            258,
+            "def _handle_dividend_book_closure(self, trading_date: date, data_proxy: DataProxy) -> float:"
+          ],
+          [
+            276,
+            "def _handle_dividend_payable(self, trading_date: date) -> float:"
+          ],
+          [
+            298,
+            "def _get_split_ratio(self, splits) -> Decimal:"
+          ],
+          [
+            312,
+            "def _handle_split(self, trading_date, data_proxy) -> float:"
+          ],
+          [
+            328,
+            "def _after_position_queue_updated(self, trade: Trade, close_details: List[Tuple[date, int]]):"
+          ],
+          [
+            332,
+            "def _pay_dividend_tax(self, trading_dt: datetime, close_details: List[Tuple[date, int]]):"
+          ],
+          [
+            361,
+            "class FuturePosition(Position):"
+          ],
+          [
+            371,
+            "def __init__(self, instrument, direction, init_quantity=0, init_price=None):"
+          ],
+          [
+            378,
+            "def contract_multiplier(self):"
+          ],
+          [
+            382,
+            "def margin_rate(self) -> float:"
+          ]
+        ]
+      }
+    }
+  },
+  "microsoft/qlib": {
+    "repo": "microsoft/qlib",
+    "url": "https://github.com/microsoft/qlib",
+    "stars": 51635,
+    "license": "MIT",
+    "default_branch": "main",
+    "latest_commit_sha": "8a165037314818e6d6b93dc165841e5582063a74",
+    "latest_commit_date": "2026-12-07T05:07:10Z",
+    "latest_commit_msg": "fix(security): add optional restricted Serializable loading (#2416)",
+    "files": {
+      "qlib/backtest/exchange.py": {
+        "exists": true,
+        "lines": 958,
+        "file_last_commit_sha": "1b426503fc71",
+        "file_last_commit_date": "2025-08-07T07:04:37Z",
+        "file_last_commit_msg": "feat: data improve, support parquet (#1966)",
+        "key_defs": [
+          [
+            28,
+            "class Exchange:"
+          ],
+          [
+            38,
+            "def __init__("
+          ],
+          [
+            201,
+            "def get_quote_from_qlib(self) -> None:"
+          ],
+          [
+            262,
+            "def _get_limit_type(self, limit_threshold: Union[tuple, float, None]) -> str:"
+          ],
+          [
+            273,
+            "def _update_limit(self, limit_threshold: Union[Tuple, float, None]) -> None:"
+          ],
+          [
+            295,
+            "def _get_vol_limit(volume_threshold: Union[tuple, dict, None]) -> Tuple[Optional[list], Optional[lis"
+          ],
+          [
+            338,
+            "def check_stock_limit("
+          ],
+          [
+            378,
+            "def check_stock_suspended("
+          ],
+          [
+            404,
+            "def is_stock_tradable("
+          ],
+          [
+            417,
+            "def check_order(self, order: Order) -> bool:"
+          ],
+          [
+            421,
+            "def deal_order("
+          ],
+          [
+            465,
+            "def get_quote_info("
+          ],
+          [
+            475,
+            "def get_close("
+          ],
+          [
+            484,
+            "def get_volume("
+          ],
+          [
+            494,
+            "def get_deal_price("
+          ],
+          [
+            516,
+            "def get_factor("
+          ],
+          [
+            534,
+            "def generate_amount_position_from_weight_position("
+          ],
+          [
+            589,
+            "def get_real_deal_amount(self, current_amount: float, target_amount: float, factor: float | None = N"
+          ],
+          [
+            611,
+            "def generate_order_for_target_amount_position("
+          ],
+          [
+            679,
+            "def calculate_amount_position_value("
+          ],
+          [
+            712,
+            "def _get_factor_or_raise_error("
+          ],
+          [
+            728,
+            "def get_amount_of_trade_unit("
+          ],
+          [
+            761,
+            "def round_amount_by_trade_unit("
+          ],
+          [
+            786,
+            "def _clip_amount_by_volume(self, order: Order, dealt_order_amount: dict) -> Optional[float]:"
+          ],
+          [
+            834,
+            "def _get_buy_amount_by_cash_limit(self, trade_price: float, cash: float, cost_ratio: float) -> float"
+          ],
+          [
+            859,
+            "def _calc_trade_info_by_order("
+          ],
+          [
+            954,
+            "def get_order_helper(self) -> OrderHelper:"
+          ]
+        ]
+      },
+      "qlib/data/pit.py": {
+        "exists": true,
+        "lines": 72,
+        "file_last_commit_sha": "3097dcc9953b",
+        "file_last_commit_date": "2026-03-10T12:45:38Z",
+        "file_last_commit_msg": "fix(security): use RestrictedUnpickler in load_instance (#2153)",
+        "key_defs": [
+          [
+            24,
+            "class P(ElemOperator):"
+          ],
+          [
+            25,
+            "def _load_internal(self, instrument, start_index, end_index, freq):"
+          ],
+          [
+            51,
+            "def _load_feature(self, instrument, start_index, end_index, cur_time):"
+          ],
+          [
+            54,
+            "def get_longest_back_rolling(self):"
+          ],
+          [
+            58,
+            "def get_extended_window_size(self):"
+          ],
+          [
+            63,
+            "class PRef(P):"
+          ],
+          [
+            64,
+            "def __init__(self, feature, period):"
+          ],
+          [
+            68,
+            "def __str__(self):"
+          ],
+          [
+            71,
+            "def _load_feature(self, instrument, start_index, end_index, cur_time):"
+          ]
+        ]
+      },
+      "qlib/workflow/task/gen.py": {
+        "exists": true,
+        "lines": 352,
+        "file_last_commit_sha": "7c95268c0c17",
+        "file_last_commit_date": "2026-10-08T09:49:08Z",
+        "file_last_commit_msg": "fix(security)!: harden artifact serialization and loading (#2339)",
+        "key_defs": [
+          [
+            16,
+            "def task_generator(tasks, generators) -> list:"
+          ],
+          [
+            53,
+            "class TaskGen(metaclass=abc.ABCMeta):"
+          ],
+          [
+            72,
+            "def generate(self, task: dict) -> List[dict]:"
+          ],
+          [
+            87,
+            "def __call__(self, *args, **kwargs):"
+          ],
+          [
+            94,
+            "def handler_mod(task: dict, rolling_gen):"
+          ],
+          [
+            128,
+            "def trunc_segments(ta: TimeAdjuster, segments: Dict[str, pd.Timestamp], days, test_key=\"test\"):"
+          ],
+          [
+            142,
+            "class RollingGen(TaskGen):"
+          ],
+          [
+            146,
+            "def __init__("
+          ],
+          [
+            183,
+            "def _update_task_segs(self, task, segs):"
+          ],
+          [
+            189,
+            "def gen_following_tasks(self, task: dict, test_end: pd.Timestamp) -> List[dict]:"
+          ],
+          [
+            230,
+            "def generate(self, task: dict) -> List[dict]:"
+          ],
+          [
+            306,
+            "class MultiHorizonGenBase(TaskGen):"
+          ],
+          [
+            307,
+            "def __init__(self, horizon: List[int] = [5], label_leak_n=2):"
+          ],
+          [
+            328,
+            "def set_horizon(self, task: dict, hr: int):"
+          ],
+          [
+            340,
+            "def generate(self, task: dict):"
+          ]
+        ]
+      }
+    }
+  },
+  "bashtage/arch": {
+    "repo": "bashtage/arch",
+    "url": "https://github.com/bashtage/arch",
+    "stars": 1753,
+    "license": "NOASSERTION",
+    "default_branch": "main",
+    "latest_commit_sha": "5ab73f66e3ea213e59aa605e84873e5aef142811",
+    "latest_commit_date": "2026-12-24T06:56:37Z",
+    "latest_commit_msg": "Merge pull request #1075 from bashtage/wip-collinear-test-statsmodels",
+    "files": {
+      "arch/bootstrap/base.py": {
+        "exists": true,
+        "lines": 2872,
+        "file_last_commit_sha": "6b870306d241",
+        "file_last_commit_date": "2026-12-21T08:29:15Z",
+        "file_last_commit_msg": "DOC: Clarify bootstrap reuse after reset",
+        "key_defs": [
+          [
+            91,
+            "class _IntervalOptions(NamedTuple):"
+          ],
+          [
+            102,
+            "def _get_prng_state("
+          ],
+          [
+            112,
+            "def _get_random_integers("
+          ],
+          [
+            127,
+            "def _single_optimal_block(x: Float64Array) -> tuple[float, float]:"
+          ],
+          [
+            184,
+            "def optimal_block_length(x: ArrayLike1D | ArrayLike2D) -> pd.DataFrame:"
+          ],
+          [
+            282,
+            "def _get_acceleration(jk_params: Float64Array) -> Float64Array2D:"
+          ],
+          [
+            321,
+            "def _loo_jackknife("
+          ],
+          [
+            371,
+            "def _check_block_size(block_size: Any, integer: bool = True) -> int | float:"
+          ],
+          [
+            403,
+            "def _replication_dtype(base: np.ndarray) -> type:"
+          ],
+          [
+            413,
+            "def _check_real_statistic(base: np.ndarray) -> None:"
+          ],
+          [
+            423,
+            "def _is_bool_array(value: Any) -> bool:"
+          ],
+          [
+            428,
+            "def _check_null(null: Any) -> Float64Array:"
+          ],
+          [
+            479,
+            "def _broadcast_null(null: Any, null_arr: Float64Array, num_params: int) -> Float64Array:"
+          ],
+          [
+            497,
+            "def _check_extra_kwargs("
+          ],
+          [
+            534,
+            "def _add_extra_kwargs("
+          ],
+          [
+            564,
+            "class IIDBootstrap(metaclass=DocStringInheritor):"
+          ],
+          [
+            655,
+            "def __init__("
+          ],
+          [
+            706,
+            "def __str__(self) -> str:"
+          ],
+          [
+            712,
+            "def __repr__(self) -> str:"
+          ],
+          [
+            715,
+            "def _repr_html_(self) -> str:"
+          ],
+          [
+            723,
+            "def generator(self) -> Generator | RandomState:"
+          ],
+          [
+            736,
+            "def generator(self, value: Generator | RandomState) -> None:"
+          ],
+          [
+            740,
+            "def index(self) -> BootstrapIndexT:"
+          ],
+          [
+            747,
+            "def state(self) -> RandomStateState | Mapping[str, Any]:"
+          ],
+          [
+            765,
+            "def state(self, value: RandomStateState | Mapping[str, Any]) -> None:"
+          ],
+          [
+            774,
+            "def reset(self, use_seed: bool = True) -> None:"
+          ],
+          [
+            798,
+            "def bootstrap("
+          ],
+          [
+            852,
+            "def _check_sampling(self) -> None:"
+          ],
+          [
+            861,
+            "def _iterate("
+          ],
+          [
+            868,
+            "def conf_int("
+          ]
+        ]
+      },
+      "arch/bootstrap/multiple_comparison.py": {
+        "exists": true,
+        "lines": 1312,
+        "file_last_commit_sha": "7c797fcd53a3",
+        "file_last_commit_date": "2026-10-23T05:10:18Z",
+        "file_last_commit_msg": "BUG: Return Python ints from StepM.superior_models after the first step",
+        "key_defs": [
+          [
+            53,
+            "def _bootstrap_class(bootstrap: str) -> type[CircularBlockBootstrap]:"
+          ],
+          [
+            71,
+            "def _check_data(name: str, value: object, **kwargs: Any) -> np.ndarray:"
+          ],
+          [
+            85,
+            "def _require_columns(name: str, arr: np.ndarray, minimum: int, value: object) -> None:"
+          ],
+          [
+            95,
+            "def _check_resampling("
+          ],
+          [
+            104,
+            "def _info_to_str("
+          ],
+          [
+            125,
+            "class _KernelVariance:"
+          ],
+          [
+            144,
+            "def __init__(self, bootstrap: CircularBlockBootstrap, t: int) -> None:"
+          ],
+          [
+            167,
+            "def _implied_kernel(bootstrap: CircularBlockBootstrap, t: int) -> Float64Array:"
+          ],
+          [
+            212,
+            "def bartlett(lag: Float64Array) -> Float64Array:"
+          ],
+          [
+            223,
+            "def __call__(self, x: Float64Array) -> Float64Array:"
+          ],
+          [
+            243,
+            "class MultipleComparison:"
+          ],
+          [
+            248,
+            "def __init__(self) -> None:"
+          ],
+          [
+            256,
+            "def bootstrap(self) -> CircularBlockBootstrap:"
+          ],
+          [
+            270,
+            "def __str__(self) -> str:"
+          ],
+          [
+            273,
+            "def __repr__(self) -> str:"
+          ],
+          [
+            276,
+            "def _repr_html_(self) -> str:"
+          ],
+          [
+            279,
+            "def reset(self) -> None:"
+          ],
+          [
+            286,
+            "class MCS(MultipleComparison):"
+          ],
+          [
+            340,
+            "def __init__("
+          ],
+          [
+            399,
+            "def _testing(self) -> bool:"
+          ],
+          [
+            404,
+            "def _testing(self, value: bool) -> None:"
+          ],
+          [
+            407,
+            "def _has_been_computed(self) -> None:"
+          ],
+          [
+            411,
+            "def _format_pvalues(self, eliminated: Sequence[tuple[int, float]]) -> pd.DataFrame:"
+          ],
+          [
+            429,
+            "def compute(self) -> None:"
+          ],
+          [
+            441,
+            "def _compute_r(self) -> None:"
+          ],
+          [
+            503,
+            "def _compute_max(self) -> None:"
+          ],
+          [
+            570,
+            "def included(self) -> list[Hashable]:"
+          ],
+          [
+            587,
+            "def excluded(self) -> list[Hashable]:"
+          ],
+          [
+            604,
+            "def pvalues(self) -> pd.DataFrame:"
+          ],
+          [
+            621,
+            "class StepM(MultipleComparison):"
+          ]
+        ]
+      }
+    }
+  },
+  "stefan-jansen/alphalens-reloaded": {
+    "repo": "stefan-jansen/alphalens-reloaded",
+    "url": "https://github.com/stefan-jansen/alphalens-reloaded",
+    "stars": 725,
+    "license": "Apache-2.0",
+    "default_branch": "main",
+    "latest_commit_sha": "f1468f161d1ef3cf8ff8225df07be7bec7701ff1",
+    "latest_commit_date": "2026-12-21T14:03:03Z",
+    "latest_commit_msg": "Apply group neutrality to the summary information coefficient",
+    "files": {
+      "src/alphalens/utils.py": {
+        "exists": true,
+        "lines": 1110,
+        "file_last_commit_sha": "60755d1cc7d9",
+        "file_last_commit_date": "2026-10-26T00:28:16Z",
+        "file_last_commit_msg": "Preserve holiday calendars through cleaning and factor holdings (#74)",
+        "key_defs": [
+          [
+            31,
+            "class NonMatchingTimezoneError(Exception):"
+          ],
+          [
+            35,
+            "class MaxLossExceededError(Exception):"
+          ],
+          [
+            39,
+            "def rethrow(exception, additional_message):"
+          ],
+          [
+            54,
+            "def non_unique_bin_edges_error(func):"
+          ],
+          [
+            79,
+            "def dec(*args, **kwargs):"
+          ],
+          [
+            91,
+            "def quantize_factor("
+          ],
+          [
+            147,
+            "def quantile_calc(x, _quantiles, _bins, _zero_aware, _no_raise):"
+          ],
+          [
+            182,
+            "def infer_trading_calendar(factor_idx, prices_idx):"
+          ],
+          [
+            227,
+            "def compute_forward_returns("
+          ],
+          [
+            383,
+            "def backshift_returns_series(series, N):"
+          ],
+          [
+            416,
+            "def demean_forward_returns(factor_data, grouper=None):"
+          ],
+          [
+            457,
+            "def print_table(table, name=None, fmt=None):"
+          ],
+          [
+            491,
+            "def get_clean_factor("
+          ],
+          [
+            707,
+            "def get_clean_factor_and_forward_returns("
+          ],
+          [
+            896,
+            "def rate_of_return(period_ret, base_period):"
+          ],
+          [
+            923,
+            "def std_conversion(period_std, base_period):"
+          ],
+          [
+            948,
+            "def get_forward_returns_columns(columns, require_exact_day_multiple=False):"
+          ],
+          [
+            970,
+            "def timedelta_to_string(timedelta):"
+          ],
+          [
+            1003,
+            "def timedelta_strings_to_integers(sequence):"
+          ],
+          [
+            1020,
+            "def turnover_periods_from_columns(columns):"
+          ],
+          [
+            1032,
+            "def add_custom_calendar_timedelta(input, timedelta, freq):"
+          ],
+          [
+            1055,
+            "def make_naive_ts(t):"
+          ],
+          [
+            1059,
+            "def diff_custom_calendar_timedeltas(start, end, freq):"
+          ]
+        ]
+      },
+      "src/alphalens/performance.py": {
+        "exists": true,
+        "lines": 1261,
+        "file_last_commit_sha": "a751d04527ca",
+        "file_last_commit_date": "2026-12-15T14:02:48Z",
+        "file_last_commit_msg": "Keep equal-weight factor portfolios neutral when median ties empty one side",
+        "key_defs": [
+          [
+            28,
+            "def _reindex_to_freq(result, freq):"
+          ],
+          [
+            38,
+            "def factor_information_coefficient(factor_data, group_adjust=False, by_group=False):"
+          ],
+          [
+            64,
+            "def src_ic(group):"
+          ],
+          [
+            90,
+            "def mean_information_coefficient("
+          ],
+          [
+            141,
+            "def factor_weights(factor_data, demeaned=True, group_adjust=False, equal_weight=False):"
+          ],
+          [
+            182,
+            "def to_weights(group, _demeaned, _equal_weight):"
+          ],
+          [
+            227,
+            "def factor_returns("
+          ],
+          [
+            284,
+            "def factor_alpha_beta("
+          ],
+          [
+            363,
+            "def cumulative_returns(returns):"
+          ],
+          [
+            386,
+            "def positions(weights, period, freq=None):"
+          ],
+          [
+            487,
+            "def mean_return_by_quantile("
+          ],
+          [
+            558,
+            "def compute_mean_returns_spread(mean_returns, upper_quant, lower_quant, std_err=None):"
+          ],
+          [
+            617,
+            "def quantile_turnover(quantile_factor, quantile, period=1):"
+          ],
+          [
+            652,
+            "def f(xs):"
+          ],
+          [
+            655,
+            "def g(xs):"
+          ],
+          [
+            662,
+            "def factor_rank_autocorrelation(factor_data, period=1):"
+          ],
+          [
+            710,
+            "def common_start_returns("
+          ],
+          [
+            800,
+            "def average_cumulative_return_by_quantile("
+          ],
+          [
+            865,
+            "def cumulative_return_around_event(q_fact, demean_by):"
+          ],
+          [
+            876,
+            "def average_cumulative_return(q_fact, demean_by):"
+          ],
+          [
+            944,
+            "def factor_cumulative_returns("
+          ],
+          [
+            1017,
+            "def factor_positions("
+          ],
+          [
+            1092,
+            "def create_pyfolio_input("
+          ]
+        ]
+      }
+    }
+  },
+  "vnpy/vnpy": {
+    "repo": "vnpy/vnpy",
+    "url": "https://github.com/vnpy/vnpy",
+    "stars": 46907,
+    "license": "MIT",
+    "default_branch": "master",
+    "latest_commit_sha": "799f1db7b46e9d71e1362927a0af9eab00c62ae4",
+    "latest_commit_date": "2026-12-21T06:30:48Z",
+    "latest_commit_msg": "[Mod] update version number to 4.6.0",
+    "files": {
+      "vnpy/trader/constant.py": {
+        "exists": true,
+        "lines": 161,
+        "file_last_commit_sha": "71af8874e16a",
+        "file_last_commit_date": "2026-11-07T14:33:09Z",
+        "file_last_commit_msg": "[Add] support for TAL (trading at last) order type",
+        "key_defs": [
+          [
+            10,
+            "class Direction(Enum):"
+          ],
+          [
+            19,
+            "class Offset(Enum):"
+          ],
+          [
+            30,
+            "class Status(Enum):"
+          ],
+          [
+            42,
+            "class Product(Enum):"
+          ],
+          [
+            61,
+            "class OrderType(Enum):"
+          ],
+          [
+            75,
+            "class OptionType(Enum):"
+          ],
+          [
+            83,
+            "class Exchange(Enum):"
+          ],
+          [
+            143,
+            "class Currency(Enum):"
+          ],
+          [
+            153,
+            "class Interval(Enum):"
+          ]
+        ]
+      }
+    }
+  }
+}

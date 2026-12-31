@@ -1,0 +1,2719 @@
+{
+  "generated_at": "2026-12-29 09:08:16",
+  "research_version": "v2.5.0-R7",
+  "status": "Research Only / HOLD",
+  "manifest_hashes": {
+    "deliverables_manifest_r6.json": "78fa8d0b6794d864aa2800db48f7fb2fbd4dbff11f940f3183a6ca0543a76161",
+    "freeze_manifest_r6.json": "2ed2b69f0503b82354745a556b9d51dc7b1215036715e2d22a589fefe027b545",
+    "freeze_manifest_r6_patched.json": "4489d1340065d6079d54d67b99fc231a8f296519cf62929ff104490204ecaa34",
+    "independent-review-20261229-0347.json": "fbb005c6de846260afb35897a5433428499017671da77371960f7ff3a74b534f"
+  },
+  "T01_manifest_integrity": {
+    "acceptance_files": {
+      "total": 121,
+      "matched": 121,
+      "mismatched": 0,
+      "missing": 0,
+      "mismatches": []
+    },
+    "key_source_files": {
+      "total": 115,
+      "matched": 109,
+      "mismatched": 6,
+      "missing": 0,
+      "mismatches": [
+        "README.md",
+        "research/backtest/portfolio.py",
+        "research/backtest/test_r3_cli.py",
+        "research/backtest/test_r6_fixes.py",
+        "research/weekly/screen/mainboard/simulate.py",
+        "research/weekly/screen/mainboard/test_strategy.py"
+      ]
+    },
+    "key_source_mismatch_detail": [
+      {
+        "rel": "README.md",
+        "expected": "1ed619086f0652ddc94e46a2dfcb03aa1e9fd5a55b8bff65b9ba0d981fcd9292",
+        "expected_bytes": 14058,
+        "actual": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+        "actual_bytes": 14032,
+        "status": "mismatch"
+      },
+      {
+        "rel": "research/backtest/portfolio.py",
+        "expected": "8f8f3c5c1e32b350a29a09837bc8c35ed5db879b7b4d91e1e81489b0b8f69573",
+        "expected_bytes": 40126,
+        "actual": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+        "actual_bytes": 40033,
+        "status": "mismatch"
+      },
+      {
+        "rel": "research/backtest/test_r3_cli.py",
+        "expected": "7680f7d38b371ea908ced8969e87db9960f891046a7b1c7e2ee45770719cff85",
+        "expected_bytes": 5374,
+        "actual": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+        "actual_bytes": 5463,
+        "status": "mismatch"
+      },
+      {
+        "rel": "research/backtest/test_r6_fixes.py",
+        "expected": "370cb5f091ee77fc9776e18ced5306a2afdcda0c55bea6141a58b69272a347f1",
+        "expected_bytes": 38601,
+        "actual": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+        "actual_bytes": 39290,
+        "status": "mismatch"
+      },
+      {
+        "rel": "research/weekly/screen/mainboard/simulate.py",
+        "expected": "23b6b81f0f9cb4666ffe0a507c688c0431447a5a8fdd6bacd66a74b8f37eb801",
+        "expected_bytes": 13618,
+        "actual": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+        "actual_bytes": 13695,
+        "status": "mismatch"
+      },
+      {
+        "rel": "research/weekly/screen/mainboard/test_strategy.py",
+        "expected": "b69fd82ba9beed65e7d92da26fe7c6523084babf4eb292482150651f3e5b424d",
+        "expected_bytes": 26913,
+        "actual": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+        "actual_bytes": 27624,
+        "status": "mismatch"
+      }
+    ],
+    "raw_freeze_manifest": {
+      "total": 99,
+      "matched": 93,
+      "mismatched": 6,
+      "mismatches": [
+        "README.md",
+        "research/backtest/portfolio.py",
+        "research/backtest/test_r3_cli.py",
+        "research/backtest/test_r6_fixes.py",
+        "research/weekly/screen/mainboard/simulate.py",
+        "research/weekly/screen/mainboard/test_strategy.py"
+      ]
+    },
+    "patched_freeze_manifest": {
+      "total": 99,
+      "matched": 99,
+      "mismatched": 0,
+      "missing": 0,
+      "mismatches": []
+    },
+    "real_runs": {
+      "real_20261225_raw": {
+        "manifest": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261225/manifest_sha256.json",
+        "manifest_sha256": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606",
+        "generated_at": "2026-12-28 23:01:59",
+        "deliverables": {
+          "total": 29,
+          "matched": 29,
+          "mismatched": 0,
+          "missing": 0,
+          "mismatches": [],
+          "files": [
+            {
+              "rel": "annual_performance.csv",
+              "expected": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+              "expected_bytes": 9715,
+              "actual": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+              "actual_bytes": 9715,
+              "status": "match"
+            },
+            {
+              "rel": "bootstrap_block_length_sensitivity.csv",
+              "expected": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+              "expected_bytes": 12775,
+              "actual": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+              "actual_bytes": 12775,
+              "status": "match"
+            },
+            {
+              "rel": "capacity_sensitivity.csv",
+              "expected": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+              "expected_bytes": 39065,
+              "actual": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+              "actual_bytes": 39065,
+              "status": "match"
+            },
+            {
+              "rel": "config_snapshot.json",
+              "expected": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+              "expected_bytes": 10171,
+              "actual": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+              "actual_bytes": 10171,
+              "status": "match"
+            },
+            {
+              "rel": "coverage.json",
+              "expected": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+              "expected_bytes": 19240,
+              "actual": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+              "actual_bytes": 19240,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel.csv",
+              "expected": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+              "expected_bytes": 11318,
+              "actual": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+              "actual_bytes": 11318,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel_summary.json",
+              "expected": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+              "expected_bytes": 4226,
+              "actual": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+              "actual_bytes": 4226,
+              "status": "match"
+            },
+            {
+              "rel": "delisting_recovery_sensitivity.csv",
+              "expected": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+              "expected_bytes": 2344,
+              "actual": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+              "actual_bytes": 2344,
+              "status": "match"
+            },
+            {
+              "rel": "experiment_registry.json",
+              "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "expected_bytes": 10440,
+              "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "actual_bytes": 10440,
+              "status": "match"
+            },
+            {
+              "rel": "indicator_matrix.json",
+              "expected": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+              "expected_bytes": 25253,
+              "actual": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+              "actual_bytes": 25253,
+              "status": "match"
+            },
+            {
+              "rel": "limit_policy_sensitivity.csv",
+              "expected": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+              "expected_bytes": 115767,
+              "actual": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+              "actual_bytes": 115767,
+              "status": "match"
+            },
+            {
+              "rel": "min_commission_sensitivity.csv",
+              "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "expected_bytes": 410,
+              "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "actual_bytes": 410,
+              "status": "match"
+            },
+            {
+              "rel": "multiple_testing_summary.csv",
+              "expected": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+              "expected_bytes": 9419,
+              "actual": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+              "actual_bytes": 9419,
+              "status": "match"
+            },
+            {
+              "rel": "real_capital_scenarios.csv",
+              "expected": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+              "expected_bytes": 40364,
+              "actual": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+              "actual_bytes": 40364,
+              "status": "match"
+            },
+            {
+              "rel": "rules_registry.json",
+              "expected": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+              "expected_bytes": 13128,
+              "actual": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+              "actual_bytes": 13128,
+              "status": "match"
+            },
+            {
+              "rel": "run_meta.json",
+              "expected": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+              "expected_bytes": 37266,
+              "actual": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+              "actual_bytes": 37266,
+              "status": "match"
+            },
+            {
+              "rel": "signal_counts.csv",
+              "expected": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+              "expected_bytes": 1425,
+              "actual": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+              "actual_bytes": 1425,
+              "status": "match"
+            },
+            {
+              "rel": "strata_summary.csv",
+              "expected": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+              "expected_bytes": 112647,
+              "actual": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+              "actual_bytes": 112647,
+              "status": "match"
+            },
+            {
+              "rel": "strategy_matrix.json",
+              "expected": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+              "expected_bytes": 10641,
+              "actual": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+              "actual_bytes": 10641,
+              "status": "match"
+            },
+            {
+              "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+              "expected": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+              "expected_bytes": 10573023,
+              "actual": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+              "actual_bytes": 10573023,
+              "status": "match"
+            },
+            {
+              "rel": "trade_cost_breakdown_xg3.csv",
+              "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "expected_bytes": 57466,
+              "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "actual_bytes": 57466,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_folds.csv",
+              "expected": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+              "expected_bytes": 4169,
+              "actual": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+              "actual_bytes": 4169,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_status.json",
+              "expected": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+              "expected_bytes": 125,
+              "actual": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+              "actual_bytes": 125,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_summary.csv",
+              "expected": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+              "expected_bytes": 183966,
+              "actual": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+              "actual_bytes": 183966,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_capital_scenarios.csv",
+              "expected": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+              "expected_bytes": 14194,
+              "actual": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+              "actual_bytes": 14194,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_checks.json",
+              "expected": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+              "expected_bytes": 879,
+              "actual": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+              "actual_bytes": 879,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_fixed_sample.csv",
+              "expected": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+              "expected_bytes": 26525,
+              "actual": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+              "actual_bytes": 26525,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.csv",
+              "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "expected_bytes": 3893,
+              "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "actual_bytes": 3893,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.json",
+              "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "expected_bytes": 17530,
+              "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "actual_bytes": 17530,
+              "status": "match"
+            }
+          ]
+        }
+      },
+      "real_20261228_raw": {
+        "manifest": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228/manifest_sha256.json",
+        "manifest_sha256": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a",
+        "generated_at": "2026-12-28 23:10:25",
+        "deliverables": {
+          "total": 29,
+          "matched": 29,
+          "mismatched": 0,
+          "missing": 0,
+          "mismatches": [],
+          "files": [
+            {
+              "rel": "annual_performance.csv",
+              "expected": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "expected_bytes": 9713,
+              "actual": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "actual_bytes": 9713,
+              "status": "match"
+            },
+            {
+              "rel": "bootstrap_block_length_sensitivity.csv",
+              "expected": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "expected_bytes": 12780,
+              "actual": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "actual_bytes": 12780,
+              "status": "match"
+            },
+            {
+              "rel": "capacity_sensitivity.csv",
+              "expected": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "expected_bytes": 39345,
+              "actual": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "actual_bytes": 39345,
+              "status": "match"
+            },
+            {
+              "rel": "config_snapshot.json",
+              "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "expected_bytes": 10171,
+              "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "actual_bytes": 10171,
+              "status": "match"
+            },
+            {
+              "rel": "coverage.json",
+              "expected": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+              "expected_bytes": 19239,
+              "actual": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+              "actual_bytes": 19239,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel.csv",
+              "expected": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "expected_bytes": 11321,
+              "actual": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "actual_bytes": 11321,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel_summary.json",
+              "expected": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "expected_bytes": 4227,
+              "actual": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "actual_bytes": 4227,
+              "status": "match"
+            },
+            {
+              "rel": "delisting_recovery_sensitivity.csv",
+              "expected": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+              "expected_bytes": 2345,
+              "actual": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+              "actual_bytes": 2345,
+              "status": "match"
+            },
+            {
+              "rel": "experiment_registry.json",
+              "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "expected_bytes": 10440,
+              "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "actual_bytes": 10440,
+              "status": "match"
+            },
+            {
+              "rel": "indicator_matrix.json",
+              "expected": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+              "expected_bytes": 25253,
+              "actual": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+              "actual_bytes": 25253,
+              "status": "match"
+            },
+            {
+              "rel": "limit_policy_sensitivity.csv",
+              "expected": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+              "expected_bytes": 116133,
+              "actual": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+              "actual_bytes": 116133,
+              "status": "match"
+            },
+            {
+              "rel": "min_commission_sensitivity.csv",
+              "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "expected_bytes": 410,
+              "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "actual_bytes": 410,
+              "status": "match"
+            },
+            {
+              "rel": "multiple_testing_summary.csv",
+              "expected": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+              "expected_bytes": 9454,
+              "actual": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+              "actual_bytes": 9454,
+              "status": "match"
+            },
+            {
+              "rel": "real_capital_scenarios.csv",
+              "expected": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "expected_bytes": 40614,
+              "actual": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "actual_bytes": 40614,
+              "status": "match"
+            },
+            {
+              "rel": "rules_registry.json",
+              "expected": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+              "expected_bytes": 13128,
+              "actual": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+              "actual_bytes": 13128,
+              "status": "match"
+            },
+            {
+              "rel": "run_meta.json",
+              "expected": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+              "expected_bytes": 37266,
+              "actual": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+              "actual_bytes": 37266,
+              "status": "match"
+            },
+            {
+              "rel": "signal_counts.csv",
+              "expected": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "expected_bytes": 1425,
+              "actual": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "actual_bytes": 1425,
+              "status": "match"
+            },
+            {
+              "rel": "strata_summary.csv",
+              "expected": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+              "expected_bytes": 112654,
+              "actual": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+              "actual_bytes": 112654,
+              "status": "match"
+            },
+            {
+              "rel": "strategy_matrix.json",
+              "expected": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+              "expected_bytes": 10641,
+              "actual": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+              "actual_bytes": 10641,
+              "status": "match"
+            },
+            {
+              "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+              "expected": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+              "expected_bytes": 10591212,
+              "actual": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+              "actual_bytes": 10591212,
+              "status": "match"
+            },
+            {
+              "rel": "trade_cost_breakdown_xg3.csv",
+              "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "expected_bytes": 57466,
+              "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "actual_bytes": 57466,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_folds.csv",
+              "expected": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "expected_bytes": 4170,
+              "actual": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "actual_bytes": 4170,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_status.json",
+              "expected": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "expected_bytes": 125,
+              "actual": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "actual_bytes": 125,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_summary.csv",
+              "expected": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "expected_bytes": 185441,
+              "actual": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "actual_bytes": 185441,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_capital_scenarios.csv",
+              "expected": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "expected_bytes": 14194,
+              "actual": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "actual_bytes": 14194,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_checks.json",
+              "expected": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "expected_bytes": 879,
+              "actual": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "actual_bytes": 879,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_fixed_sample.csv",
+              "expected": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "expected_bytes": 26651,
+              "actual": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "actual_bytes": 26651,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.csv",
+              "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "expected_bytes": 3893,
+              "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "actual_bytes": 3893,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.json",
+              "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "expected_bytes": 17530,
+              "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "actual_bytes": 17530,
+              "status": "match"
+            }
+          ]
+        }
+      },
+      "real_20261228_patched": {
+        "manifest": "docs/2026-12-28-v2.5.0-R6-acceptance/runs/real_20261228_patched/manifest_sha256.json",
+        "manifest_sha256": "abfb7c7fa1c77b959cb66e0f34b2b5366e01bf319253b29035db7be7f60ccb4e",
+        "generated_at": "2026-12-28 23:38:49",
+        "deliverables": {
+          "total": 29,
+          "matched": 29,
+          "mismatched": 0,
+          "missing": 0,
+          "mismatches": [],
+          "files": [
+            {
+              "rel": "annual_performance.csv",
+              "expected": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "expected_bytes": 9713,
+              "actual": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "actual_bytes": 9713,
+              "status": "match"
+            },
+            {
+              "rel": "bootstrap_block_length_sensitivity.csv",
+              "expected": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "expected_bytes": 12780,
+              "actual": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "actual_bytes": 12780,
+              "status": "match"
+            },
+            {
+              "rel": "capacity_sensitivity.csv",
+              "expected": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "expected_bytes": 39345,
+              "actual": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "actual_bytes": 39345,
+              "status": "match"
+            },
+            {
+              "rel": "config_snapshot.json",
+              "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "expected_bytes": 10171,
+              "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "actual_bytes": 10171,
+              "status": "match"
+            },
+            {
+              "rel": "coverage.json",
+              "expected": "2f6b19d67e9c1a721a6d721e0b91aa66263d365e986008712d716c36b910e20b",
+              "expected_bytes": 19240,
+              "actual": "2f6b19d67e9c1a721a6d721e0b91aa66263d365e986008712d716c36b910e20b",
+              "actual_bytes": 19240,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel.csv",
+              "expected": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "expected_bytes": 11321,
+              "actual": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "actual_bytes": 11321,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel_summary.json",
+              "expected": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "expected_bytes": 4227,
+              "actual": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "actual_bytes": 4227,
+              "status": "match"
+            },
+            {
+              "rel": "delisting_recovery_sensitivity.csv",
+              "expected": "3a93740fb3b480d14fd26256711e684a749e4c753ec80c7f7d6120320206afe5",
+              "expected_bytes": 2349,
+              "actual": "3a93740fb3b480d14fd26256711e684a749e4c753ec80c7f7d6120320206afe5",
+              "actual_bytes": 2349,
+              "status": "match"
+            },
+            {
+              "rel": "experiment_registry.json",
+              "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "expected_bytes": 10440,
+              "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "actual_bytes": 10440,
+              "status": "match"
+            },
+            {
+              "rel": "indicator_matrix.json",
+              "expected": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+              "expected_bytes": 25253,
+              "actual": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+              "actual_bytes": 25253,
+              "status": "match"
+            },
+            {
+              "rel": "limit_policy_sensitivity.csv",
+              "expected": "32b065e1cc3d2b69e73288a0ec30040c8609e77ceb292ebe1f6a7e2b7436fc6b",
+              "expected_bytes": 116155,
+              "actual": "32b065e1cc3d2b69e73288a0ec30040c8609e77ceb292ebe1f6a7e2b7436fc6b",
+              "actual_bytes": 116155,
+              "status": "match"
+            },
+            {
+              "rel": "min_commission_sensitivity.csv",
+              "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "expected_bytes": 410,
+              "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "actual_bytes": 410,
+              "status": "match"
+            },
+            {
+              "rel": "multiple_testing_summary.csv",
+              "expected": "23e61d9758a76512230866098c807fcfeb190249bf6d72353f3f9651828f51ab",
+              "expected_bytes": 9452,
+              "actual": "23e61d9758a76512230866098c807fcfeb190249bf6d72353f3f9651828f51ab",
+              "actual_bytes": 9452,
+              "status": "match"
+            },
+            {
+              "rel": "real_capital_scenarios.csv",
+              "expected": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "expected_bytes": 40614,
+              "actual": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "actual_bytes": 40614,
+              "status": "match"
+            },
+            {
+              "rel": "rules_registry.json",
+              "expected": "492ad405062af957176a35f01fdda45aee59516375b572570b15c6e071a40893",
+              "expected_bytes": 13128,
+              "actual": "492ad405062af957176a35f01fdda45aee59516375b572570b15c6e071a40893",
+              "actual_bytes": 13128,
+              "status": "match"
+            },
+            {
+              "rel": "run_meta.json",
+              "expected": "f7c43bc703820bd11dc23356bcff48c420a5ccc08dbd19d2565801b9fba4930c",
+              "expected_bytes": 37290,
+              "actual": "f7c43bc703820bd11dc23356bcff48c420a5ccc08dbd19d2565801b9fba4930c",
+              "actual_bytes": 37290,
+              "status": "match"
+            },
+            {
+              "rel": "signal_counts.csv",
+              "expected": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "expected_bytes": 1425,
+              "actual": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "actual_bytes": 1425,
+              "status": "match"
+            },
+            {
+              "rel": "strata_summary.csv",
+              "expected": "428cc95dea043f03c453bc9948e69f2be96a6b8cf8af6050533f16eb27efa0fb",
+              "expected_bytes": 112675,
+              "actual": "428cc95dea043f03c453bc9948e69f2be96a6b8cf8af6050533f16eb27efa0fb",
+              "actual_bytes": 112675,
+              "status": "match"
+            },
+            {
+              "rel": "strategy_matrix.json",
+              "expected": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+              "expected_bytes": 10641,
+              "actual": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+              "actual_bytes": 10641,
+              "status": "match"
+            },
+            {
+              "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+              "expected": "e041383d3cc103febd82fa69b9fc84ecd4e8655407189e641b5c04fe84fc2b1c",
+              "expected_bytes": 10593586,
+              "actual": "e041383d3cc103febd82fa69b9fc84ecd4e8655407189e641b5c04fe84fc2b1c",
+              "actual_bytes": 10593586,
+              "status": "match"
+            },
+            {
+              "rel": "trade_cost_breakdown_xg3.csv",
+              "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "expected_bytes": 57466,
+              "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "actual_bytes": 57466,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_folds.csv",
+              "expected": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "expected_bytes": 4170,
+              "actual": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "actual_bytes": 4170,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_status.json",
+              "expected": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "expected_bytes": 125,
+              "actual": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "actual_bytes": 125,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_summary.csv",
+              "expected": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "expected_bytes": 185441,
+              "actual": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "actual_bytes": 185441,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_capital_scenarios.csv",
+              "expected": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "expected_bytes": 14194,
+              "actual": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "actual_bytes": 14194,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_checks.json",
+              "expected": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "expected_bytes": 879,
+              "actual": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "actual_bytes": 879,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_fixed_sample.csv",
+              "expected": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "expected_bytes": 26651,
+              "actual": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "actual_bytes": 26651,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.csv",
+              "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "expected_bytes": 3893,
+              "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "actual_bytes": 3893,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.json",
+              "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "expected_bytes": 17530,
+              "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "actual_bytes": 17530,
+              "status": "match"
+            }
+          ]
+        }
+      }
+    },
+    "record_audits": {
+      "real_20261225_raw": {
+        "record_sha256": "10ba071bc7664418ee87498e6c735c964c8063b647da9b5926a55df31ab29c83",
+        "output_count": 30,
+        "outputs": {
+          "total": 30,
+          "matched": 30,
+          "mismatched": 0,
+          "missing": 0,
+          "mismatches": [],
+          "files": [
+            {
+              "rel": "annual_performance.csv",
+              "expected": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+              "expected_bytes": 9715,
+              "actual": "f0b15b14ab0224980185bd69658d74d1463d2e2cbbbc3bb8b655cb4e0822cc6f",
+              "actual_bytes": 9715,
+              "status": "match"
+            },
+            {
+              "rel": "bootstrap_block_length_sensitivity.csv",
+              "expected": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+              "expected_bytes": 12775,
+              "actual": "d94414054794cf2f33f2e2a614bc0f02790dd0209af468a017740a6ad0c6061f",
+              "actual_bytes": 12775,
+              "status": "match"
+            },
+            {
+              "rel": "capacity_sensitivity.csv",
+              "expected": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+              "expected_bytes": 39065,
+              "actual": "fe12c782b2eea7118fb8ffb001967887ae325df6b5731f0fe5044a0c66c486ef",
+              "actual_bytes": 39065,
+              "status": "match"
+            },
+            {
+              "rel": "config_snapshot.json",
+              "expected": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+              "expected_bytes": 10171,
+              "actual": "1e925a4908f3686813ec2521e6a84dbe6ccb7a761a65988dc9ab8af068aed6ed",
+              "actual_bytes": 10171,
+              "status": "match"
+            },
+            {
+              "rel": "coverage.json",
+              "expected": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+              "expected_bytes": 19240,
+              "actual": "b2b629108d1851d2c01f0047906d9f4a6f1259aae8e2ce9766ad512214b3ecae",
+              "actual_bytes": 19240,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel.csv",
+              "expected": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+              "expected_bytes": 11318,
+              "actual": "4a1d819cd30340489d441df8f67d1965269788f862a4ff9467199e55edb544cd",
+              "actual_bytes": 11318,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel_summary.json",
+              "expected": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+              "expected_bytes": 4226,
+              "actual": "9783d9d0a2f8472a9277f11c9e9626d97262fb36c15d5d856c04863c54e8683a",
+              "actual_bytes": 4226,
+              "status": "match"
+            },
+            {
+              "rel": "delisting_recovery_sensitivity.csv",
+              "expected": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+              "expected_bytes": 2344,
+              "actual": "091b216bb071f46c9bb8c94ee3509b02943f95dc853efea5415f3ab3c37dfdf8",
+              "actual_bytes": 2344,
+              "status": "match"
+            },
+            {
+              "rel": "experiment_registry.json",
+              "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "expected_bytes": 10440,
+              "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "actual_bytes": 10440,
+              "status": "match"
+            },
+            {
+              "rel": "indicator_matrix.json",
+              "expected": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+              "expected_bytes": 25253,
+              "actual": "71e4780c22e8f4119abf8ca26f9c6f18ed227a47bd8c69ac64192e57093a55e3",
+              "actual_bytes": 25253,
+              "status": "match"
+            },
+            {
+              "rel": "limit_policy_sensitivity.csv",
+              "expected": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+              "expected_bytes": 115767,
+              "actual": "6e199d394e3660b6fb5a2df28f5f26444bbcd2a49cb79b6288dabb492cc1604e",
+              "actual_bytes": 115767,
+              "status": "match"
+            },
+            {
+              "rel": "manifest_sha256.json",
+              "expected": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606",
+              "expected_bytes": 5186,
+              "actual": "824ab6316a5716fc17d77496e75c0e5ac1c7ccbb1ce4b7ec8f20b12fd9ebf606",
+              "actual_bytes": 5186,
+              "status": "match"
+            },
+            {
+              "rel": "min_commission_sensitivity.csv",
+              "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "expected_bytes": 410,
+              "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "actual_bytes": 410,
+              "status": "match"
+            },
+            {
+              "rel": "multiple_testing_summary.csv",
+              "expected": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+              "expected_bytes": 9419,
+              "actual": "ee39aa1645756304db90ccaf9ab041a64fbce1467da3296a0d822ce9a494f920",
+              "actual_bytes": 9419,
+              "status": "match"
+            },
+            {
+              "rel": "real_capital_scenarios.csv",
+              "expected": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+              "expected_bytes": 40364,
+              "actual": "023562d87927280b17cf5f5525784d38b9442ed2c9e71b6beef44383b115cbc2",
+              "actual_bytes": 40364,
+              "status": "match"
+            },
+            {
+              "rel": "rules_registry.json",
+              "expected": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+              "expected_bytes": 13128,
+              "actual": "0d45bb306bf2e2e1fa50813b2149c8e2a26f064064cdd79b175d1b5abfc27550",
+              "actual_bytes": 13128,
+              "status": "match"
+            },
+            {
+              "rel": "run_meta.json",
+              "expected": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+              "expected_bytes": 37266,
+              "actual": "36ee9e36f347344b289c8616e99da2d1bf41849f7589feccc27e47fc47293f3b",
+              "actual_bytes": 37266,
+              "status": "match"
+            },
+            {
+              "rel": "signal_counts.csv",
+              "expected": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+              "expected_bytes": 1425,
+              "actual": "cb5d144767a7950bf6dcb92a8f494988e3d449a39f3c96170816c5d92ce37c92",
+              "actual_bytes": 1425,
+              "status": "match"
+            },
+            {
+              "rel": "strata_summary.csv",
+              "expected": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+              "expected_bytes": 112647,
+              "actual": "c2208180e2de364d6a31b81a4450efcfc99edb091f7dbec71181c36e4e6d3c08",
+              "actual_bytes": 112647,
+              "status": "match"
+            },
+            {
+              "rel": "strategy_matrix.json",
+              "expected": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+              "expected_bytes": 10641,
+              "actual": "7c612d3b6fa328ae5305c99b2fe3f84afc0eccbff673f36d85431226fa59cd15",
+              "actual_bytes": 10641,
+              "status": "match"
+            },
+            {
+              "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+              "expected": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+              "expected_bytes": 10573023,
+              "actual": "af84a55a531b760f673c37c4acedc98e49bdd5982e03d44d118d050789a068c5",
+              "actual_bytes": 10573023,
+              "status": "match"
+            },
+            {
+              "rel": "trade_cost_breakdown_xg3.csv",
+              "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "expected_bytes": 57466,
+              "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "actual_bytes": 57466,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_folds.csv",
+              "expected": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+              "expected_bytes": 4169,
+              "actual": "6cafe45cc0bad9e97a67948127b28b759a734a8564504e4055d42cb377c0130d",
+              "actual_bytes": 4169,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_status.json",
+              "expected": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+              "expected_bytes": 125,
+              "actual": "322a1810b15b2dc4137eb22dbde12d7b9bfa3cb2b34336a1752f4272bda39364",
+              "actual_bytes": 125,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_summary.csv",
+              "expected": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+              "expected_bytes": 183966,
+              "actual": "0603a51cb2cad3a456dcc56279ca03f0c5cb0455481160c0df8cb88b282c538d",
+              "actual_bytes": 183966,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_capital_scenarios.csv",
+              "expected": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+              "expected_bytes": 14194,
+              "actual": "aac1ef1d6d096afda28f5bfb28d019f5b7cb523d628a56f77a34c406646f4d08",
+              "actual_bytes": 14194,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_checks.json",
+              "expected": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+              "expected_bytes": 879,
+              "actual": "4fec95d59f22b395387184a3c285856d41b8708155ea54ba86e12bc4f699afc5",
+              "actual_bytes": 879,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_fixed_sample.csv",
+              "expected": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+              "expected_bytes": 26525,
+              "actual": "fe1a323d6113a62ea6a1d03b59303445d8ecd4bad5f720f3cdb7fcde7974d7f5",
+              "actual_bytes": 26525,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.csv",
+              "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "expected_bytes": 3893,
+              "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "actual_bytes": 3893,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.json",
+              "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "expected_bytes": 17530,
+              "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "actual_bytes": 17530,
+              "status": "match"
+            }
+          ]
+        }
+      },
+      "real_20261228_raw": {
+        "record_sha256": "1ffda44665479080494b922b0bf29b3c86fc0a978627eefcb1afd936933ae428",
+        "output_count": 30,
+        "outputs": {
+          "total": 30,
+          "matched": 30,
+          "mismatched": 0,
+          "missing": 0,
+          "mismatches": [],
+          "files": [
+            {
+              "rel": "annual_performance.csv",
+              "expected": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "expected_bytes": 9713,
+              "actual": "38e80f743b7c2572e90e461c5efaf1b7b72c9cbf90ad228c16146e91bd9ed987",
+              "actual_bytes": 9713,
+              "status": "match"
+            },
+            {
+              "rel": "bootstrap_block_length_sensitivity.csv",
+              "expected": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "expected_bytes": 12780,
+              "actual": "844d78fa575a3b5ced9fe693b968f18928d6602dba07f28b5ad6fa77f3d55cc6",
+              "actual_bytes": 12780,
+              "status": "match"
+            },
+            {
+              "rel": "capacity_sensitivity.csv",
+              "expected": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "expected_bytes": 39345,
+              "actual": "34f115ba4b39ab8c66ec777a48d8fcc06d32b5c24599a0e61105e847243b5a70",
+              "actual_bytes": 39345,
+              "status": "match"
+            },
+            {
+              "rel": "config_snapshot.json",
+              "expected": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "expected_bytes": 10171,
+              "actual": "cc5180628f1b6d63eac852c03a3772378b5778ddaaa8410b3e363f6ead9f5c87",
+              "actual_bytes": 10171,
+              "status": "match"
+            },
+            {
+              "rel": "coverage.json",
+              "expected": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+              "expected_bytes": 19239,
+              "actual": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+              "actual_bytes": 19239,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel.csv",
+              "expected": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "expected_bytes": 11321,
+              "actual": "748062a6f1c6604f7c3206d6818ed7722e5f4d58bfe50969d2ef545c5e44f88e",
+              "actual_bytes": 11321,
+              "status": "match"
+            },
+            {
+              "rel": "delisted_filter_funnel_summary.json",
+              "expected": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "expected_bytes": 4227,
+              "actual": "d5d34baa41123c37e3d76c02a8f6c8499458303560633e2944cbd9c1a4a34d23",
+              "actual_bytes": 4227,
+              "status": "match"
+            },
+            {
+              "rel": "delisting_recovery_sensitivity.csv",
+              "expected": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+              "expected_bytes": 2345,
+              "actual": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+              "actual_bytes": 2345,
+              "status": "match"
+            },
+            {
+              "rel": "experiment_registry.json",
+              "expected": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "expected_bytes": 10440,
+              "actual": "853bf2d669795f4709d4b0c2bb8158dcf664c0c500d576f50e67e35763d154d1",
+              "actual_bytes": 10440,
+              "status": "match"
+            },
+            {
+              "rel": "indicator_matrix.json",
+              "expected": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+              "expected_bytes": 25253,
+              "actual": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+              "actual_bytes": 25253,
+              "status": "match"
+            },
+            {
+              "rel": "limit_policy_sensitivity.csv",
+              "expected": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+              "expected_bytes": 116133,
+              "actual": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+              "actual_bytes": 116133,
+              "status": "match"
+            },
+            {
+              "rel": "manifest_sha256.json",
+              "expected": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a",
+              "expected_bytes": 5186,
+              "actual": "a8b23a60e81ef615ad4c94b2c1cbff4a12ee2fb2553e4d227a9edf57e372195a",
+              "actual_bytes": 5186,
+              "status": "match"
+            },
+            {
+              "rel": "min_commission_sensitivity.csv",
+              "expected": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "expected_bytes": 410,
+              "actual": "b0a3fcad4b6d449cf0c4b3e95406d7188fa69101a804073004f6bfc5a17ad668",
+              "actual_bytes": 410,
+              "status": "match"
+            },
+            {
+              "rel": "multiple_testing_summary.csv",
+              "expected": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+              "expected_bytes": 9454,
+              "actual": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+              "actual_bytes": 9454,
+              "status": "match"
+            },
+            {
+              "rel": "real_capital_scenarios.csv",
+              "expected": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "expected_bytes": 40614,
+              "actual": "30b72ea6253299bb6603c0fbdb9e91db88ffa0a148f2b3f14559e0355ad6ce29",
+              "actual_bytes": 40614,
+              "status": "match"
+            },
+            {
+              "rel": "rules_registry.json",
+              "expected": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+              "expected_bytes": 13128,
+              "actual": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+              "actual_bytes": 13128,
+              "status": "match"
+            },
+            {
+              "rel": "run_meta.json",
+              "expected": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+              "expected_bytes": 37266,
+              "actual": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+              "actual_bytes": 37266,
+              "status": "match"
+            },
+            {
+              "rel": "signal_counts.csv",
+              "expected": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "expected_bytes": 1425,
+              "actual": "c21cfea523b1fde496e70a17f27a273e0062d04c53fe34bbe2a904cf3c505624",
+              "actual_bytes": 1425,
+              "status": "match"
+            },
+            {
+              "rel": "strata_summary.csv",
+              "expected": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+              "expected_bytes": 112654,
+              "actual": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+              "actual_bytes": 112654,
+              "status": "match"
+            },
+            {
+              "rel": "strategy_matrix.json",
+              "expected": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+              "expected_bytes": 10641,
+              "actual": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+              "actual_bytes": 10641,
+              "status": "match"
+            },
+            {
+              "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+              "expected": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+              "expected_bytes": 10591212,
+              "actual": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+              "actual_bytes": 10591212,
+              "status": "match"
+            },
+            {
+              "rel": "trade_cost_breakdown_xg3.csv",
+              "expected": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "expected_bytes": 57466,
+              "actual": "b9a32e0d8ebfd34be919d022e8d572fa39946667af4355846775a14aecc7c02f",
+              "actual_bytes": 57466,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_folds.csv",
+              "expected": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "expected_bytes": 4170,
+              "actual": "9bf068f99c4326856caa8823a20b2066017c877e108a4d6685473a856991473e",
+              "actual_bytes": 4170,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_status.json",
+              "expected": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "expected_bytes": 125,
+              "actual": "4f3f70ac2197481272b9b07d436f2068009e42977c18af5684d8bb9317945f10",
+              "actual_bytes": 125,
+              "status": "match"
+            },
+            {
+              "rel": "walk_forward_summary.csv",
+              "expected": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "expected_bytes": 185441,
+              "actual": "324e84eec8ad68de1cfc8114804448806033b627c42b9414eef433cbcda58d26",
+              "actual_bytes": 185441,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_capital_scenarios.csv",
+              "expected": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "expected_bytes": 14194,
+              "actual": "40b88547b7bac93d3a90acfbcbdc48124709464b12c6a20270e8f956a0471769",
+              "actual_bytes": 14194,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_checks.json",
+              "expected": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "expected_bytes": 879,
+              "actual": "a2f2ecee1d09304180a45723affc40309f83393aec8b0a8bfdcbecc3ca6106ef",
+              "actual_bytes": 879,
+              "status": "match"
+            },
+            {
+              "rel": "xg3_fixed_sample.csv",
+              "expected": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "expected_bytes": 26651,
+              "actual": "5d304da259b648c01c8a7e19e0b7d4fd88ab708faa56e6e1b10b75f155fb35e2",
+              "actual_bytes": 26651,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.csv",
+              "expected": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "expected_bytes": 3893,
+              "actual": "162fcd63f08161585363124b00b0b989caad894c4b5731ecfcb649c28afb0846",
+              "actual_bytes": 3893,
+              "status": "match"
+            },
+            {
+              "rel": "xg4_subtrigger_diagnostics.json",
+              "expected": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "expected_bytes": 17530,
+              "actual": "46f36d2c6f136ef80c7673aac3bf3e21f4d97a07362c949b385044552bb0409e",
+              "actual_bytes": 17530,
+              "status": "match"
+            }
+          ]
+        }
+      }
+    },
+    "frozen_formulas": {
+      "count": 10,
+      "matched": 10,
+      "all_match": true,
+      "files": [
+        {
+          "path": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+          "expected": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+          "actual": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+          "match": true,
+          "bytes": 9074
+        },
+        {
+          "path": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+          "expected": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+          "actual": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+          "match": true,
+          "bytes": 3640
+        },
+        {
+          "path": "01_个股与ETF指标/03_个股量价共振副图.txt",
+          "expected": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+          "actual": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+          "match": true,
+          "bytes": 5080
+        },
+        {
+          "path": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+          "expected": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+          "actual": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+          "match": true,
+          "bytes": 2666
+        },
+        {
+          "path": "02_指数指标/01_指数波浪缠论主图.txt",
+          "expected": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+          "actual": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+          "match": true,
+          "bytes": 4557
+        },
+        {
+          "path": "02_指数指标/02_指数自适应深坑副图.txt",
+          "expected": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+          "actual": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+          "match": true,
+          "bytes": 4197
+        },
+        {
+          "path": "03_选股策略/01_深坑重拳.txt",
+          "expected": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+          "actual": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+          "match": true,
+          "bytes": 1013
+        },
+        {
+          "path": "03_选股策略/02_深坑波段底.txt",
+          "expected": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+          "actual": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+          "match": true,
+          "bytes": 1848
+        },
+        {
+          "path": "03_选股策略/03_观察池选股.txt",
+          "expected": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+          "actual": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+          "match": true,
+          "bytes": 483
+        },
+        {
+          "path": "03_选股策略/04_急跌反包与极端深坑.txt",
+          "expected": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+          "actual": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+          "match": true,
+          "bytes": 1255
+        }
+      ]
+    },
+    "synthetic_19_tests": {
+      "test_file": "research/backtest/test_r6_fixes.py",
+      "test_file_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+      "test_method_count": 19,
+      "expected_count": 19,
+      "count_matches_expected": true,
+      "methods": [
+        {
+          "class_name": "R6ProbeABTests",
+          "method": "test_probe_a_slippage_clamped_to_legal_limit_up_and_down",
+          "lineno": 50
+        },
+        {
+          "class_name": "R6ProbeABTests",
+          "method": "test_unlimited_session_or_delisting_below_nominal_limit_not_inflated",
+          "lineno": 86
+        },
+        {
+          "class_name": "R6ProbeABTests",
+          "method": "test_probe_b_take_profit_blocked_on_sealed_limit_down",
+          "lineno": 98
+        },
+        {
+          "class_name": "R6ProbeABTests",
+          "method": "test_probe_b_simulate_expiry_slippage_clamped_and_tp_base_in_range",
+          "lineno": 130
+        },
+        {
+          "class_name": "R6ProbeCTests",
+          "method": "test_probe_c_rights_skip_never_blocks_dividend_or_split",
+          "lineno": 153
+        },
+        {
+          "class_name": "R6ProbeDTests",
+          "method": "test_probe_d_delisting_settlement_date_and_recovery_sensitivity",
+          "lineno": 183
+        },
+        {
+          "class_name": "R6LotSizeAndCapitalTests",
+          "method": "test_lot_size_100_whole_lots_min_commission_and_odd_lot_sale",
+          "lineno": 232
+        },
+        {
+          "class_name": "R6LotSizeAndCapitalTests",
+          "method": "test_xg3_real_account_breakdown_has_integer_lots_and_5_yuan_commission",
+          "lineno": 276
+        },
+        {
+          "class_name": "R6WalkForwardAndAnnualTests",
+          "method": "test_walk_forward_covers_2018_2026_with_true_expanding_rows",
+          "lineno": 311
+        },
+        {
+          "class_name": "R6WalkForwardAndAnnualTests",
+          "method": "test_annual_performance_outputs_natural_years",
+          "lineno": 342
+        },
+        {
+          "class_name": "R6StatisticsTests",
+          "method": "test_ppw_optimal_block_length_properties_and_auto_bootstrap",
+          "lineno": 375
+        },
+        {
+          "class_name": "R6StatisticsTests",
+          "method": "test_conditional_regime_uses_full_window_sharpe_and_segment_bootstrap",
+          "lineno": 419
+        },
+        {
+          "class_name": "R6StatisticsTests",
+          "method": "test_t_minus_1_open_aligned_regime_benchmark_and_prev_close_comparison",
+          "lineno": 448
+        },
+        {
+          "class_name": "R6StatisticsTests",
+          "method": "test_dsr_holm_bonferroni_and_multiple_testing_table",
+          "lineno": 488
+        },
+        {
+          "class_name": "R6DiagnosticsTests",
+          "method": "test_delisted_filter_funnel_flags_implicit_survivorship",
+          "lineno": 523
+        },
+        {
+          "class_name": "R6DiagnosticsTests",
+          "method": "test_xg3_limit_runs_receives_real_adjust_events",
+          "lineno": 565
+        },
+        {
+          "class_name": "R6DiagnosticsTests",
+          "method": "test_share_capital_series_independent_of_row_insertion_order",
+          "lineno": 596
+        },
+        {
+          "class_name": "R6DiagnosticsTests",
+          "method": "test_data_loader_reports_skipped_invalid_ohlc_and_adjust_anomaly",
+          "lineno": 632
+        },
+        {
+          "class_name": "R6DiagnosticsTests",
+          "method": "test_no_legacy_candidate_references_in_source_config_tests",
+          "lineno": 661
+        }
+      ],
+      "independent_review_log": {
+        "path": "docs/2026-12-28-v2.5.0-R6-acceptance/independent-review-20261229-0347-unittest.log",
+        "sha256": "ee0ce7d249f653ca449d2788f1f5288382d9c3c972d0d69024e71f0ff2962a3c",
+        "ran": 19,
+        "ok_lines": 19,
+        "tail_ok": true
+      },
+      "r6_test_summary": {
+        "suites": 23,
+        "total_tests": 179,
+        "skipped": 0,
+        "failed": 0,
+        "all_ok": true
+      }
+    }
+  },
+  "T02_patch_diff_audit": {
+    "raw_vs_patched_freeze_changed_count": 6,
+    "raw_vs_patched_freeze_changed": [
+      {
+        "path": "README.md",
+        "raw_sha256": "1ed619086f0652ddc94e46a2dfcb03aa1e9fd5a55b8bff65b9ba0d981fcd9292",
+        "patched_sha256": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+        "raw_bytes": 14058,
+        "current_bytes": 14032,
+        "current_sha256": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+        "current_lines": 102
+      },
+      {
+        "path": "research/backtest/portfolio.py",
+        "raw_sha256": "8f8f3c5c1e32b350a29a09837bc8c35ed5db879b7b4d91e1e81489b0b8f69573",
+        "patched_sha256": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+        "raw_bytes": 40126,
+        "current_bytes": 40033,
+        "current_sha256": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+        "current_lines": 797
+      },
+      {
+        "path": "research/backtest/test_r3_cli.py",
+        "raw_sha256": "7680f7d38b371ea908ced8969e87db9960f891046a7b1c7e2ee45770719cff85",
+        "patched_sha256": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+        "raw_bytes": 5374,
+        "current_bytes": 5463,
+        "current_sha256": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+        "current_lines": 109
+      },
+      {
+        "path": "research/backtest/test_r6_fixes.py",
+        "raw_sha256": "370cb5f091ee77fc9776e18ced5306a2afdcda0c55bea6141a58b69272a347f1",
+        "patched_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+        "raw_bytes": 38601,
+        "current_bytes": 39290,
+        "current_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+        "current_lines": 682
+      },
+      {
+        "path": "research/weekly/screen/mainboard/simulate.py",
+        "raw_sha256": "23b6b81f0f9cb4666ffe0a507c688c0431447a5a8fdd6bacd66a74b8f37eb801",
+        "patched_sha256": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+        "raw_bytes": 13618,
+        "current_bytes": 13695,
+        "current_sha256": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+        "current_lines": 315
+      },
+      {
+        "path": "research/weekly/screen/mainboard/test_strategy.py",
+        "raw_sha256": "b69fd82ba9beed65e7d92da26fe7c6523084babf4eb292482150651f3e5b424d",
+        "patched_sha256": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+        "raw_bytes": 26913,
+        "current_bytes": 27624,
+        "current_sha256": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+        "current_lines": 493
+      }
+    ],
+    "patched_note": "R6 post-supervisor-patch freeze manifest (updated hashes for portfolio.py, simulate.py, test_r6_fixes.py, test_strategy.py, README.md)",
+    "patched_note_files": [
+      "portfolio.py",
+      "simulate.py",
+      "test_r6_fixes.py",
+      "test_strategy.py",
+      "README.md"
+    ],
+    "changed_files_missing_from_note": [
+      "test_r3_cli.py"
+    ],
+    "changed_files_missing_from_note_paths": [
+      "research/backtest/test_r3_cli.py"
+    ],
+    "note_files_not_changed": [],
+    "raw_run_vs_patched_run": {
+      "deliverable_count_raw": 29,
+      "deliverable_count_patched": 29,
+      "identical_count": 19,
+      "differing_count": 10,
+      "differing": [
+        {
+          "rel": "coverage.json",
+          "raw_bytes": 19239,
+          "patched_bytes": 19240,
+          "raw_sha256": "833a4b638a786884a0d1b0c7fb65fc46455e6d3c552a001ecaa554572a272ed2",
+          "patched_sha256": "2f6b19d67e9c1a721a6d721e0b91aa66263d365e986008712d716c36b910e20b",
+          "same": false
+        },
+        {
+          "rel": "delisting_recovery_sensitivity.csv",
+          "raw_bytes": 2345,
+          "patched_bytes": 2349,
+          "raw_sha256": "4a54037b026241df3f09df68fa4894bbfd641ed4b01b971bac3afb2b31725c34",
+          "patched_sha256": "3a93740fb3b480d14fd26256711e684a749e4c753ec80c7f7d6120320206afe5",
+          "same": false
+        },
+        {
+          "rel": "indicator_matrix.json",
+          "raw_bytes": 25253,
+          "patched_bytes": 25253,
+          "raw_sha256": "49acc0407034fb4a50d1f4d186a5d35a405a8136f9b283bc6958774bc51381c9",
+          "patched_sha256": "30f30962e9a7014e09705d3f979cc810022e9942baeae1cc51cd420ed0cb4c39",
+          "same": false
+        },
+        {
+          "rel": "limit_policy_sensitivity.csv",
+          "raw_bytes": 116133,
+          "patched_bytes": 116155,
+          "raw_sha256": "36ca58e4eadae37ab752bf0e0326908dd79e0cefae5e52622d11e60fa23facce",
+          "patched_sha256": "32b065e1cc3d2b69e73288a0ec30040c8609e77ceb292ebe1f6a7e2b7436fc6b",
+          "same": false
+        },
+        {
+          "rel": "multiple_testing_summary.csv",
+          "raw_bytes": 9454,
+          "patched_bytes": 9452,
+          "raw_sha256": "0c958fe2df69a894e06f0ffb8165597a7c65e27455033d2a9bd7a49264c4e43c",
+          "patched_sha256": "23e61d9758a76512230866098c807fcfeb190249bf6d72353f3f9651828f51ab",
+          "same": false
+        },
+        {
+          "rel": "rules_registry.json",
+          "raw_bytes": 13128,
+          "patched_bytes": 13128,
+          "raw_sha256": "dd00357a38ff180ba6fa8fffc7ed9b332e6417f2e374496a2e8e4dc40a062322",
+          "patched_sha256": "492ad405062af957176a35f01fdda45aee59516375b572570b15c6e071a40893",
+          "same": false
+        },
+        {
+          "rel": "run_meta.json",
+          "raw_bytes": 37266,
+          "patched_bytes": 37290,
+          "raw_sha256": "4dfe101818cde270f4262d7b46a52065d3876c2e44fd7c7f7a20a36321f699a2",
+          "patched_sha256": "f7c43bc703820bd11dc23356bcff48c420a5ccc08dbd19d2565801b9fba4930c",
+          "same": false
+        },
+        {
+          "rel": "strata_summary.csv",
+          "raw_bytes": 112654,
+          "patched_bytes": 112675,
+          "raw_sha256": "ac8b249c289b083e3f2882aa083821be8ee943127854f740f7ca7c13965629ad",
+          "patched_sha256": "428cc95dea043f03c453bc9948e69f2be96a6b8cf8af6050533f16eb27efa0fb",
+          "same": false
+        },
+        {
+          "rel": "strategy_matrix.json",
+          "raw_bytes": 10641,
+          "patched_bytes": 10641,
+          "raw_sha256": "58e76c07819e31720a3a9947eb1ca1053a2707673ffc163ede8f9e8e9cc08003",
+          "patched_sha256": "e27a14927fa32cb683b93dab5daf22422b29d01dfb0267b5b7eb75a359972f98",
+          "same": false
+        },
+        {
+          "rel": "summary_by_strategy_scope_window_cost_regime.csv",
+          "raw_bytes": 10591212,
+          "patched_bytes": 10593586,
+          "raw_sha256": "c41a390ae1a48e2d5a417fbecc70447b303145c30b3eaff64869f44ee940707e",
+          "patched_sha256": "e041383d3cc103febd82fa69b9fc84ecd4e8655407189e641b5c04fe84fc2b1c",
+          "same": false
+        }
+      ],
+      "identical_files": [
+        "annual_performance.csv",
+        "bootstrap_block_length_sensitivity.csv",
+        "capacity_sensitivity.csv",
+        "config_snapshot.json",
+        "delisted_filter_funnel.csv",
+        "delisted_filter_funnel_summary.json",
+        "experiment_registry.json",
+        "min_commission_sensitivity.csv",
+        "real_capital_scenarios.csv",
+        "signal_counts.csv",
+        "trade_cost_breakdown_xg3.csv",
+        "walk_forward_folds.csv",
+        "walk_forward_status.json",
+        "walk_forward_summary.csv",
+        "xg3_capital_scenarios.csv",
+        "xg3_checks.json",
+        "xg3_fixed_sample.csv",
+        "xg4_subtrigger_diagnostics.csv",
+        "xg4_subtrigger_diagnostics.json"
+      ],
+      "summary_full_window_deltas": {
+        "rows_raw": 2919,
+        "rows_patched": 2919,
+        "common_rows": 2919,
+        "only_in_raw": 0,
+        "only_in_patched": 0,
+        "changed_cells": 560,
+        "top_changes": [
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|gross|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -17.6228,
+            "patched": -46.7023,
+            "abs_delta": 29.0795
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|low|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -18.6599,
+            "patched": -47.3941,
+            "abs_delta": 28.7342
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|stamp_flat_0_05|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -19.1169,
+            "patched": -47.7082,
+            "abs_delta": 28.5913
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|baseline|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -19.3313,
+            "patched": -47.8477,
+            "abs_delta": 28.5164
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|stamp_flat_0_10|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -19.3344,
+            "patched": -47.8496,
+            "abs_delta": 28.5152
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|high|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -20.4006,
+            "patched": -48.5761,
+            "abs_delta": 28.1755
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|high30|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -21.2014,
+            "patched": -49.1292,
+            "abs_delta": 27.9278
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|gross|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -8.3923,
+            "patched": -32.4221,
+            "abs_delta": 24.0298
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|low|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -12.6317,
+            "patched": -35.6022,
+            "abs_delta": 22.9705
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|stamp_flat_0_05|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -14.5841,
+            "patched": -37.0743,
+            "abs_delta": 22.4902
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|baseline|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -15.3613,
+            "patched": -37.6539,
+            "abs_delta": 22.2926
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|stamp_flat_0_10|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -15.4373,
+            "patched": -37.7099,
+            "abs_delta": 22.2726
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|high|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -19.6035,
+            "patched": -40.8465,
+            "abs_delta": 21.243
+          },
+          {
+            "key": "XG1_price_only_all|valid_2021_2023|high30|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -22.7074,
+            "patched": -43.1878,
+            "abs_delta": 20.4804
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|gross|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -56.0952,
+            "patched": -69.504,
+            "abs_delta": 13.4088
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|low|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -57.7661,
+            "patched": -70.6802,
+            "abs_delta": 12.9141
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|baseline|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.1146,
+            "patched": -71.6296,
+            "abs_delta": 12.515
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|stamp_flat_0_05|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.1146,
+            "patched": -71.6296,
+            "abs_delta": 12.515
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|stamp_flat_0_10|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.5228,
+            "patched": -71.9156,
+            "abs_delta": 12.3928
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|high|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -61.2101,
+            "patched": -73.1059,
+            "abs_delta": 11.8958
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|high30|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -62.7434,
+            "patched": -74.1872,
+            "abs_delta": 11.4438
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|gross|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -57.2206,
+            "patched": -68.1258,
+            "abs_delta": 10.9052
+          },
+          {
+            "key": "XG1_price_only_all|full_2016_2026|gross|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -78.5133,
+            "patched": -89.3747,
+            "abs_delta": 10.8614
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|low|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -58.3303,
+            "patched": -68.9624,
+            "abs_delta": 10.6321
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|baseline|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.2384,
+            "patched": -69.6472,
+            "abs_delta": 10.4088
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|stamp_flat_0_05|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.2384,
+            "patched": -69.6472,
+            "abs_delta": 10.4088
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|stamp_flat_0_10|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -59.5129,
+            "patched": -69.8533,
+            "abs_delta": 10.3404
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|gross|weak|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 90.2338,
+            "patched": 79.9371,
+            "abs_delta": 10.2967
+          },
+          {
+            "key": "XG4_price_only_all|valid_2021_2023|gross|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 5.2312,
+            "patched": -5.0558,
+            "abs_delta": 10.287
+          },
+          {
+            "key": "XG1_price_only_all|last_1000d|gross|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -79.7834,
+            "patched": -90.0028,
+            "abs_delta": 10.2194
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|low|weak|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 86.7859,
+            "patched": 76.6622,
+            "abs_delta": 10.1237
+          },
+          {
+            "key": "XG4_price_only_all|valid_2021_2023|low|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 3.1019,
+            "patched": -6.9848,
+            "abs_delta": 10.0867
+          },
+          {
+            "key": "XG1_price_only_all|last_500d|high|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -60.6684,
+            "patched": -70.7263,
+            "abs_delta": 10.0579
+          },
+          {
+            "key": "XG4_price_only_all|valid_2021_2023|stamp_flat_0_05|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 2.1678,
+            "patched": -7.8343,
+            "abs_delta": 10.0021
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|baseline|weak|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 83.9346,
+            "patched": 73.9529,
+            "abs_delta": 9.9817
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|stamp_flat_0_05|weak|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 83.9346,
+            "patched": 73.9529,
+            "abs_delta": 9.9817
+          },
+          {
+            "key": "XG1_price_only_all|full_2016_2026|low|strong|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": -80.2676,
+            "patched": -90.2479,
+            "abs_delta": 9.9803
+          },
+          {
+            "key": "XG4_price_only_all|valid_2021_2023|stamp_flat_0_10|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 1.7381,
+            "patched": -8.2224,
+            "abs_delta": 9.9605
+          },
+          {
+            "key": "XG4_price_only_all|valid_2021_2023|baseline|all|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 1.7276,
+            "patched": -8.2318,
+            "abs_delta": 9.9594
+          },
+          {
+            "key": "XG1_price_only_all|test_2024_2026|stamp_flat_0_10|weak|5|optimistic",
+            "column": "nav_total_return_pct",
+            "raw": 83.0794,
+            "patched": 73.1426,
+            "abs_delta": 9.9368
+          }
+        ]
+      },
+      "multiple_testing_deltas": {
+        "rows_raw": 25,
+        "rows_patched": 25,
+        "common_rows": 25,
+        "only_in_raw": 0,
+        "only_in_patched": 0,
+        "changed_cells": 30,
+        "top_changes": [
+          {
+            "key": "XG4_price_only_all",
+            "column": "nav_total_return_pct",
+            "raw": -32.498,
+            "patched": -39.1066,
+            "abs_delta": 6.6086
+          },
+          {
+            "key": "XG1_price_only_all",
+            "column": "nav_total_return_pct",
+            "raw": -89.7806,
+            "patched": -94.7765,
+            "abs_delta": 4.9959
+          },
+          {
+            "key": "XG1_price_only_all",
+            "column": "sharpe_annualized",
+            "raw": -0.5427,
+            "patched": -0.7105,
+            "abs_delta": 0.1678
+          },
+          {
+            "key": "XG2_kdj_filter",
+            "column": "dsr_probability",
+            "raw": 0.553766,
+            "patched": 0.484701,
+            "abs_delta": 0.069065
+          },
+          {
+            "key": "XG2_wave_prio",
+            "column": "dsr_probability",
+            "raw": 0.611889,
+            "patched": 0.548394,
+            "abs_delta": 0.063495
+          },
+          {
+            "key": "XG1_legacy_resonance_ge10",
+            "column": "dsr_probability",
+            "raw": 0.691462,
+            "patched": 0.634751,
+            "abs_delta": 0.056711
+          },
+          {
+            "key": "XG1_price_only_active",
+            "column": "dsr_probability",
+            "raw": 0.37881,
+            "patched": 0.322153,
+            "abs_delta": 0.056657
+          },
+          {
+            "key": "XG2_price_only_active",
+            "column": "dsr_probability",
+            "raw": 0.377229,
+            "patched": 0.320966,
+            "abs_delta": 0.056263
+          },
+          {
+            "key": "XG4_S_GAPUP",
+            "column": "dsr_probability",
+            "raw": 0.703531,
+            "patched": 0.647312,
+            "abs_delta": 0.056219
+          },
+          {
+            "key": "XG1_legacy_resonance_ge5",
+            "column": "dsr_probability",
+            "raw": 0.726524,
+            "patched": 0.6711,
+            "abs_delta": 0.055424
+          },
+          {
+            "key": "XG4_legacy",
+            "column": "dsr_probability",
+            "raw": 0.338394,
+            "patched": 0.283466,
+            "abs_delta": 0.054928
+          },
+          {
+            "key": "XG1_main",
+            "column": "dsr_probability",
+            "raw": 0.314715,
+            "patched": 0.262943,
+            "abs_delta": 0.051772
+          },
+          {
+            "key": "XG2_legacy",
+            "column": "dsr_probability",
+            "raw": 0.265385,
+            "patched": 0.217837,
+            "abs_delta": 0.047548
+          },
+          {
+            "key": "XG2_weak_rebound",
+            "column": "dsr_probability",
+            "raw": 0.260067,
+            "patched": 0.213067,
+            "abs_delta": 0.047
+          },
+          {
+            "key": "XG4_price_only_all",
+            "column": "p_value_one_sided",
+            "raw": 0.52166734,
+            "patched": 0.56513136,
+            "abs_delta": 0.043464
+          },
+          {
+            "key": "XG1_legacy_isolated_lt5",
+            "column": "dsr_probability",
+            "raw": 0.220606,
+            "patched": 0.178165,
+            "abs_delta": 0.042441
+          },
+          {
+            "key": "XG2_main",
+            "column": "dsr_probability",
+            "raw": 0.219613,
+            "patched": 0.177502,
+            "abs_delta": 0.042111
+          },
+          {
+            "key": "XG1_legacy",
+            "column": "dsr_probability",
+            "raw": 0.159924,
+            "patched": 0.125731,
+            "abs_delta": 0.034193
+          },
+          {
+            "key": "XG4_price_only_all",
+            "column": "sharpe_annualized",
+            "raw": -0.0167,
+            "patched": -0.0504,
+            "abs_delta": 0.0337
+          },
+          {
+            "key": "XG4_S_DROP2",
+            "column": "dsr_probability",
+            "raw": 0.911043,
+            "patched": 0.881267,
+            "abs_delta": 0.029776
+          },
+          {
+            "key": "XG1_no_c_lt_m60",
+            "column": "dsr_probability",
+            "raw": 0.12373,
+            "patched": 0.095335,
+            "abs_delta": 0.028395
+          },
+          {
+            "key": "XG1_price_only_all",
+            "column": "p_value_one_sided",
+            "raw": 0.96128903,
+            "patched": 0.98960659,
+            "abs_delta": 0.028318
+          },
+          {
+            "key": "XG1_no_no_crs",
+            "column": "dsr_probability",
+            "raw": 0.084813,
+            "patched": 0.063559,
+            "abs_delta": 0.021254
+          },
+          {
+            "key": "XG4_main",
+            "column": "dsr_probability",
+            "raw": 0.083445,
+            "patched": 0.062434,
+            "abs_delta": 0.021011
+          },
+          {
+            "key": "XG4_price_only_active",
+            "column": "dsr_probability",
+            "raw": 0.078584,
+            "patched": 0.058334,
+            "abs_delta": 0.02025
+          },
+          {
+            "key": "XG2_price_only_all",
+            "column": "dsr_probability",
+            "raw": 0.030878,
+            "patched": 0.02168,
+            "abs_delta": 0.009198
+          },
+          {
+            "key": "XG4_S_HALVE",
+            "column": "dsr_probability",
+            "raw": 0.025042,
+            "patched": 0.017287,
+            "abs_delta": 0.007755
+          },
+          {
+            "key": "XG2_macd_filter",
+            "column": "dsr_probability",
+            "raw": 0.017892,
+            "patched": 0.012134,
+            "abs_delta": 0.005758
+          },
+          {
+            "key": "XG4_price_only_all",
+            "column": "dsr_probability",
+            "raw": 0.009266,
+            "patched": 0.004461,
+            "abs_delta": 0.004805
+          },
+          {
+            "key": "XG1_price_only_all",
+            "column": "dsr_probability",
+            "raw": 2.4e-05,
+            "patched": 1e-06,
+            "abs_delta": 2.3e-05
+          }
+        ]
+      },
+      "coverage_deltas": [
+        {
+          "key": "elapsed_scan_sec",
+          "raw": 249.7,
+          "patched": 273.47
+        }
+      ],
+      "run_meta_compare": {
+        "elapsed_sec": {
+          "raw": 499.84,
+          "patched": 517.7
+        },
+        "process_rss_mb": {
+          "raw": 886.32,
+          "patched": 883.1
+        },
+        "process_peak_wset_mb": {
+          "raw": 954.95,
+          "patched": 955.03
+        },
+        "summary_rows": {
+          "raw": 2919,
+          "patched": 2919
+        },
+        "walk_forward_folds": {
+          "raw": 17,
+          "patched": 17
+        },
+        "annual_performance_rows": {
+          "raw": 66,
+          "patched": 66
+        },
+        "multiple_testing_rows": {
+          "raw": 25,
+          "patched": 25
+        },
+        "signal_records": {
+          "raw": 46965,
+          "patched": 46965
+        },
+        "kept_stock_data": {
+          "raw": 3931,
+          "patched": 3931
+        },
+        "config_sha256": {
+          "raw": "7e96402375030d4f60584289bfe9f9863ef94ca899aefcc556edb15ded589b52",
+          "patched": "7e96402375030d4f60584289bfe9f9863ef94ca899aefcc556edb15ded589b52"
+        }
+      }
+    },
+    "raw_source_recovery": {
+      "repo_size_candidate_search": {
+        "size_candidate_files_scanned": 0,
+        "matches": []
+      },
+      "git_unreachable_blobs": {
+        "returncode": 0,
+        "blobs": [
+          {
+            "git_blob": "b41a13b7975aa86f21cd8c70ee115b741504d814",
+            "bytes": 3015,
+            "sha256": "7ed5dd08348e5881280e6bcc09bced5d0a23b6c8d471c13cc2686a57f9e9cc56"
+          },
+          {
+            "git_blob": "43d3e607b72ef961c6336cd431f1b6950fe3d098",
+            "bytes": 4601,
+            "sha256": "8746a9d6794eeee3ef0c80c9d3d9204289867c333d63a128d5d02eb5306f891d"
+          }
+        ],
+        "stderr": ""
+      },
+      "raw_blobs_available": false
+    },
+    "patched_test_static_audit": {
+      "research/backtest/test_r3_cli.py": {
+        "lines": 109,
+        "bytes": 5463,
+        "hits": [
+          {
+            "line": 53,
+            "kind": "skip",
+            "text": "\"--config\", str(cfg_path), \"--out\", str(out), \"--skip-xg3\"],"
+          },
+          {
+            "line": 81,
+            "kind": "skip",
+            "text": "@unittest.skipUnless(DB.exists(), \"read-only mother DB not available\")"
+          }
+        ]
+      },
+      "research/backtest/test_r6_fixes.py": {
+        "lines": 682,
+        "bytes": 39290,
+        "hits": [
+          {
+            "line": 62,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"entry_price_raw\"], 10.99, places=6)"
+          },
+          {
+            "line": 63,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"entry_exec_price_raw\"], 11.00, places=6)"
+          },
+          {
+            "line": 66,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"exit_price_raw\"], 9.01, places=6)"
+          },
+          {
+            "line": 67,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"exit_exec_price_raw\"], 9.00, places=6)"
+          },
+          {
+            "line": 71,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"buy_slippage_yuan\"],"
+          },
+          {
+            "line": 73,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"sell_slippage_yuan\"],"
+          },
+          {
+            "line": 78,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(buy[\"exec_price\"], 11.00, places=9)"
+          },
+          {
+            "line": 81,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(sell[\"exec_price\"], 9.00, places=9)"
+          },
+          {
+            "line": 83,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(sell[\"proceeds\"],"
+          },
+          {
+            "line": 95,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(fill[\"exec_price\"], 8.00 * 0.999, places=6)"
+          },
+          {
+            "line": 116,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"exit_price_raw\"], 10.00, places=6)"
+          },
+          {
+            "line": 142,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(net, (sell / entry - 1) * 100, places=6)"
+          },
+          {
+            "line": 174,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"dividends_yuan\"], 1200.0, places=6)"
+          },
+          {
+            "line": 176,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"exit_shares\"], 200.0, places=6)"
+          },
+          {
+            "line": 177,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"gross_return_pct\"], 120.0, places=6)"
+          },
+          {
+            "line": 178,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"net_return_pct\"], 120.0, places=6)"
+          },
+          {
+            "line": 201,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"delisting_recovery_rate\"], rate, places=9)"
+          },
+          {
+            "line": 202,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"net_return_pct\"], exp_ret, places=4)"
+          },
+          {
+            "line": 205,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(by_date[20240104][\"position_value\"], 0.8, places=6)"
+          },
+          {
+            "line": 206,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(by_date[20240105][\"cash\"], 0.8 * rate, places=6)"
+          },
+          {
+            "line": 207,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(by_date[20240105][\"nav\"], 0.8 * rate, places=6)"
+          },
+          {
+            "line": 228,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(by_sym[\"sh600003\"][\"net_return_pct\"], -60.0, places=4)"
+          },
+          {
+            "line": 238,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(fill[\"commission\"], 5.0, places=9)"
+          },
+          {
+            "line": 240,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(fill[\"budget_used\"], fill[\"trade_amount\"] + fill[\"fee_yuan\"], places=9)"
+          },
+          {
+            "line": 255,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(tr[\"slot_budget\"], 500 * 38.58 + 5.0, places=6)"
+          },
+          {
+            "line": 256,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(nav[1][\"cash\"], 100000.0 - (500 * 38.58 + 5.0), places=6)"
+          },
+          {
+            "line": 410,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(agg[\"nav_cagr_pct\"], expected_cagr, places=3)"
+          },
+          {
+            "line": 437,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(agg[\"cond_regime_nav_sharpe\"], agg[\"sharpe\"], places=4)"
+          },
+          {
+            "line": 438,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(agg[\"cond_regime_full_window_sharpe\"], agg[\"sharpe\"], places=4)"
+          },
+          {
+            "line": 439,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(agg[\"sharpe\"],"
+          },
+          {
+            "line": 466,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(aligned[\"gross_total_return_pct\"], gross_expected, places=6)"
+          },
+          {
+            "line": 478,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(aligned[\"prev_close_to_close_gross_total_return_pct\"],"
+          },
+          {
+            "line": 484,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(aligned[\"daily_returns\"][days[1]], expected_net_d1, places=9)"
+          },
+          {
+            "line": 486,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(aligned[\"daily_returns\"][days[3]], expected_net_d3, places=9)"
+          },
+          {
+            "line": 490,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(holm[0], 0.03, places=9)"
+          },
+          {
+            "line": 491,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(holm[2], 0.06, places=9)"
+          },
+          {
+            "line": 492,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(holm[1], 0.06, places=9)"
+          },
+          {
+            "line": 538,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(xg1[\"delisted_retention_pct\"], 0.0)"
+          },
+          {
+            "line": 539,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(xg1[\"active_retention_pct\"], 70.0)"
+          },
+          {
+            "line": 543,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(xg4[\"delisted_retention_pct\"], 10.0)"
+          },
+          {
+            "line": 560,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(r[\"peer_gap_nav_total_return_pct\"], 70.0)"
+          }
+        ]
+      },
+      "research/weekly/screen/mainboard/test_strategy.py": {
+        "lines": 493,
+        "bytes": 27624,
+        "hits": [
+          {
+            "line": 200,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(outcome(p, [1, 2], 10)[2], 11.9)"
+          },
+          {
+            "line": 227,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(base[\"net_pct\"], (2200 / 2000 - 1) * 100 - 0.1, places=9)"
+          },
+          {
+            "line": 267,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(got_full[0][\"close\"], 10.04, places=2)"
+          },
+          {
+            "line": 299,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(net, 3.9)"
+          },
+          {
+            "line": 307,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(net, 9.9)"
+          },
+          {
+            "line": 347,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(got[0][\"net_pct\"], 100 * (1200 / 1100 - 1) - 0.1)"
+          },
+          {
+            "line": 453,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(base - higher, 0.2)"
+          },
+          {
+            "line": 455,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(slipped, 100 * (110 * 0.99 / 101 - 1) - 0.1)"
+          },
+          {
+            "line": 461,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(net, (110 * 0.99 / (100 * 1.01) - 1) * 100 - 0.1)"
+          },
+          {
+            "line": 489,
+            "kind": "assert_almost",
+            "text": "self.assertAlmostEqual(net, -1.0, places=6)"
+          }
+        ]
+      }
+    },
+    "line_level_hunk_diff": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "raw pre-patch source contents are not retained; only manifest hashes/sizes and pre/post run outputs are available",
+      "raw_files": [
+        {
+          "path": "README.md",
+          "raw_sha256": "1ed619086f0652ddc94e46a2dfcb03aa1e9fd5a55b8bff65b9ba0d981fcd9292",
+          "patched_sha256": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+          "raw_bytes": 14058,
+          "current_bytes": 14032,
+          "current_sha256": "cab4003dcabbd91319cfb22392232a91fa891f0f3a17631a0da98d88a0f66ff6",
+          "current_lines": 102
+        },
+        {
+          "path": "research/backtest/portfolio.py",
+          "raw_sha256": "8f8f3c5c1e32b350a29a09837bc8c35ed5db879b7b4d91e1e81489b0b8f69573",
+          "patched_sha256": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+          "raw_bytes": 40126,
+          "current_bytes": 40033,
+          "current_sha256": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+          "current_lines": 797
+        },
+        {
+          "path": "research/backtest/test_r3_cli.py",
+          "raw_sha256": "7680f7d38b371ea908ced8969e87db9960f891046a7b1c7e2ee45770719cff85",
+          "patched_sha256": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+          "raw_bytes": 5374,
+          "current_bytes": 5463,
+          "current_sha256": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+          "current_lines": 109
+        },
+        {
+          "path": "research/backtest/test_r6_fixes.py",
+          "raw_sha256": "370cb5f091ee77fc9776e18ced5306a2afdcda0c55bea6141a58b69272a347f1",
+          "patched_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+          "raw_bytes": 38601,
+          "current_bytes": 39290,
+          "current_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+          "current_lines": 682
+        },
+        {
+          "path": "research/weekly/screen/mainboard/simulate.py",
+          "raw_sha256": "23b6b81f0f9cb4666ffe0a507c688c0431447a5a8fdd6bacd66a74b8f37eb801",
+          "patched_sha256": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+          "raw_bytes": 13618,
+          "current_bytes": 13695,
+          "current_sha256": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+          "current_lines": 315
+        },
+        {
+          "path": "research/weekly/screen/mainboard/test_strategy.py",
+          "raw_sha256": "b69fd82ba9beed65e7d92da26fe7c6523084babf4eb292482150651f3e5b424d",
+          "patched_sha256": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+          "raw_bytes": 26913,
+          "current_bytes": 27624,
+          "current_sha256": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+          "current_lines": 493
+        }
+      ]
+    },
+    "observations": [
+      {
+        "id": "G1-OBS-1",
+        "severity": "review_required",
+        "finding": "patched freeze manifest note omits changed file(s) present in its own hash list",
+        "detail": {
+          "note": "R6 post-supervisor-patch freeze manifest (updated hashes for portfolio.py, simulate.py, test_r6_fixes.py, test_strategy.py, README.md)",
+          "note_mentions": [
+            "portfolio.py",
+            "simulate.py",
+            "test_r6_fixes.py",
+            "test_strategy.py",
+            "README.md"
+          ],
+          "changed_files_missing_from_note": [
+            "research/backtest/test_r3_cli.py"
+          ]
+        },
+        "assessment": "哈希清单已列出该文件新哈希且当前文件匹配；补丁说明文本遗漏，需主管复核变更语义"
+      },
+      {
+        "id": "G1-OBS-2",
+        "severity": "review_required",
+        "finding": "patched test files contain conditional skip guards (skipped=0 when DB present)",
+        "detail": {
+          "research/backtest/test_r3_cli.py": [
+            {
+              "line": 53,
+              "kind": "skip",
+              "text": "\"--config\", str(cfg_path), \"--out\", str(out), \"--skip-xg3\"],"
+            },
+            {
+              "line": 81,
+              "kind": "skip",
+              "text": "@unittest.skipUnless(DB.exists(), \"read-only mother DB not available\")"
+            }
+          ],
+          "research/backtest/test_r6_fixes.py": [],
+          "research/weekly/screen/mainboard/test_strategy.py": []
+        },
+        "assessment": "R6 test_summary skipped=0 且 DB 存在时执行；若补丁新增跳过条件则触及弱化红线，原始内容未留存，无法逐 hunk 判定，需主管复核"
+      },
+      {
+        "id": "G1-OBS-3",
+        "severity": "insufficient_evidence",
+        "finding": "raw pre-patch source blobs are not retained in the workspace/git object store",
+        "detail": {
+          "raw_candidate_files_found": 0,
+          "unreachable_blobs_checked": 2,
+          "unreachable_raw_matches": 0
+        },
+        "assessment": "只能完成清单级哈希差异和原始/补丁运行输出差异审计，无法重建逐行 hunk 差异"
+      }
+    ]
+  },
+  "gate": {
+    "gate_id": "G1",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "hash_audit_pass": true,
+    "patch_hunk_audit_pass": false,
+    "fail_closed_triggered": false,
+    "fail_closed_note": "在可核验范围内未发现冻结公式变更、未解释哈希失配或测试假通过；原始补丁内容缺失属于证据不足；条件跳过守卫与补丁说明遗漏列为需主管复核观察项"
+  }
+}

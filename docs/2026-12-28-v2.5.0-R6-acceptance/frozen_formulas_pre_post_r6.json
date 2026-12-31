@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-28 23:15:02",
+  "stage": "post",
+  "formulas": {
+    "count": 10,
+    "all_10_present": true,
+    "files": {
+      "01_个股与ETF指标/01_个股穿越牛熊主图.txt": {
+        "bytes": 9074,
+        "sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797"
+      },
+      "01_个股与ETF指标/02_个股深坑超跌副图.txt": {
+        "bytes": 3640,
+        "sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380"
+      },
+      "01_个股与ETF指标/03_个股量价共振副图.txt": {
+        "bytes": 5080,
+        "sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8"
+      },
+      "01_个股与ETF指标/04_个股观察池评分_BYPF.txt": {
+        "bytes": 2666,
+        "sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa"
+      },
+      "02_指数指标/01_指数波浪缠论主图.txt": {
+        "bytes": 4557,
+        "sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e"
+      },
+      "02_指数指标/02_指数自适应深坑副图.txt": {
+        "bytes": 4197,
+        "sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36"
+      },
+      "03_选股策略/01_深坑重拳.txt": {
+        "bytes": 1013,
+        "sha256": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a"
+      },
+      "03_选股策略/02_深坑波段底.txt": {
+        "bytes": 1848,
+        "sha256": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf"
+      },
+      "03_选股策略/03_观察池选股.txt": {
+        "bytes": 483,
+        "sha256": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125"
+      },
+      "03_选股策略/04_急跌反包与极端深坑.txt": {
+        "bytes": 1255,
+        "sha256": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b"
+      }
+    }
+  },
+  "pre_snapshot_generated_at": "2026-12-28 21:43:22",
+  "comparisons": [
+    {
+      "path": "01_个股与ETF指标/01_个股穿越牛熊主图.txt",
+      "pre_sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+      "post_sha256": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
+      "match": true
+    },
+    {
+      "path": "01_个股与ETF指标/02_个股深坑超跌副图.txt",
+      "pre_sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+      "post_sha256": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
+      "match": true
+    },
+    {
+      "path": "01_个股与ETF指标/03_个股量价共振副图.txt",
+      "pre_sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+      "post_sha256": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
+      "match": true
+    },
+    {
+      "path": "01_个股与ETF指标/04_个股观察池评分_BYPF.txt",
+      "pre_sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+      "post_sha256": "a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa",
+      "match": true
+    },
+    {
+      "path": "02_指数指标/01_指数波浪缠论主图.txt",
+      "pre_sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+      "post_sha256": "cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e",
+      "match": true
+    },
+    {
+      "path": "02_指数指标/02_指数自适应深坑副图.txt",
+      "pre_sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+      "post_sha256": "2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36",
+      "match": true
+    },
+    {
+      "path": "03_选股策略/01_深坑重拳.txt",
+      "pre_sha256": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "post_sha256": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "match": true
+    },
+    {
+      "path": "03_选股策略/02_深坑波段底.txt",
+      "pre_sha256": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "post_sha256": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "match": true
+    },
+    {
+      "path": "03_选股策略/03_观察池选股.txt",
+      "pre_sha256": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "post_sha256": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "match": true
+    },
+    {
+      "path": "03_选股策略/04_急跌反包与极端深坑.txt",
+      "pre_sha256": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "post_sha256": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "match": true
+    }
+  ],
+  "matched_count": 10,
+  "all_10_identical": true
+}

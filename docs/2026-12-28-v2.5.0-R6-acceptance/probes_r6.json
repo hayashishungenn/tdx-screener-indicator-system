@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-12-28 23:12:07",
+  "before_r5_forensic_probes": {
+    "probe_A_slippage_vs_limit_up": {
+      "prev_close_yuan": 10.0,
+      "limit_up_yuan": 11.0,
+      "open_raw_yuan": 10.99,
+      "exec_price_raw_with_20bp_slip": 11.01198,
+      "exceeds_legal_limit_up": true,
+      "fractional_shares": 907.647853
+    },
+    "probe_B_take_profit_on_sealed_limit_down": {
+      "status": "止盈",
+      "exit_date": 20240104,
+      "exit_price_raw": 9.9,
+      "sold_on_sealed_limit_down": true
+    },
+    "probe_C_rights_skipped_drops_later_dividend": {
+      "rights_skipped": true,
+      "dividends_yuan_received": 0.0,
+      "expected_dividend_yuan": 1000.0,
+      "later_dividend_dropped_bug": true
+    },
+    "probe_D_delisting_date_vs_cash_arrival": {
+      "status": "退市强平",
+      "reported_exit_date": 20240104,
+      "actual_nav_cash_arrival_date": 20240109,
+      "date_mismatch_bug": true,
+      "recovery_pct_assumed": 100.0
+    },
+    "xg3_fractional_shares_count": 50,
+    "xg3_buy_comm_below_5_count": 50
+  },
+  "after_r6": {
+    "generated_at": "2026-12-28 23:12:07",
+    "probe_A_slippage_vs_limit_up": {
+      "prev_close_yuan": 10.0,
+      "limit_up_yuan": 11.0,
+      "open_raw_yuan": 10.99,
+      "exec_price_buy_with_20bp_slip": 11.0,
+      "exceeds_legal_limit_up": false,
+      "buy_slippage_clamped": true,
+      "sell_base_yuan": 9.01,
+      "limit_down_yuan": 9.0,
+      "exec_price_sell_with_20bp_slip": 9.0,
+      "below_legal_limit_down": false,
+      "sell_slippage_clamped": true,
+      "fixed": true
+    },
+    "probe_B_take_profit_on_sealed_limit_down": {
+      "status": "顺延",
+      "exit_date": 20260104,
+      "exit_price_raw": 10.0,
+      "sold_on_sealed_limit_down": false,
+      "defer_limit_down": 1,
+      "simulate_state_on_sealed_day": "待退出",
+      "simulate_exit_day": "",
+      "fixed": true
+    },
+    "probe_C_rights_skipped_drops_later_dividend": {
+      "rights_skipped": true,
+      "dividends_yuan_received": 1200.0,
+      "expected_dividend_yuan": 1200.0,
+      "later_dividend_dropped_bug": false,
+      "exit_shares": 200.0,
+      "corporate_action_events": 3,
+      "fixed": true
+    },
+    "probe_D_delisting_date_vs_cash_arrival": {
+      "recovery_1.0": {
+        "status": "退市强平",
+        "exit_date": 20240105,
+        "last_trade_date": 20240104,
+        "exit_price_date": 20240104,
+        "nav_cash_settlement_date": 20240105,
+        "nav_0104_position_value": 0.8,
+        "nav_0105_cash": 0.8,
+        "net_return_pct": -20.0,
+        "delisting_recovery_rate": 1.0
+      },
+      "recovery_0.5": {
+        "status": "退市强平",
+        "exit_date": 20240105,
+        "last_trade_date": 20240104,
+        "exit_price_date": 20240104,
+        "nav_cash_settlement_date": 20240105,
+        "nav_0104_position_value": 0.8,
+        "nav_0105_cash": 0.4,
+        "net_return_pct": -60.0,
+        "delisting_recovery_rate": 0.5
+      },
+      "recovery_0.0": {
+        "status": "退市强平",
+        "exit_date": 20240105,
+        "last_trade_date": 20240104,
+        "exit_price_date": 20240104,
+        "nav_cash_settlement_date": 20240105,
+        "nav_0104_position_value": 0.8,
+        "nav_0105_cash": 0.0,
+        "net_return_pct": -100.0,
+        "delisting_recovery_rate": 0.0
+      },
+      "status": "退市强平",
+      "reported_exit_date": 20240105,
+      "actual_nav_cash_arrival_date": 20240105,
+      "date_mismatch_bug": false,
+      "recovery_pct_assumed": 100.0,
+      "fixed": true
+    },
+    "xg3_real_account_breakdown": {
+      "asof_20261225": {
+        "rows": 150,
+        "filled": 139,
+        "fractional_shares_count": 0,
+        "buy_commission_below_5_count": 0,
+        "by_capital": {
+          "100000.0": {
+            "rows": 50,
+            "filled": 39,
+            "lot_rejects": 11
+          },
+          "500000.0": {
+            "rows": 50,
+            "filled": 50,
+            "lot_rejects": 0
+          },
+          "2000000.0": {
+            "rows": 50,
+            "filled": 50,
+            "lot_rejects": 0
+          }
+        },
+        "integer_lot_only": true,
+        "min_commission_floor_applied": true
+      },
+      "asof_20261228": {
+        "rows": 150,
+        "filled": 139,
+        "fractional_shares_count": 0,
+        "buy_commission_below_5_count": 0,
+        "by_capital": {
+          "100000.0": {
+            "rows": 50,
+            "filled": 39,
+            "lot_rejects": 11
+          },
+          "500000.0": {
+            "rows": 50,
+            "filled": 50,
+            "lot_rejects": 0
+          },
+          "2000000.0": {
+            "rows": 50,
+            "filled": 50,
+            "lot_rejects": 0
+          }
+        },
+        "integer_lot_only": true,
+        "min_commission_floor_applied": true
+      }
+    },
+    "all_fixed": true
+  }
+}

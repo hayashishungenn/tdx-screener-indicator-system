@@ -1,0 +1,24 @@
+test_data_loader_reports_skipped_invalid_ohlc_and_adjust_anomaly (test_r6_fixes.R6DiagnosticsTests.test_data_loader_reports_skipped_invalid_ohlc_and_adjust_anomaly) ... ok
+test_delisted_filter_funnel_flags_implicit_survivorship (test_r6_fixes.R6DiagnosticsTests.test_delisted_filter_funnel_flags_implicit_survivorship) ... ok
+test_no_legacy_candidate_references_in_source_config_tests (test_r6_fixes.R6DiagnosticsTests.test_no_legacy_candidate_references_in_source_config_tests) ... ok
+test_share_capital_series_independent_of_row_insertion_order (test_r6_fixes.R6DiagnosticsTests.test_share_capital_series_independent_of_row_insertion_order) ... ok
+test_xg3_limit_runs_receives_real_adjust_events (test_r6_fixes.R6DiagnosticsTests.test_xg3_limit_runs_receives_real_adjust_events) ... ok
+test_lot_size_100_whole_lots_min_commission_and_odd_lot_sale (test_r6_fixes.R6LotSizeAndCapitalTests.test_lot_size_100_whole_lots_min_commission_and_odd_lot_sale) ... ok
+test_xg3_real_account_breakdown_has_integer_lots_and_5_yuan_commission (test_r6_fixes.R6LotSizeAndCapitalTests.test_xg3_real_account_breakdown_has_integer_lots_and_5_yuan_commission) ... ok
+test_probe_a_slippage_clamped_to_legal_limit_up_and_down (test_r6_fixes.R6ProbeABTests.test_probe_a_slippage_clamped_to_legal_limit_up_and_down) ... ok
+test_probe_b_simulate_expiry_slippage_clamped_and_tp_base_in_range (test_r6_fixes.R6ProbeABTests.test_probe_b_simulate_expiry_slippage_clamped_and_tp_base_in_range) ... ok
+test_probe_b_take_profit_blocked_on_sealed_limit_down (test_r6_fixes.R6ProbeABTests.test_probe_b_take_profit_blocked_on_sealed_limit_down) ... ok
+test_unlimited_session_or_delisting_below_nominal_limit_not_inflated (test_r6_fixes.R6ProbeABTests.test_unlimited_session_or_delisting_below_nominal_limit_not_inflated) ... ok
+test_probe_c_rights_skip_never_blocks_dividend_or_split (test_r6_fixes.R6ProbeCTests.test_probe_c_rights_skip_never_blocks_dividend_or_split) ... ok
+test_probe_d_delisting_settlement_date_and_recovery_sensitivity (test_r6_fixes.R6ProbeDTests.test_probe_d_delisting_settlement_date_and_recovery_sensitivity) ... ok
+test_conditional_regime_uses_full_window_sharpe_and_segment_bootstrap (test_r6_fixes.R6StatisticsTests.test_conditional_regime_uses_full_window_sharpe_and_segment_bootstrap) ... ok
+test_dsr_holm_bonferroni_and_multiple_testing_table (test_r6_fixes.R6StatisticsTests.test_dsr_holm_bonferroni_and_multiple_testing_table) ... ok
+test_ppw_optimal_block_length_properties_and_auto_bootstrap (test_r6_fixes.R6StatisticsTests.test_ppw_optimal_block_length_properties_and_auto_bootstrap) ... ok
+test_t_minus_1_open_aligned_regime_benchmark_and_prev_close_comparison (test_r6_fixes.R6StatisticsTests.test_t_minus_1_open_aligned_regime_benchmark_and_prev_close_comparison) ... ok
+test_annual_performance_outputs_natural_years (test_r6_fixes.R6WalkForwardAndAnnualTests.test_annual_performance_outputs_natural_years) ... ok
+test_walk_forward_covers_2018_2026_with_true_expanding_rows (test_r6_fixes.R6WalkForwardAndAnnualTests.test_walk_forward_covers_2018_2026_with_true_expanding_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.204s
+
+OK

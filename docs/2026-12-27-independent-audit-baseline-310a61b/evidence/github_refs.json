@@ -1,0 +1,298 @@
+[
+  {
+    "repo": "numpy/numpy",
+    "license": "NOASSERTION",
+    "pushed_at": "2026-12-26T04:24:53Z",
+    "path": "numpy/lib/_stride_tricks_impl.py",
+    "recent_commits_count": 5,
+    "recent_commits": [
+      {
+        "sha": "208fdb274d",
+        "date": "2026-10-20",
+        "msg": "DOC: fix incomplete parameter description and examples in as_strided"
+      },
+      {
+        "sha": "8c3da0db0b",
+        "date": "2026-10-16",
+        "msg": "DOC: remove pre-1.23 versionadded directives in stride_tricks (#33054)"
+      },
+      {
+        "sha": "2f1eca3068",
+        "date": "2026-10-03",
+        "msg": "REV: Revert changes to broadcasting of arrays (#32861)"
+      },
+      {
+        "sha": "eac91c130e",
+        "date": "2026-09-29",
+        "msg": "BUG: convert broadcast_arrays inputs before handing them to nditer (#32823)"
+      },
+      {
+        "sha": "0fbafa8fce",
+        "date": "2026-09-29",
+        "msg": "ENH: Improve performance of np.broadcast_arrays and expire deprecation on writable views (#26214)"
+      }
+    ],
+    "inspected": {
+      "sha": "208fdb274d86aa0a2a95fe52d42d92acc3ba56ce",
+      "date": "2026-10-20T11:17:47Z",
+      "message": "DOC: fix incomplete parameter description and examples in as_strided",
+      "total_lines": 654,
+      "keyword_lines": [
+        {
+          "keyword": "def sliding_window_view",
+          "line": 182,
+          "preview": "def sliding_window_view(x, window_shape, axis=None, *,"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "numpy/numpy",
+    "license": "NOASSERTION",
+    "pushed_at": "2026-12-26T04:24:53Z",
+    "path": "numpy/lib/_nanfunctions_impl.py",
+    "recent_commits_count": 5,
+    "recent_commits": [
+      {
+        "sha": "954a7da837",
+        "date": "2026-12-12",
+        "msg": "DOC: Fix typos in comments in ``_nanfunctions_impl.py`` (#33668)"
+      },
+      {
+        "sha": "27bdda33d3",
+        "date": "2026-11-21",
+        "msg": "BUG: Handle empty object arrays in ``nanvar`` and ``nanstd`` (#33404)"
+      },
+      {
+        "sha": "5e44f1e9c7",
+        "date": "2026-11-12",
+        "msg": "ENH: consistent handling of NaT across all nan-aware functions (#33212)"
+      },
+      {
+        "sha": "a43563f6d7",
+        "date": "2026-10-20",
+        "msg": "BUG: fix nanquantile dtype for all-NaN first slice (#32940)"
+      },
+      {
+        "sha": "acf3017c6f",
+        "date": "2026-10-14",
+        "msg": "DOC: Remove 1.22 ``versionadded/changed`` directives in nanfunctions (#33007)"
+      }
+    ],
+    "inspected": {
+      "sha": "954a7da837ef747a8ae2cd9490559c1454166d20",
+      "date": "2026-12-12T13:32:27Z",
+      "message": "DOC: Fix typos in comments in ``_nanfunctions_impl.py`` (#33668)",
+      "total_lines": 2007,
+      "keyword_lines": [
+        {
+          "keyword": "def nanstd",
+          "line": 1886,
+          "preview": "def nanstd(a, axis=None, dtype=None, out=None, ddof=0, keepdims=np._NoValue,"
+        },
+        {
+          "keyword": "def nanmedian",
+          "line": 1137,
+          "preview": "def nanmedian(a, axis=None, out=None, overwrite_input=False, keepdims=np._NoValue):"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "license": "BSD-3-Clause",
+    "pushed_at": "2026-12-25T16:31:45Z",
+    "path": "pandas/core/reshape/merge.py",
+    "recent_commits_count": 5,
+    "recent_commits": [
+      {
+        "sha": "0d8bed8c0b",
+        "date": "2026-10-17",
+        "msg": "BUG: merge_asof with empty left and right_index returns right's index (GH#41171) (#71005)"
+      },
+      {
+        "sha": "cf1c927238",
+        "date": "2026-10-14",
+        "msg": "BUG: merge raising on non-string object keys against numeric keys (#70218)"
+      },
+      {
+        "sha": "a21d45f5f6",
+        "date": "2026-10-13",
+        "msg": "DOC: add a lint for indented rst lists and fix existing ones (GH#21520) (#69660)"
+      },
+      {
+        "sha": "63651d6717",
+        "date": "2026-10-06",
+        "msg": "DEPR: merge/join suffixes that collide across left and right (GH#13659) (#70138)"
+      },
+      {
+        "sha": "c8943e59c3",
+        "date": "2026-09-29",
+        "msg": "TYP: add type parameters to bare generics in core.methods, reshape, tools, window and conftest (GH#3"
+      }
+    ],
+    "inspected": {
+      "sha": "0d8bed8c0bdafd05cdaf1e6af03d83b124d0ad3f",
+      "date": "2026-10-17T18:06:56Z",
+      "message": "BUG: merge_asof with empty left and right_index returns right's index (GH#41171) (#71005)",
+      "total_lines": 3400,
+      "keyword_lines": [
+        {
+          "keyword": "def merge_asof",
+          "line": 650,
+          "preview": "def merge_asof("
+        },
+        {
+          "keyword": "allow_exact_matches",
+          "line": 663,
+          "preview": "allow_exact_matches: bool = True,"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "license": "BSD-3-Clause",
+    "pushed_at": "2026-12-25T16:31:45Z",
+    "path": "pandas/core/window/ewm.py",
+    "recent_commits_count": 5,
+    "recent_commits": [
+      {
+        "sha": "ab1c578d46",
+        "date": "2026-12-16",
+        "msg": "TYP: fix Index.intersection sort, MultiIndex.from_* names, EWM engine annotations (#73017)"
+      },
+      {
+        "sha": "7bea84d268",
+        "date": "2026-11-19",
+        "msg": "BUG: ewm(adjust=False) wrong result with com=1 and NaN (GH#31178) (#72224)"
+      },
+      {
+        "sha": "324c57c25b",
+        "date": "2026-09-28",
+        "msg": "BUG: Fix online ewm ignoring decay for single-column frames (#68278)"
+      },
+      {
+        "sha": "ec06595892",
+        "date": "2026-09-19",
+        "msg": "DEPR: rename Groupby classes to GroupBy (GH#49578) (#68937)"
+      },
+      {
+        "sha": "0351167329",
+        "date": "2026-07-19",
+        "msg": "ERR: clearer messages for various cryptic errors (#66311)"
+      }
+    ],
+    "inspected": {
+      "sha": "ab1c578d462cf2d71bc5ad42bcf9ae7e5ca44b23",
+      "date": "2026-12-16T16:18:21Z",
+      "message": "TYP: fix Index.intersection sort, MultiIndex.from_* names, EWM engine annotations (#73017)",
+      "total_lines": 1210,
+      "keyword_lines": [
+        {
+          "keyword": "class ExponentialMovingWindow",
+          "line": 128,
+          "preview": "class ExponentialMovingWindow(BaseWindow):"
+        },
+        {
+          "keyword": "def mean(",
+          "line": 539,
+          "preview": "def mean("
+        }
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "path": "src/_pytest/python_api.py",
+    "error": "Command '['gh', 'api', 'repos/pytest-dev/pytest/contents/src/_pytest/python_api.py?ref=03da9f0ccb88c27630146cfc296d51be4ad9d389']' returned non-zero exit status 1."
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "license": "MIT",
+    "pushed_at": "2026-12-26T03:02:04Z",
+    "path": "src/_pytest/unittest.py",
+    "recent_commits_count": 5,
+    "recent_commits": [
+      {
+        "sha": "43771998b9",
+        "date": "2026-12-22",
+        "msg": "Count failed subtests separately in the terminal summary (#15559)"
+      },
+      {
+        "sha": "fd356839cb",
+        "date": "2026-10-28",
+        "msg": "Store a timing.Duration in CallInfo"
+      },
+      {
+        "sha": "535a431fda",
+        "date": "2026-08-17",
+        "msg": "[ruff] Enable RET501 (unnecessary explicit 'return None')"
+      },
+      {
+        "sha": "e16499d26e",
+        "date": "2026-08-19",
+        "msg": "[refactor] Drop an unreachable 'setUpClass' / 'tearDownClass' guard in 'UnitTestCase'"
+      },
+      {
+        "sha": "f52ff0c177",
+        "date": "2026-06-06",
+        "msg": "Add `pytest.register_fixture`"
+      }
+    ],
+    "inspected": {
+      "sha": "43771998b98b3016849ba99f7f848e7ab07893f3",
+      "date": "2026-12-22T12:00:33Z",
+      "message": "Count failed subtests separately in the terminal summary (#15559)",
+      "total_lines": 658,
+      "keyword_lines": [
+        {
+          "keyword": "class TestCaseFunction",
+          "line": 230,
+          "preview": "class TestCaseFunction(Function):"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "microsoft/qlib",
+    "license": "MIT",
+    "pushed_at": "2026-12-09T12:44:03Z",
+    "path": "qlib/backtest/exchange.py",
+    "recent_commits_count": 0,
+    "recent_commits": [],
+    "inspected": null
+  },
+  {
+    "repo": "microsoft/qlib",
+    "license": "MIT",
+    "pushed_at": "2026-12-09T12:44:03Z",
+    "path": "qlib/data/pit.py",
+    "recent_commits_count": 1,
+    "recent_commits": [
+      {
+        "sha": "3097dcc995",
+        "date": "2026-03-10",
+        "msg": "fix(security): use RestrictedUnpickler in load_instance (#2153)"
+      }
+    ],
+    "inspected": {
+      "sha": "3097dcc9953b55556cd4ea17686cb67945d70f46",
+      "date": "2026-03-10T12:45:38Z",
+      "message": "fix(security): use RestrictedUnpickler in load_instance (#2153)",
+      "total_lines": 72,
+      "keyword_lines": [
+        {
+          "keyword": "class P(",
+          "line": 24,
+          "preview": "class P(ElemOperator):"
+        }
+      ]
+    }
+  },
+  {
+    "repo": "nautechsystems/nautilus_trader",
+    "path": "nautilus_trader/backtest/engine.pyx",
+    "error": "Command '['gh', 'api', 'repos/nautechsystems/nautilus_trader/contents/nautilus_trader/backtest/engine.pyx?ref=6aa9e9799cce75c4d2e22c925c8d48d6383068fc']' returned non-zero exit status 1."
+  }
+]

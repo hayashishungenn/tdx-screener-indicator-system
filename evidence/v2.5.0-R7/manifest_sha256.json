@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-12-29 09:19:05",
+  "research_version": "v2.5.0-R7",
+  "status": "HOLD / Research Only",
+  "evidence_dir": "evidence/v2.5.0-R7",
+  "file_count": 36,
+  "files": [
+    {
+      "path": "R7-独立审计与门禁报告.md",
+      "bytes": 12316,
+      "sha256": "a22b0b74c9746fda3255b1e26d84dc562d40cdfe75927e24639a0a445fee2b0e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 549,
+      "sha256": "5d03f721f01070fe4b5f15f1b4030f6756430cf64113ae048de7c034fbe8d19c"
+    },
+    {
+      "path": "g0_environment.json",
+      "bytes": 141983,
+      "sha256": "db68f5998b11f0d2e4d40e9c64685df16e679715001fa037959bfacf20cdb868"
+    },
+    {
+      "path": "g0_protected_baseline.json",
+      "bytes": 65805,
+      "sha256": "969f373c53f77904824daac709c28892a8d15f63dbe96e4e28bf33169c52335a"
+    },
+    {
+      "path": "g0_resource_check.json",
+      "bytes": 8223,
+      "sha256": "58b1c8e553773abb77106a87ed1863bbf545a97e4d2bff63811a0b31fd20fc99"
+    },
+    {
+      "path": "g1_patch_diff_report.md",
+      "bytes": 5259,
+      "sha256": "af529f65451bf4d3635f088a07f38d65d4b7440fe0ed197850b792aaf5500392"
+    },
+    {
+      "path": "g1_provenance_patch_audit.json",
+      "bytes": 112012,
+      "sha256": "d44a5a94ff37b97785b30b7f9d29a9d1ad14ee167b7d6cb4231cf73f3442f3ca"
+    },
+    {
+      "path": "g2_baseline_truncation.json",
+      "bytes": 29434,
+      "sha256": "550bd712bd653f616fc08cf674e39a65c8c2c09bb472bebd661f98d193bf9f45"
+    },
+    {
+      "path": "g2_real_replay_pause.json",
+      "bytes": 12040,
+      "sha256": "89eeea600db7ec60d83648a285199101e7a3006245bd59257b7db64e1deb0f83"
+    },
+    {
+      "path": "g2_resource_check_start.json",
+      "bytes": 9790,
+      "sha256": "ebb3c2de9ac49f2631288626a6eb9c40e3010e2c9ac0af474e659ab67ad114d4"
+    },
+    {
+      "path": "g2_synthetic_tests_19.txt",
+      "bytes": 3215,
+      "sha256": "77f9bbd3f450236e17fb8598f0333448bd5c14bc26d19daf2252315200286e29"
+    },
+    {
+      "path": "g3_delisting_bounds.csv",
+      "bytes": 2203,
+      "sha256": "c891402fb6e1abba5870324950df85f92528aca44736f59a71db97f59cd47e09"
+    },
+    {
+      "path": "g3_pit_coverage.json",
+      "bytes": 28693,
+      "sha256": "a5da2e6fb14f3665fcc478ceac6eb538d69c4bde7031a89798c055ec72f430ad"
+    },
+    {
+      "path": "g3_pit_coverage_by_year.csv",
+      "bytes": 2946,
+      "sha256": "1674d4dd6326b363383461add411719d9e120ca8cfd59fc22aab9b735392a521"
+    },
+    {
+      "path": "g3_pit_daily_coverage.csv",
+      "bytes": 134796,
+      "sha256": "ceb2b6b69b64b6a3c0c8f4d844334047cdd1da7689cdfb964eea9464a1edcab9"
+    },
+    {
+      "path": "g4_bootstrap_real_sensitivity.csv",
+      "bytes": 11440,
+      "sha256": "f3ac7664d411eaf3677d898bbfecfad7fc82985aed850f753018ad9768190c28"
+    },
+    {
+      "path": "g4_cost_sensitivity.csv",
+      "bytes": 7463,
+      "sha256": "6f6d20fabfa69d06386b2f7771a3fd7b7aa70e7b8565c4532be5343f20e28d96"
+    },
+    {
+      "path": "g4_dsr_sensitivity.csv",
+      "bytes": 3146,
+      "sha256": "02e5ead76c8705733b99f236b45ac85d1320fdc1f6ffc56d292c0515c2a213f5"
+    },
+    {
+      "path": "g4_limit_defer_sensitivity.csv",
+      "bytes": 1596,
+      "sha256": "7606678d8ef4370fc853f6f0401f8fa7d141eb7bc33486974993b7a5cd89b72d"
+    },
+    {
+      "path": "g4_limit_policy_deltas.csv",
+      "bytes": 734,
+      "sha256": "1c98f4634884dcb216c3a57600ea41bf571f26bde406f227d4d03c76a04863cb"
+    },
+    {
+      "path": "g4_methodology.json",
+      "bytes": 64368,
+      "sha256": "a9a2556f2631e6f3ebdd310d5449bc6e8e8427e73df1868b77c2fd45851c3f41"
+    },
+    {
+      "path": "g4_real_capital_summary.csv",
+      "bytes": 1962,
+      "sha256": "2efaa69b81f1268759ffb95fa084012aa7e73ba5218394000c734848d10d1a09"
+    },
+    {
+      "path": "g5_db_postcheck.json",
+      "bytes": 436,
+      "sha256": "593c564fe4cebe9887e90bf57fd205e24095599126d474fcf923d2583d6717ee"
+    },
+    {
+      "path": "g5_gate_summary.json",
+      "bytes": 6143,
+      "sha256": "6a964c11440a09bbddbf7bef6c3f38c63cdbf5598f9a67a5b0a61e98918736d0"
+    },
+    {
+      "path": "g5_protected_postcheck.json",
+      "bytes": 82362,
+      "sha256": "6550adcffef920865fa6d4361f0c62e33baef566ddb104d25ee0b89907160fe4"
+    },
+    {
+      "path": "g5_workspace_postcheck.json",
+      "bytes": 1330,
+      "sha256": "d85a90f6078b1bfca23da265cfb0b9d0a5a8790c3a9d5a7ae257f5dfd82a2df7"
+    },
+    {
+      "path": "heavy_replay_status.json",
+      "bytes": 12040,
+      "sha256": "89eeea600db7ec60d83648a285199101e7a3006245bd59257b7db64e1deb0f83"
+    },
+    {
+      "path": "scripts/r7_common.py",
+      "bytes": 4565,
+      "sha256": "adb76813f0a7ce5c7302299e7f12bda0a3daf5fdbf6242458c4b1c3233f74353"
+    },
+    {
+      "path": "scripts/r7_g0_environment.py",
+      "bytes": 15615,
+      "sha256": "6d97b377ffa875b7e26ad0c9e8c0ecc308e3b8b5fe1a6869566e53e6989a5276"
+    },
+    {
+      "path": "scripts/r7_g1_provenance.py",
+      "bytes": 29091,
+      "sha256": "dda7307753a51ad83842ee199da4d57f3d84a272efd659d74cca10f712a7aa9c"
+    },
+    {
+      "path": "scripts/r7_g2_baseline_truncation.py",
+      "bytes": 15398,
+      "sha256": "41ca1a9b03c32a876d261224af869095973fb2403a1d5bb4cd78d9b41bb07b0f"
+    },
+    {
+      "path": "scripts/r7_g3_pit_bounds.py",
+      "bytes": 25233,
+      "sha256": "900ab75e27bf788ef226f124e582ba4158e52a893b54d7a6ee2433d04ea48f62"
+    },
+    {
+      "path": "scripts/r7_g4_methodology.py",
+      "bytes": 34441,
+      "sha256": "b0b17ae8f92a0b8a6536550bde1850118d8ef9b6ecef11674ee6f13688dbf0d5"
+    },
+    {
+      "path": "scripts/r7_g5_finalize.py",
+      "bytes": 28704,
+      "sha256": "7ad15a4a347458bf09184501020da1e1b98cb790adaac8c218a3954dec80fc45"
+    },
+    {
+      "path": "scripts/r7_heavy_replay.py",
+      "bytes": 12697,
+      "sha256": "087aa74b7904f884f4a1bad48d972ad21fb5b3ef4650af55cdebbb745602762d"
+    },
+    {
+      "path": "trial_registry_r7.json",
+      "bytes": 3008,
+      "sha256": "149df34eac4f4d48f3c18b41672fe993ffc396b94b1d707779dc06a413773479"
+    }
+  ],
+  "protected_baseline_reference": {
+    "path": "g0_protected_baseline.json",
+    "sha256": "969f373c53f77904824daac709c28892a8d15f63dbe96e4e28bf33169c52335a"
+  },
+  "task_book": {
+    "path": "docs/通达信选股与指标-v2.5.0-R7-开发任务书.md",
+    "sha256": "1fe1282ff24d202791bbee1a8195ff1cf9f9a0dac63d43d8cac7c0184af36f02"
+  }
+}

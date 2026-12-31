@@ -1,0 +1,677 @@
+{
+  "db_audit": {
+    "db_path": "D:\\Projects\\stockdata\\a_share_prices.db",
+    "tables": {
+      "adjust_events": {
+        "rows": 59204,
+        "ncols": 12
+      },
+      "daily_prices": {
+        "rows": 18513485,
+        "ncols": 14
+      },
+      "etl_runs": {
+        "rows": 18,
+        "ncols": 7
+      },
+      "excluded_codes": {
+        "rows": 0,
+        "ncols": 5
+      },
+      "fin_fields": {
+        "rows": 658,
+        "ncols": 3
+      },
+      "financials": {
+        "rows": 294750,
+        "ncols": 661
+      },
+      "index_daily": {
+        "rows": 6812767,
+        "ncols": 9
+      },
+      "index_meta": {
+        "rows": 2141,
+        "ncols": 8
+      },
+      "industry_name": {
+        "rows": 599,
+        "ncols": 4
+      },
+      "jy_library": {
+        "rows": 1024,
+        "ncols": 16
+      },
+      "jy_member": {
+        "rows": 29310,
+        "ncols": 6
+      },
+      "jy_unmatched": {
+        "rows": 6556,
+        "ncols": 5
+      },
+      "manual_overrides": {
+        "rows": 0,
+        "ncols": 3
+      },
+      "market_daily": {
+        "rows": 3027,
+        "ncols": 34
+      },
+      "market_fields": {
+        "rows": 33,
+        "ncols": 2
+      },
+      "meta": {
+        "rows": 31,
+        "ncols": 2
+      },
+      "share_capital": {
+        "rows": 132834,
+        "ncols": 5
+      },
+      "source_files": {
+        "rows": 11554,
+        "ncols": 10
+      },
+      "source_periods": {
+        "rows": 148,
+        "ncols": 5
+      },
+      "sqlite_sequence": {
+        "rows": 1,
+        "ncols": 2
+      },
+      "sqlite_stat1": {
+        "rows": 25,
+        "ncols": 3
+      },
+      "stock_industry": {
+        "rows": 5670,
+        "ncols": 15
+      },
+      "stocks": {
+        "rows": 5925,
+        "ncols": 17
+      },
+      "sw_index_catalog": {
+        "rows": 414,
+        "ncols": 5
+      },
+      "trading_calendar": {
+        "rows": 13156,
+        "ncols": 4
+      }
+    },
+    "meta": {
+      "adjust_algo_version": "affine-qfq-v1",
+      "asof_date": "20261225",
+      "build_finished": "2026-12-25T16:05:34",
+      "build_started": "2026-11-30T14:11:52",
+      "calendar_days": "13128",
+      "data_sources": "hsjday.zip; C:\\new_tdx\\vipdoc; hq_cache/gbbq; tdxgp.zip; tdxfin.zip; ScJyData_zbca.zip",
+      "fin_field_count": "658",
+      "fin_periods": "120",
+      "fin_rows": "294750",
+      "gbbq_entries": "194947",
+      "index_count": "1951",
+      "index_rows": "6740474",
+      "industry_names": "599",
+      "inventory_asof": "20261225",
+      "market_first": "20140618",
+      "market_last": "20261127",
+      "market_rows": "3027",
+      "qfq_rounding": "ROUND_HALF_UP(0.01元); integer fen",
+      "row_count": "18513485",
+      "schema_version": "2.1",
+      "share_capital_symbols": "5585",
+      "stock_count": "5925",
+      "stock_industry_rows": "5670",
+      "sw_catalog_asof": "20261213",
+      "sw_catalog_count": "414",
+      "tdx_board_full_asof": "20261211",
+      "trading_days": "8837",
+      "zip_entries_day": "12267",
+      "zip_entries_fin": "297",
+      "zip_entries_gp": "9346",
+      "zip_entries_mkt": "1"
+    },
+    "calendar": {
+      "count": 8857,
+      "min": 19901219,
+      "max": 20261225,
+      "last_10": [
+        20261214,
+        20261215,
+        20261216,
+        20261217,
+        20261218,
+        20261221,
+        20261222,
+        20261223,
+        20261224,
+        20261225
+      ],
+      "d500_start": 20241205,
+      "d1000_start": 20221114,
+      "has_20181231_is_trading": [
+        1
+      ]
+    },
+    "stocks_by_board_status": [
+      [
+        "BSE",
+        "active",
+        357
+      ],
+      [
+        "BSE",
+        "delisted",
+        2
+      ],
+      [
+        "BSE",
+        "new_no_bars",
+        1
+      ],
+      [
+        "CHINEXT",
+        "active",
+        1410
+      ],
+      [
+        "CHINEXT",
+        "delisted",
+        43
+      ],
+      [
+        "CHINEXT",
+        "new_no_bars",
+        1
+      ],
+      [
+        "SH_MAIN",
+        "active",
+        1700
+      ],
+      [
+        "SH_MAIN",
+        "delisted",
+        146
+      ],
+      [
+        "STAR",
+        "active",
+        617
+      ],
+      [
+        "STAR",
+        "delisted",
+        3
+      ],
+      [
+        "STAR",
+        "new_no_bars",
+        1
+      ],
+      [
+        "STAR",
+        "suspended_suspect",
+        2
+      ],
+      [
+        "SZ_MAIN",
+        "active",
+        1494
+      ],
+      [
+        "SZ_MAIN",
+        "delisted",
+        147
+      ],
+      [
+        "SZ_MAIN",
+        "suspended_suspect",
+        1
+      ]
+    ],
+    "mainboard_st_counts": [
+      [
+        "active",
+        140,
+        3194
+      ],
+      [
+        "delisted",
+        0,
+        293
+      ],
+      [
+        "suspended_suspect",
+        1,
+        1
+      ]
+    ],
+    "daily_prices_quality": {
+      "all": {
+        "rows": 18513485,
+        "min_date": 19901219,
+        "max_date": 20261225,
+        "zero_or_null_vol": 5,
+        "zero_or_null_amt": 385,
+        "nonpos_raw": 0,
+        "bad_ohlc_raw": 0,
+        "nonpos_qfq_rows": 762242,
+        "zero_prev_close_raw": 435778
+      },
+      "since_2016": {
+        "rows": 11458884,
+        "zero_or_null_vol": 1,
+        "nonpos_qfq_rows": 10919,
+        "bad_ohlc_raw": 0,
+        "zero_prev_close_raw": 137181
+      },
+      "last_1000d": {
+        "start_date": 20221114,
+        "rows": 5354938,
+        "zero_or_null_vol": 0,
+        "nonpos_qfq_rows": 0,
+        "zero_prev_close_raw": 105920
+      },
+      "last_500d": {
+        "start_date": 20241205,
+        "rows": 2729214,
+        "zero_or_null_vol": 0,
+        "nonpos_qfq_rows": 0,
+        "zero_prev_close_raw": 105920
+      }
+    },
+    "nonpos_qfq_by_year": [
+      [
+        1991,
+        468
+      ],
+      [
+        1992,
+        1590
+      ],
+      [
+        1993,
+        5490
+      ],
+      [
+        1994,
+        20341
+      ],
+      [
+        1995,
+        23504
+      ],
+      [
+        1996,
+        25819
+      ],
+      [
+        1997,
+        29965
+      ],
+      [
+        1998,
+        33815
+      ],
+      [
+        1999,
+        34785
+      ],
+      [
+        2000,
+        29829
+      ],
+      [
+        2001,
+        33498
+      ],
+      [
+        2002,
+        44183
+      ],
+      [
+        2003,
+        56431
+      ],
+      [
+        2004,
+        73485
+      ],
+      [
+        2005,
+        96269
+      ],
+      [
+        2006,
+        65688
+      ],
+      [
+        2007,
+        22532
+      ],
+      [
+        2008,
+        34233
+      ],
+      [
+        2009,
+        25289
+      ],
+      [
+        2010,
+        14495
+      ],
+      [
+        2011,
+        15230
+      ],
+      [
+        2012,
+        24575
+      ],
+      [
+        2013,
+        19611
+      ],
+      [
+        2014,
+        16033
+      ],
+      [
+        2015,
+        4165
+      ],
+      [
+        2016,
+        4106
+      ],
+      [
+        2017,
+        1370
+      ],
+      [
+        2018,
+        1841
+      ],
+      [
+        2019,
+        1757
+      ],
+      [
+        2020,
+        1589
+      ],
+      [
+        2021,
+        255
+      ],
+      [
+        2022,
+        1
+      ]
+    ],
+    "index_daily_summary": [
+      [
+        "sh000001",
+        8793,
+        19901219,
+        20261225
+      ],
+      [
+        "sh000300",
+        5339,
+        20050104,
+        20261225
+      ],
+      [
+        "sz399001",
+        8748,
+        19910403,
+        20261225
+      ],
+      [
+        "sz399006",
+        4025,
+        20100601,
+        20261225
+      ],
+      [
+        "sh000688",
+        1694,
+        20191231,
+        20261225
+      ]
+    ],
+    "financials_audit": {
+      "total_rows": 294750,
+      "min_max_report": [
+        19911231,
+        20260930
+      ],
+      "f314_null": 0,
+      "f314_le0": 97,
+      "f314_eq_991231": 42,
+      "f314_ge_900000_lt_991231": [
+        65,
+        911231,
+        990921,
+        19911231,
+        19990630
+      ],
+      "f314_gt_avail_date_all": 25021,
+      "avail_date_collisions_since_2016": 44104,
+      "avail_date_collisions_detail_top5": [
+        [
+          430,
+          44104
+        ]
+      ],
+      "dup_sym_report": 0
+    },
+    "share_capital_audit": {
+      "by_source": [
+        [
+          "gbbq",
+          128598,
+          19901219,
+          20261127
+        ],
+        [
+          "gpcw",
+          4236,
+          19931231,
+          20260630
+        ]
+      ],
+      "null_or_nonpos_float": 1609
+    },
+    "adjust_events_audit": {
+      "total": 59204,
+      "min_max_date": [
+        19900301,
+        20261225
+      ],
+      "by_source_cat": [
+        [
+          "gbbq",
+          1,
+          59204
+        ]
+      ],
+      "same_day_dups": 0,
+      "bad_m_factor": 0,
+      "negative_c_amount_rights": 982
+    },
+    "legacy_51w_qfq_vs_mult_distortion": {
+      "checked_trades": 2544,
+      "nonzero_diff_gt_0.01pct": 505,
+      "nonzero_diff_gt_0.05pct": 171,
+      "nonzero_diff_gt_0.10pct": 64,
+      "mean_diff_pct": 0.00266,
+      "max_abs_diff_pct": 0.36269,
+      "p99_abs_diff_pct": 0.14886
+    },
+    "elapsed_sec": 63.07
+  },
+  "counterexamples": {
+    "ce_tdx_variable_ref": {
+      "barslast": [
+        null,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "true_tdx_ref_at_t1_to_t9": [
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ],
+      "tdx_engine_got": [
+        null,
+        null,
+        null,
+        null,
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0
+      ],
+      "bug_confirmed": true
+    },
+    "ce_tdx_const_draw_bypass": {
+      "formula": "DRAW_A:=CONST(C); XG:C>0;",
+      "status": "OK",
+      "bug_confirmed": true
+    },
+    "ce_tdx_suspension_nan": {
+      "ma20_nan_bars_after_1d_susp": 10,
+      "ema20_nan_bars_after_1d_susp": 0,
+      "ref1_on_resume_day_is_nan": true,
+      "bug_confirmed": true
+    },
+    "ce_tdx_std_cancellation": {
+      "true_std": 0.5345224838248488,
+      "tdx_engine_std": 0.0,
+      "abs_error": 0.5345224838248488,
+      "bug_confirmed": true
+    },
+    "ce_tdx_namelike_prefix": {
+      "names": [
+        "ST测试",
+        "测试ST"
+      ],
+      "tdx_engine_namelike_ST": [
+        1.0,
+        1.0
+      ],
+      "true_tdx_prefix_match": [
+        1.0,
+        0.0
+      ],
+      "bug_confirmed": true
+    },
+    "tdx_engine_on_10_core_formulas": {
+      "01_个股与ETF指标/01_个股穿越牛熊主图.txt": {
+        "status": "EXCEPTION:ValueError:Unknown variable: CAPITAL",
+        "sig": null
+      },
+      "01_个股与ETF指标/02_个股深坑超跌副图.txt": {
+        "status": "2026年信号过少(n=1<30)",
+        "sig": null
+      },
+      "01_个股与ETF指标/03_个股量价共振副图.txt": {
+        "status": "OK",
+        "sig": "V_BASE"
+      },
+      "01_个股与ETF指标/04_个股观察池评分_BYPF.txt": {
+        "status": "不支持函数:FINANCE",
+        "sig": null
+      },
+      "02_指数指标/01_指数波浪缠论主图.txt": {
+        "status": "OK",
+        "sig": "IS_H40"
+      },
+      "02_指数指标/02_指数自适应深坑副图.txt": {
+        "status": "OK",
+        "sig": "IS_H40"
+      },
+      "03_选股策略/01_深坑重拳.txt": {
+        "status": "EXCEPTION:ValueError:Unknown variable: CAPITAL",
+        "sig": null
+      },
+      "03_选股策略/02_深坑波段底.txt": {
+        "status": "EXCEPTION:ValueError:Unknown variable: CAPITAL",
+        "sig": null
+      },
+      "03_选股策略/03_观察池选股.txt": {
+        "status": "不支持函数:INSORT",
+        "sig": null
+      },
+      "03_选股策略/04_急跌反包与极端深坑.txt": {
+        "status": "EXCEPTION:ValueError:Unknown variable: CAPITAL",
+        "sig": null
+      }
+    },
+    "ce_strategy_limit_runs_i0_skip": {
+      "expected_2_consec_limit_up_at_sub0_sub1": [
+        [
+          2,
+          10.0
+        ],
+        [
+          3,
+          10.0
+        ]
+      ],
+      "strategy_limit_runs_got": [],
+      "bug_confirmed": true
+    },
+    "ce_strategy_is_B_none_trend": {
+      "error": "AttributeError: 'NoneType' object has no attribute 'startswith'",
+      "bug_confirmed": true
+    },
+    "ce_nav_series_partial_pending": {
+      "nav_by_day": {
+        "20261218": 1.0,
+        "20261221": 1.025,
+        "20261222": 1.04,
+        "20261223": 1.0,
+        "20261224": 1.0
+      },
+      "true_mtm_20261224": 0.955,
+      "bug_confirmed": true
+    },
+    "ce_risk_filter_avail_date_collision": {
+      "picked_report_date": 20250331,
+      "valid": false,
+      "bug_confirmed": true
+    },
+    "ce_weekly_pool_raw_vs_qfq_code_check": {
+      "lines": "weekly_pool.py:232,236,255,294,297,300",
+      "example_pre_split_c_raw_20_qfq_10": {
+        "true_dist_ma20_pct": 0.0,
+        "weekly_pool_dist_ma20_pct": 100.0
+      }
+    }
+  }
+}

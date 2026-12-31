@@ -1,0 +1,227 @@
+{
+  "generated_at": "2026-12-28 23:01:45",
+  "status": "Research Only / HOLD",
+  "note": "生产公式文本只读冻结；四策略核验信号复现、绘图/警告语义区分、数据依赖与PIT局限。TDX公式引擎与Python价格核心仅做纯价量等价校验；不含任何收益承诺或实盘验证。R6 新增含除权除息事件的合成面板核验项与原始价/前复权CLOSE>=3口径差异记录。",
+  "price_floor_basis_difference": {
+    "raw_floor_rule": "CLOSE>=3 applied to unadjusted raw close (Python research path)",
+    "qfq_floor_rule": "CLOSE>=3 applied to forward-adjusted close (TDX qfq client path)",
+    "raw_close_ge3_bars": 2,
+    "adjusted_close_ge3_bars": 5,
+    "differing_bars": 3,
+    "differing_dates": [
+      20200103,
+      20200104,
+      20200105
+    ],
+    "note": "除权除息后原始价与复权价在 3 元价格门槛上可能给出不同样本；Python 研究路径固定使用原始 close_raw>=300，公式客户端前复权口径差异须单独披露。"
+  },
+  "strategies": [
+    {
+      "key": "XG1",
+      "name": "深坑重拳",
+      "file": "03_选股策略/01_深坑重拳.txt",
+      "sha256": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "frozen_hash_expected": "1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a",
+      "frozen_hash_match": true,
+      "python_impl": "research.backtest.signals.strategy_arrays: price_xg1",
+      "target": "T日收盘候选集合（T+1开盘评估，禁止T日盘中/收盘成交）",
+      "signal_vs_drawing": "XG1为选股触发信号；图形/颜色/文字标注仅为展示，不构成额外买入或卖出指令；生产公式中的ST_OK被R5污染清理移除出历史筛选路径",
+      "required_tokens": {
+        "S_B3": true,
+        "NO_CRS": true,
+        "CLOSE<MA(CLOSE,60)": true,
+        "CAP_YI>=15": true,
+        "CAP_YI<=500": true,
+        "AMOUNT>=30000000": true,
+        "FINVALUE(242)<=150000": true,
+        "XG1:": true
+      },
+      "required_tokens_all_present": true,
+      "tdx_core_requires_fundamentals": false,
+      "pit_limits": [
+        "历史逐日ST状态unknown（不读取当前ST名称过滤）",
+        "历史涨跌停规则按日期/状态上下界分层",
+        "自由流通股本FINANCE(46)历史缺失，旧口径缺失放行",
+        "退市股股本/户数覆盖极低，仅纯价量层可回放"
+      ],
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "tdx_client_compile_note": "严禁宣称公式已在通达信客户端编译或实盘验证",
+      "tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG1_CORE",
+        "tdx_count": 1,
+        "python_count": 1,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null
+      },
+      "event_panel_tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG1_CORE",
+        "tdx_count": 1,
+        "python_count": 1,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null,
+        "has_exrights_event": true,
+        "event_bar": 256,
+        "event_factor": 2.0,
+        "raw_close_ge3_bars": 296,
+        "adjusted_close_ge3_bars": 296,
+        "price_floor_basis_difference_bars": 0
+      },
+      "event_panel_note": "含2:1除权事件的合成面板：TDX核心公式以前复权OHLC计算并与Python因果乘法复权结果逐bar比对；原始价CLOSE>=3与前复权价CLOSE>=3的口径差异单独记录"
+    },
+    {
+      "key": "XG2",
+      "name": "深坑波段底",
+      "file": "03_选股策略/02_深坑波段底.txt",
+      "sha256": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "frozen_hash_expected": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
+      "frozen_hash_match": true,
+      "python_impl": "research.backtest.signals.strategy_arrays: price_xg2",
+      "target": "T日收盘候选集合（T+1开盘评估；右侧确认仅在实际确认日T触发，不提前回填）",
+      "signal_vs_drawing": "XG2为选股触发信号；主图观察文字/画线不参与撮合；S_BIAS/S_BB经FILTER(S_BIAS OR S_BB,5)冷却后触发",
+      "required_tokens": {
+        "S_BIAS": true,
+        "S_BB": true,
+        "FILTER(S_BIAS OR S_BB,5)": true,
+        "RSI14<32": true,
+        "BAVG<=-18": true,
+        "EXIST(S_B3 OR S_B1 OR S_WQ,3)": true,
+        "XG2:": true
+      },
+      "required_tokens_all_present": true,
+      "tdx_core_requires_fundamentals": false,
+      "pit_limits": [
+        "历史逐日ST状态unknown（不读取当前ST名称过滤）",
+        "历史涨跌停规则按日期/状态上下界分层",
+        "FILTER冷却期的历史触发点以实际确认日T为准，T+1开盘评估",
+        "流通股本/户数缺失层单列，不静默丢弃"
+      ],
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "tdx_client_compile_note": "严禁宣称公式已在通达信客户端编译或实盘验证",
+      "tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG2_CORE",
+        "tdx_count": 2,
+        "python_count": 2,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null
+      },
+      "event_panel_tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG2_CORE",
+        "tdx_count": 2,
+        "python_count": 2,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null,
+        "has_exrights_event": true,
+        "event_bar": 256,
+        "event_factor": 2.0,
+        "raw_close_ge3_bars": 296,
+        "adjusted_close_ge3_bars": 296,
+        "price_floor_basis_difference_bars": 0
+      },
+      "event_panel_note": "含2:1除权事件的合成面板：TDX核心公式以前复权OHLC计算并与Python因果乘法复权结果逐bar比对；原始价CLOSE>=3与前复权价CLOSE>=3的口径差异单独记录"
+    },
+    {
+      "key": "XG3",
+      "name": "观察池/主板复选",
+      "file": "03_选股策略/03_观察池选股.txt",
+      "sha256": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "frozen_hash_expected": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
+      "frozen_hash_match": true,
+      "python_impl": "research.backtest.runner.load_xg3_sample (fixed real list 20261218, 50 names)",
+      "target": "T日复选名单（历史仅20261218一期；仅描述性事实，insufficient_sample）",
+      "signal_vs_drawing": "XG3为周末观察池复选信号；BYPF评分/排序为池内展示与排序口径，不把观察池评分等同于实盘买入指令",
+      "required_tokens": {
+        "POSN:=INSORT": true,
+        "BYPF.CAND>0": true,
+        "POSN>=1 AND POSN<=50": true
+      },
+      "required_tokens_all_present": true,
+      "tdx_core_requires_fundamentals": true,
+      "pit_limits": [
+        "仅1期真实固定名单(20261218)，insufficient_sample，禁止多期代理重放或统计外推",
+        "周池分板与精确序号以Python周池为准",
+        "历史股东户数/历史两融/自由流通覆盖缺口显著，未插值填充"
+      ],
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "tdx_client_compile_note": "严禁宣称公式已在通达信客户端编译或实盘验证",
+      "tdx_python_price_core_parity": {
+        "ok": null,
+        "skipped": true,
+        "reason": "XG3 uses external BYPF ranking/INSORT and only one real fixed list; no proxy replay"
+      },
+      "event_panel_tdx_python_price_core_parity": {
+        "ok": null,
+        "skipped": true,
+        "reason": "XG3 has no price-core formula parity target"
+      }
+    },
+    {
+      "key": "XG4",
+      "name": "急跌反包及极端深坑",
+      "file": "03_选股策略/04_急跌反包与极端深坑.txt",
+      "sha256": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "frozen_hash_expected": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
+      "frozen_hash_match": true,
+      "python_impl": "research.backtest.signals.strategy_arrays: xg4_core (full) / price_xg4 (price-only)",
+      "target": "两套独立T日候选集合：完整版(含TOP_OK)与纯价量对照(零基本面字段依赖)，均T+1开盘评估",
+      "signal_vs_drawing": "XG4为选股触发信号；S_HALVE/S_DROP2/S_GAPUP为并列子触发，不把并列子触发当作多倍仓位；完整版TOP_OK保留，纯价量对照剥离TOP_OK",
+      "required_tokens": {
+        "S_HALVE": true,
+        "S_DROP2": true,
+        "S_GAPUP": true,
+        "REV_OK": true,
+        "TOP_OK": true,
+        "BAVG<=-15": true,
+        "XG4:": true
+      },
+      "required_tokens_all_present": true,
+      "tdx_core_requires_fundamentals": false,
+      "pit_limits": [
+        "历史逐日ST状态unknown（不读取当前ST名称过滤）",
+        "TOP_OK依赖f239/f264，退市股覆盖0%导致在市/退市不对称；纯价量对照已剥离TOP_OK",
+        "历史涨跌停规则按日期/状态上下界分层",
+        "股本/户数缺失层单列"
+      ],
+      "tdx_client_compile": "通达信客户端编译：未验收",
+      "tdx_client_compile_note": "严禁宣称公式已在通达信客户端编译或实盘验证",
+      "tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG4_PRICE_CORE",
+        "tdx_count": 1,
+        "python_count": 1,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null
+      },
+      "event_panel_tdx_python_price_core_parity": {
+        "ok": true,
+        "status": "OK",
+        "target": "XG4_PRICE_CORE",
+        "tdx_count": 1,
+        "python_count": 1,
+        "full_equal": true,
+        "mismatch_count": 0,
+        "first_mismatch_bar": null,
+        "has_exrights_event": true,
+        "event_bar": 256,
+        "event_factor": 2.0,
+        "raw_close_ge3_bars": 296,
+        "adjusted_close_ge3_bars": 296,
+        "price_floor_basis_difference_bars": 0
+      },
+      "event_panel_note": "含2:1除权事件的合成面板：TDX核心公式以前复权OHLC计算并与Python因果乘法复权结果逐bar比对；原始价CLOSE>=3与前复权价CLOSE>=3的口径差异单独记录"
+    }
+  ]
+}

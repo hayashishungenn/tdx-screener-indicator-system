@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-29 09:17:57",
+  "executed": false,
+  "status": "PAUSED_RESOURCE_GATE",
+  "resource": {
+    "captured_at": "2026-12-29 09:17:57",
+    "threshold_gib": 10.0,
+    "source": "psutil",
+    "available_gib": 2.243,
+    "total_gib": 31.184,
+    "used_percent": 92.8,
+    "other_python_processes": [
+      {
+        "pid": 3532,
+        "name": "python.exe",
+        "rss_mb": 124.59,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 7648,
+        "name": "python.exe",
+        "rss_mb": 64.86,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 8000,
+        "name": "python.exe",
+        "rss_mb": 1.72,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 9624,
+        "name": "python.exe",
+        "rss_mb": 1.61,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 11196,
+        "name": "python.exe",
+        "rss_mb": 0.75,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 14824,
+        "name": "python.exe",
+        "rss_mb": 5.48,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 15124,
+        "name": "python.exe",
+        "rss_mb": 58.43,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 17724,
+        "name": "python.exe",
+        "rss_mb": 4.81,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp4ZvzZE\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 22052,
+        "name": "python.exe",
+        "rss_mb": 6.0,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 22364,
+        "name": "python.exe",
+        "rss_mb": 5.5,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 26668,
+        "name": "python.exe",
+        "rss_mb": 5.99,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 26676,
+        "name": "python.exe",
+        "rss_mb": 59.15,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 27484,
+        "name": "python.exe",
+        "rss_mb": 58.36,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28120,
+        "name": "python.exe",
+        "rss_mb": 5.48,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28644,
+        "name": "python.exe",
+        "rss_mb": 5.49,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 28732,
+        "name": "python.exe",
+        "rss_mb": 124.05,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp4ZvzZE\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 28992,
+        "name": "python.exe",
+        "rss_mb": 5.47,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 30108,
+        "name": "python.exe",
+        "rss_mb": 5.5,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 30656,
+        "name": "python.exe",
+        "rss_mb": 5.49,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 31328,
+        "name": "python.exe",
+        "rss_mb": 58.08,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 33536,
+        "name": "python.exe",
+        "rss_mb": 58.56,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 33784,
+        "name": "python.exe",
+        "rss_mb": 58.41,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 36484,
+        "name": "python.exe",
+        "rss_mb": 5.5,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 36952,
+        "name": "python.exe",
+        "rss_mb": 5.39,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 37716,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\.venv\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 38636,
+        "name": "python.exe",
+        "rss_mb": 5.49,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 43912,
+        "name": "python.exe",
+        "rss_mb": 0.71,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44016,
+        "name": "python.exe",
+        "rss_mb": 58.21,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44792,
+        "name": "python.exe",
+        "rss_mb": 6.08,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 44824,
+        "name": "python.exe",
+        "rss_mb": 65.14,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\Hayas\\.zcode\\tools\\cad-mcp\\src\\server.py"
+      },
+      {
+        "pid": 45000,
+        "name": "python.exe",
+        "rss_mb": 5.39,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 47716,
+        "name": "python.exe",
+        "rss_mb": 58.34,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 48096,
+        "name": "python.exe",
+        "rss_mb": 58.31,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 51696,
+        "name": "python.exe",
+        "rss_mb": 49.98,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 51700,
+        "name": "python.exe",
+        "rss_mb": 0.69,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 52020,
+        "name": "python.exe",
+        "rss_mb": 58.15,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 52888,
+        "name": "python.exe",
+        "rss_mb": 58.0,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 52948,
+        "name": "python.exe",
+        "rss_mb": 58.55,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 54104,
+        "name": "python.exe",
+        "rss_mb": 0.77,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 58184,
+        "name": "python.exe",
+        "rss_mb": 5.4,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Local\\BlenderMCP\\2.6.7\\.venv\\Scripts\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 58356,
+        "name": "python.exe",
+        "rss_mb": 58.22,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 62980,
+        "name": "python.exe",
+        "rss_mb": 4.88,
+        "cmdline": "C:\\Users\\Hayas\\.cache\\uv\\builds-v0\\.tmp94uAbB\\Scripts\\python.exe C:\\Users\\Hayas\\.zcode\\cli\\plugins\\cache\\zcode-plugins-official\\kicad\\0.6.1\\dist\\py\\kicad_server.py"
+      },
+      {
+        "pid": 63336,
+        "name": "python.exe",
+        "rss_mb": 1.83,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      },
+      {
+        "pid": 66368,
+        "name": "python.exe",
+        "rss_mb": 1.64,
+        "cmdline": "C:\\Users\\Hayas\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe -c from blender_mcp.server import main; main()"
+      }
+    ],
+    "other_heavy_backtests": [],
+    "heavy_gate_pass": false,
+    "heavy_gate_reason": "available memory 2.243 GiB < 10.0 GiB threshold"
+  },
+  "action": "暂停重任务并保留阶段证据；内存需>=10GiB且无其他重回测",
+  "note": "未执行真实多截断日回放与完整真实基线重放"
+}

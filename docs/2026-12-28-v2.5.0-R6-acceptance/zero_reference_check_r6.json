@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-28 23:19:29",
+  "scanned_file_count": 83,
+  "tokens": [
+    "candidate-2026-12-27-",
+    "acceptance_r4",
+    "CANDIDATE_ROOT",
+    "formulas_readonly"
+  ],
+  "hits": [],
+  "hit_count": 0,
+  "source_config_test_zero_references": true,
+  "preserved_historical_docs_mentions": {
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/tdx-screener-indicator-system-v2.5.0-R5-独立深度分析与GitHub参考调研报告.md": [
+      "candidate-2026-12-27-",
+      "acceptance_r4",
+      "CANDIDATE_ROOT",
+      "formulas_readonly"
+    ],
+    "docs/2026-12-28-v2.5.0-R5-review-and-R6-plan/tdx-screener-indicator-system-v2.5.0-R6-开发任务书.md": [
+      "candidate-2026-12-27-",
+      "acceptance_r4",
+      "CANDIDATE_ROOT",
+      "formulas_readonly"
+    ]
+  },
+  "note": "源码/配置/测试引用数为 0；既有 2026-12-27/28 历史报告与任务书按红线保留原文，其中历史路径提及不计入本轮源码引用。"
+}

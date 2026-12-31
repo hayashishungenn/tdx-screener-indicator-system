@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-29 11:56:15",
+  "status": "PAUSED_RESOURCE_GATE",
+  "resource": {
+    "captured_at": "2026-12-29 11:56:13",
+    "available_gib": 7.748,
+    "total_gib": 31.184,
+    "used_percent": 75.2,
+    "other_heavy_backtests": [],
+    "source": "psutil",
+    "heavy_gate_pass_10gib": false
+  },
+  "planned_fold_counts": {
+    "wf500": 17,
+    "wf1000": 12
+  },
+  "action": "暂停重任务并保留阶段证据"
+}
