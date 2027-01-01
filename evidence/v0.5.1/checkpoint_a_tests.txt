@@ -1,0 +1,406 @@
+
+=== scripts/test_tdx_engine ===
+test_const_rejected_in_logic_but_allowed_in_drawing (test_tdx_engine.FormulaRejectionTests.test_const_rejected_in_logic_but_allowed_in_drawing) ... ok
+test_continuous_values_beyond_first_50000_are_not_boolean_candidates (test_tdx_engine.FormulaRejectionTests.test_continuous_values_beyond_first_50000_are_not_boolean_candidates) ... ok
+test_future_snapshot_refs_are_intercepted_with_pit_opt_in (test_tdx_engine.FormulaRejectionTests.test_future_snapshot_refs_are_intercepted_with_pit_opt_in) ... ok
+test_tfilter_and_sumbars_are_explicitly_unsupported (test_tdx_engine.FormulaRejectionTests.test_tfilter_and_sumbars_are_explicitly_unsupported) ... ok
+test_hhv_llv_zero_and_extreme_values (test_tdx_engine.FunctionSemanticsTests.test_hhv_llv_zero_and_extreme_values) ... ok
+test_namelike_prefix_and_nameinclude_substring (test_tdx_engine.FunctionSemanticsTests.test_namelike_prefix_and_nameinclude_substring) ... ok
+test_round2_accepts_array_digits (test_tdx_engine.FunctionSemanticsTests.test_round2_accepts_array_digits) ... ok
+test_static_window_functions_reject_variable_window (test_tdx_engine.FunctionSemanticsTests.test_static_window_functions_reject_variable_window) ... ok
+test_std_centered_variance_large_offset (test_tdx_engine.FunctionSemanticsTests.test_std_centered_variance_large_offset) ... ok
+test_std_is_sample_and_stdp_is_population (test_tdx_engine.FunctionSemanticsTests.test_std_is_sample_and_stdp_is_population) ... ok
+test_suspension_nan_is_treated_as_missing_bar (test_tdx_engine.FunctionSemanticsTests.test_suspension_nan_is_treated_as_missing_bar) ... ok
+test_tiny_nonzero_division_is_not_nan (test_tdx_engine.FunctionSemanticsTests.test_tiny_nonzero_division_is_not_nan) ... ok
+test_variable_ref_and_count_are_causal_per_bar (test_tdx_engine.FunctionSemanticsTests.test_variable_ref_and_count_are_causal_per_bar) ... ok
+test_wma_weights_and_parameter_clamping (test_tdx_engine.FunctionSemanticsTests.test_wma_weights_and_parameter_clamping) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.040s
+
+OK
+
+
+=== scripts/test_backtest_external_entries ===
+test_archived_signals_do_not_change_when_future_bars_are_added (test_backtest_external_entries.ExternalEntryTests.test_archived_signals_do_not_change_when_future_bars_are_added) ... ok
+test_branch_uses_the_rank_fields_from_its_parent_signal (test_backtest_external_entries.ExternalEntryTests.test_branch_uses_the_rank_fields_from_its_parent_signal) ... ok
+test_top_applies_to_external_entries_even_if_exit_is_already_due (test_backtest_external_entries.ExternalEntryTests.test_top_applies_to_external_entries_even_if_exit_is_already_due) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.029s
+
+OK
+
+
+=== scripts/test_backtest_v22 ===
+test_exchange_holiday_does_not_interrupt_next_session (test_backtest_v22.PointInTimeTests.test_exchange_holiday_does_not_interrupt_next_session) ... ok
+test_profit_growth_uses_disclosed_periods_and_keeps_negative_values (test_backtest_v22.PointInTimeTests.test_profit_growth_uses_disclosed_periods_and_keeps_negative_values) ... ok
+test_slot_reuse_and_fees_at_next_open (test_backtest_v22.PortfolioTests.test_slot_reuse_and_fees_at_next_open) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+OK
+
+
+=== scripts/test_backtest_v23 ===
+test_hard_top_blocks_rebuy_at_the_exit_open (test_backtest_v23.V23Tests.test_hard_top_blocks_rebuy_at_the_exit_open) ... ok
+test_hard_top_ignores_earlier_signal_and_waits_for_sellable_open (test_backtest_v23.V23Tests.test_hard_top_ignores_earlier_signal_and_waits_for_sellable_open) ... ok
+test_net_profit_uses_only_the_latest_available_period (test_backtest_v23.V23Tests.test_net_profit_uses_only_the_latest_available_period) ... ok
+test_portfolio_rank_uses_signal_day_amount_or_distance (test_backtest_v23.V23Tests.test_portfolio_rank_uses_signal_day_amount_or_distance) ... ok
+test_raw_daily_price_labels_require_new_extreme_and_exclude_zero (test_backtest_v23.V23Tests.test_raw_daily_price_labels_require_new_extreme_and_exclude_zero) ... ok
+test_variable_count_allows_first_breach_after_each_new_anchor (test_backtest_v23.V23Tests.test_variable_count_allows_first_breach_after_each_new_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
+
+
+=== scripts/test_backtest_watch_pool ===
+test_buy_uses_next_open_and_hard_top_waits_for_sellable_open (test_backtest_watch_pool.WatchPoolTests.test_buy_uses_next_open_and_hard_top_waits_for_sellable_open) ... ok
+test_paper_lot_budget_and_historical_stamp_duty (test_backtest_watch_pool.WatchPoolTests.test_paper_lot_budget_and_historical_stamp_duty) ... ok
+test_paper_portfolio_can_stay_flat_and_caps_positions (test_backtest_watch_pool.WatchPoolTests.test_paper_portfolio_can_stay_flat_and_caps_positions) ... ok
+test_pool_membership_does_not_use_same_day_or_future_selection (test_backtest_watch_pool.WatchPoolTests.test_pool_membership_does_not_use_same_day_or_future_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
+
+
+=== scripts/test_backtest_q4_limit_streaks ===
+test_quarter_first_zero_does_not_wrap_to_last_bar (test_backtest_q4_limit_streaks.QuarterStreakTests.test_quarter_first_zero_does_not_wrap_to_last_bar) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+
+=== scripts/test_r1_tdx_engine ===
+test_classic_future_functions_are_explicitly_classified (test_r1_tdx_engine.R1TdxFixTests.test_classic_future_functions_are_explicitly_classified) ... ok
+test_dma_suspension_outputs_nan_and_resumes (test_r1_tdx_engine.R1TdxFixTests.test_dma_suspension_outputs_nan_and_resumes) ... ok
+test_high_position_intermediate_is_not_default_buy_candidate (test_r1_tdx_engine.R1TdxFixTests.test_high_position_intermediate_is_not_default_buy_candidate) ... ok
+test_target_signal_can_explicitly_select_sell_named_series (test_r1_tdx_engine.R1TdxFixTests.test_target_signal_can_explicitly_select_sell_named_series) ... ok
+test_valuewhen_suspension_preserves_anchor (test_r1_tdx_engine.R1TdxFixTests.test_valuewhen_suspension_preserves_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+
+
+=== research/weekly/test_factors ===
+test_announcement_date_controls_financial_visibility (test_factors.FactorsTests.test_announcement_date_controls_financial_visibility) ... ok
+test_ex_rights_gap_technical_features_equal_to_no_gap (test_factors.FactorsTests.test_ex_rights_gap_technical_features_equal_to_no_gap) ... ok
+test_same_day_events_follow_seq_not_insertion_order (test_factors.FactorsTests.test_same_day_events_follow_seq_not_insertion_order) ... ok
+test_st_limit_blocks_five_percent_open_entry (test_factors.FactorsTests.test_st_limit_blocks_five_percent_open_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.182s
+
+OK
+
+
+=== research/weekly/test_risk ===
+test_avail_date_collision_prefers_disclosed_annual_report (test_risk.RiskFilterTest.test_avail_date_collision_prefers_disclosed_annual_report) ... ok
+test_f314_century_and_sentinels (test_risk.RiskFilterTest.test_f314_century_and_sentinels) ... ok
+test_flag (test_risk.RiskFilterTest.test_flag) ... ok
+test_main_with_synthetic_inputs (test_risk.RiskFilterTest.test_main_with_synthetic_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.089s
+
+OK
+
+
+=== research/weekly/test_r1_factors_pit ===
+test_delayed_annual_does_not_override_newer_quarter (test_r1_factors_pit.R1FactorsPitTests.test_delayed_annual_does_not_override_newer_quarter) ... ok
+test_import_has_no_database_or_csv_side_effect (test_r1_factors_pit.R1FactorsPitTests.test_import_has_no_database_or_csv_side_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.382s
+
+OK
+
+
+=== research/weekly/screen/test_weekly_pool ===
+margin snapshot 20261225 50
+universe main 50
+window 20251103 20261225 300
+cap symbols 50
+margin snapshot 20261225 50
+universe main 50
+window 20251103 20261225 300
+cap symbols 50
+margin snapshot 20261225 50
+universe main 50
+window 20251103 20261225 300
+cap symbols 50
+test_announcement_date_and_legacy_visibility (test_weekly_pool.WeeklyPoolTests.test_announcement_date_and_legacy_visibility) ... ok
+test_continuous_applies_ex_rights_factor (test_weekly_pool.WeeklyPoolTests.test_continuous_applies_ex_rights_factor) ... ok
+test_continuous_same_day_events_follow_given_order (test_weekly_pool.WeeklyPoolTests.test_continuous_same_day_events_follow_given_order) ... ok
+test_ex_rights_rounding_and_1999_announcement (test_weekly_pool.WeeklyPoolTests.test_ex_rights_rounding_and_1999_announcement) ... ok
+test_incomplete_week_rejected_including_latest_wednesday (test_weekly_pool.WeeklyPoolTests.test_incomplete_week_rejected_including_latest_wednesday) ... ok
+test_known_market_closure_is_excluded_with_warning (test_weekly_pool.WeeklyPoolTests.test_known_market_closure_is_excluded_with_warning) ... ok
+test_labels_preserve_fixed_fifty_and_ignore_future_rows (test_weekly_pool.WeeklyPoolTests.test_labels_preserve_fixed_fifty_and_ignore_future_rows) ... ok
+test_margin_snapshot_uses_latest_date_not_after_asof (test_weekly_pool.WeeklyPoolTests.test_margin_snapshot_uses_latest_date_not_after_asof) ... ok
+test_too_few_is_not_padded (test_weekly_pool.WeeklyPoolTests.test_too_few_is_not_padded) ... ok
+test_verified_short_week_and_conflict (test_weekly_pool.WeeklyPoolTests.test_verified_short_week_and_conflict) ... ok
+test_visible_financials_filters_future_known_before_tail (test_weekly_pool.WeeklyPoolTests.test_visible_financials_filters_future_known_before_tail) ... ok
+test_weekly_asof_before_split_uses_causal_adjustment (test_weekly_pool.WeeklyPoolTests.test_weekly_asof_before_split_uses_causal_adjustment) ... ok
+test_weekly_ex_rights_day_five_percent_volume_is_not_stale (test_weekly_pool.WeeklyPoolTests.test_weekly_ex_rights_day_five_percent_volume_is_not_stale) ... ok
+test_weekly_rank_priority_and_fixed_limit (test_weekly_pool.WeeklyPoolTests.test_weekly_rank_priority_and_fixed_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.170s
+
+OK
+
+
+=== research/weekly/screen/test_r1_fixes ===
+margin snapshot 20261225 50
+universe main 50
+window 20251103 20261225 300
+cap symbols 50
+test_load_prices_works_on_raw_only_schema (test_r1_fixes.R1WeeklyFixTests.test_load_prices_works_on_raw_only_schema) ... ok
+test_oversold_green_uses_raw_same_unit_after_split (test_r1_fixes.R1WeeklyFixTests.test_oversold_green_uses_raw_same_unit_after_split) ... ok
+test_share_capital_pit_ignores_zero_and_unreported_gpcw (test_r1_fixes.R1WeeklyFixTests.test_share_capital_pit_ignores_zero_and_unreported_gpcw) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.361s
+
+OK
+
+
+=== research/weekly/screen/mainboard/test_strategy ===
+test_candidates_uses_causal_adjustment_and_prefix_invariance (test_strategy.CausalAdjustmentIntegrationTests.test_candidates_uses_causal_adjustment_and_prefix_invariance) ... ok
+test_simulate_uses_raw_plus_events_and_is_future_dividend_invariant (test_strategy.CausalAdjustmentIntegrationTests.test_simulate_uses_raw_plus_events_and_is_future_dividend_invariant) ... ok
+test_buy_slippage_clamped_at_limit_up_after_applying_slippage (test_strategy.SimulationBoundaryTests.test_buy_slippage_clamped_at_limit_up_after_applying_slippage) ... ok
+test_cost_and_slippage (test_strategy.SimulationBoundaryTests.test_cost_and_slippage) ... ok
+test_entry_open_limit_up_exact_and_legacy (test_strategy.SimulationBoundaryTests.test_entry_open_limit_up_exact_and_legacy) ... ok
+test_ex_rights_end_to_end_simulate (test_strategy.SimulationBoundaryTests.test_ex_rights_end_to_end_simulate) ... ok
+test_ex_rights_reference_and_limits (test_strategy.SimulationBoundaryTests.test_ex_rights_reference_and_limits) ... ok
+test_limit_down_rounding (test_strategy.SimulationBoundaryTests.test_limit_down_rounding) ... ok
+test_limit_price_rounding_half_up (test_strategy.SimulationBoundaryTests.test_limit_price_rounding_half_up) ... ok
+test_missing_reference_price (test_strategy.SimulationBoundaryTests.test_missing_reference_price) ... ok
+test_nonpositive_entry_is_rejected (test_strategy.SimulationBoundaryTests.test_nonpositive_entry_is_rejected) ... ok
+test_simulate_capital_reuse_and_pending (test_strategy.SimulationBoundaryTests.test_simulate_capital_reuse_and_pending) ... ok
+test_simulate_limit_down_deferral_blocks_next_batch (test_strategy.SimulationBoundaryTests.test_simulate_limit_down_deferral_blocks_next_batch) ... ok
+test_simulate_missing_signal_row_and_events_table (test_strategy.SimulationBoundaryTests.test_simulate_missing_signal_row_and_events_table) ... ok
+test_slippage_does_not_raise_take_profit_trigger (test_strategy.SimulationBoundaryTests.test_slippage_does_not_raise_take_profit_trigger) ... ok
+test_st_five_percent_limit_option (test_strategy.SimulationBoundaryTests.test_st_five_percent_limit_option) ... ok
+test_suspension_entry_and_exit (test_strategy.SimulationBoundaryTests.test_suspension_entry_and_exit) ... ok
+test_t_plus_one_and_exact_take_profit (test_strategy.SimulationBoundaryTests.test_t_plus_one_and_exact_take_profit) ... ok
+test_branches (test_strategy.StrategyTest.test_branches) ... ok
+test_cutoff (test_strategy.StrategyTest.test_cutoff) ... ok
+test_exit (test_strategy.StrategyTest.test_exit) ... ok
+test_is_B_none_trend (test_strategy.StrategyTest.test_is_B_none_trend) ... ok
+test_latest_holder_parses_1999_f314_and_unknown_sentinels (test_strategy.StrategyTest.test_latest_holder_parses_1999_f314_and_unknown_sentinels) ... ok
+test_latest_holder_respects_announcement_date (test_strategy.StrategyTest.test_latest_holder_respects_announcement_date) ... ok
+test_limit_runs_detects_first_window_bar (test_strategy.StrategyTest.test_limit_runs_detects_first_window_bar) ... ok
+test_limit_runs_rounding_and_ex_rights (test_strategy.StrategyTest.test_limit_runs_rounding_and_ex_rights) ... ok
+test_limit_runs_same_day_event_order (test_strategy.StrategyTest.test_limit_runs_same_day_event_order) ... ok
+test_margin_dates (test_strategy.StrategyTest.test_margin_dates) ... ok
+test_two_limits (test_strategy.StrategyTest.test_two_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.051s
+
+OK
+
+
+=== research/weekly/screen/mainboard/test_backtest_truthfulness ===
+test_holiday_exit_not_subtracting_calendar_day (test_backtest_truthfulness.NavSeriesTests.test_holiday_exit_not_subtracting_calendar_day) ... ok
+test_non_trading_exit_releases_before_next_batch_entry (test_backtest_truthfulness.NavSeriesTests.test_non_trading_exit_releases_before_next_batch_entry) ... ok
+test_normal_trading_exit_and_empty_positions (test_backtest_truthfulness.NavSeriesTests.test_normal_trading_exit_and_empty_positions) ... ok
+test_partial_pending_batch_keeps_marking_to_market (test_backtest_truthfulness.NavSeriesTests.test_partial_pending_batch_keeps_marking_to_market) ... ok
+test_pending_exit_beyond_window_marks_to_market_without_regression (test_backtest_truthfulness.NavSeriesTests.test_pending_exit_beyond_window_marks_to_market_without_regression) ... ok
+test_weekend_exit_keeps_last_trading_day_nav_across_month_end (test_backtest_truthfulness.NavSeriesTests.test_weekend_exit_keeps_last_trading_day_nav_across_month_end) ... ok
+test_truncated_raw_prefix_matches_full_causal_adjustment (test_backtest_truthfulness.TruncateDbTests.test_truncated_raw_prefix_matches_full_causal_adjustment) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.072s
+
+OK
+
+
+=== research/weekly/screen/mainboard/test_r1_fixes ===
+test_candidates_keeps_stock_when_latest_share_row_is_zero (test_r1_fixes.R1MainboardFixTests.test_candidates_keeps_stock_when_latest_share_row_is_zero) ... ok
+test_connect_ro_enforces_query_only (test_r1_fixes.R1MainboardFixTests.test_connect_ro_enforces_query_only) ... ok
+test_execution_alignment_skips_suspended_bars_without_crash (test_r1_fixes.R1MainboardFixTests.test_execution_alignment_skips_suspended_bars_without_crash) ... ok
+test_latest_share_capital_filters_zero_and_gpcw (test_r1_fixes.R1MainboardFixTests.test_latest_share_capital_filters_zero_and_gpcw) ... ok
+test_split_nav_end_respects_pending (test_r1_fixes.R1MainboardFixTests.test_split_nav_end_respects_pending) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+OK
+
+
+=== research/backtest/test_r1_portfolio ===
+test_01_suspension_entry_rejected_and_exit_deferred (test_r1_portfolio.UnifiedPortfolioTests.test_01_suspension_entry_rejected_and_exit_deferred) ... ok
+test_02_limit_up_reject_and_limit_down_defer (test_r1_portfolio.UnifiedPortfolioTests.test_02_limit_up_reject_and_limit_down_defer) ... ok
+test_03_delisting_during_holding_uses_last_price (test_r1_portfolio.UnifiedPortfolioTests.test_03_delisting_during_holding_uses_last_price) ... ok
+test_04_corporate_actions_are_causal_and_seq_ordered (test_r1_portfolio.UnifiedPortfolioTests.test_04_corporate_actions_are_causal_and_seq_ordered) ... ok
+test_05_partial_pending_batch_marks_to_market (test_r1_portfolio.UnifiedPortfolioTests.test_05_partial_pending_batch_marks_to_market) ... ok
+test_06_overlap_slots_and_deterministic_tie_break (test_r1_portfolio.UnifiedPortfolioTests.test_06_overlap_slots_and_deterministic_tie_break) ... ok
+test_07_capacity_changes_fill_and_nav (test_r1_portfolio.UnifiedPortfolioTests.test_07_capacity_changes_fill_and_nav) ... ok
+test_08_t_plus_one_never_sells_on_entry_day (test_r1_portfolio.UnifiedPortfolioTests.test_08_t_plus_one_never_sells_on_entry_day) ... ok
+test_09_daily_mtm_charges_entry_and_exit_costs_without_jump (test_r1_portfolio.UnifiedPortfolioTests.test_09_daily_mtm_charges_entry_and_exit_costs_without_jump) ... ok
+test_10_pit_0430_collision_out_of_order_and_share_capital_isolation (test_r1_portfolio.UnifiedPortfolioTests.test_10_pit_0430_collision_out_of_order_and_share_capital_isolation) ... ok
+test_bootstrap_is_deterministic_and_low_sample_flag (test_r1_portfolio.UnifiedPortfolioTests.test_bootstrap_is_deterministic_and_low_sample_flag) ... ok
+test_loss_then_reentry_never_overdraws_cash (test_r1_portfolio.UnifiedPortfolioTests.test_loss_then_reentry_never_overdraws_cash) ... ok
+test_overlapping_same_symbol_signal_does_not_overwrite_position (test_r1_portfolio.UnifiedPortfolioTests.test_overlapping_same_symbol_signal_does_not_overwrite_position) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.026s
+
+OK
+
+
+=== research/backtest/test_r1_causal_truncation ===
+test_cash_dividend_split_rights_and_future_event_prefix_invariance (test_r1_causal_truncation.CausalTruncationTests.test_cash_dividend_split_rights_and_future_event_prefix_invariance) ... ok
+test_future_financials_and_0430_collision_not_leaked (test_r1_causal_truncation.CausalTruncationTests.test_future_financials_and_0430_collision_not_leaked) ... ok
+test_share_capital_future_row_and_gpcw_are_isolated (test_r1_causal_truncation.CausalTruncationTests.test_share_capital_future_row_and_gpcw_are_isolated) ... ok
+test_stock_loader_truncates_future_bars_and_out_of_range_events (test_r1_causal_truncation.CausalTruncationTests.test_stock_loader_truncates_future_bars_and_out_of_range_events) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.070s
+
+OK
+
+
+=== research/backtest/test_r1_indicators ===
+test_six_indicators_matrix_and_causal_prefix (test_r1_indicators.IndicatorMatrixTests.test_six_indicators_matrix_and_causal_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.031s
+
+OK
+
+
+=== research/backtest/test_r1_cli ===
+test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) ... ok
+test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) ... ok
+test_config_copy_cannot_change_controlled_baseline (test_r1_cli.FrozenInputTests.test_config_copy_cannot_change_controlled_baseline) ... ok
+test_config_rejects_duplicate_normalized_formula_paths (test_r1_cli.FrozenInputTests.test_config_rejects_duplicate_normalized_formula_paths) ... ok
+test_default_checks_all_ten_controlled_formulas (test_r1_cli.FrozenInputTests.test_default_checks_all_ten_controlled_formulas) ... ok
+test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) ... ok
+test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) ... ok
+test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) ... ok
+test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) ... ok
+test_manifest_rejects_wrong_hash_missing_file_and_directory (test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory) ... ok
+test_manifest_valid_additional_mapping_list_and_flat_forms (test_r1_cli.FrozenInputTests.test_manifest_valid_additional_mapping_list_and_flat_forms) ... ok
+test_cli_synthetic_end_to_end_and_no_overwrite (test_r1_cli.SyntheticCliTests.test_cli_synthetic_end_to_end_and_no_overwrite) ... ok
+test_cli_truncated_prefix_signal_counts_match (test_r1_cli.SyntheticCliTests.test_cli_truncated_prefix_signal_counts_match) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.937s
+
+OK
+
+
+=== research/backtest/test_r3_fixes ===
+test_fix10_xg4_subtrigger_diagnostics_aggregate_only (test_r3_fixes.R3Fix10DiagnosticsTests.test_fix10_xg4_subtrigger_diagnostics_aggregate_only) ... ok
+test_fix1_no_current_st_backfill_anywhere_and_limit_pct (test_r3_fixes.R3Fix1StAndLimitTests.test_fix1_no_current_st_backfill_anywhere_and_limit_pct) ... ok
+test_fix2_delisted_and_f239_f264_coverage (test_r3_fixes.R3Fix2DelistedCoverageTests.test_fix2_delisted_and_f239_f264_coverage) ... ok
+test_fix2_price_only_delisted_sensitivity_and_pairing (test_r3_fixes.R3Fix2DelistedCoverageTests.test_fix2_price_only_delisted_sensitivity_and_pairing) ... ok
+test_fix3_non_trading_window_end_does_not_crash (test_r3_fixes.R3Fix3DelistingAndWindowTests.test_fix3_non_trading_window_end_does_not_crash) ... ok
+test_fix3_temporary_suspension_resumes_and_real_delisting_forced (test_r3_fixes.R3Fix3DelistingAndWindowTests.test_fix3_temporary_suspension_resumes_and_real_delisting_forced) ... ok
+test_fix4_cost_split_and_historical_stamp_duty (test_r3_fixes.R3Fix4PortfolioCostTests.test_fix4_cost_split_and_historical_stamp_duty) ... ok
+test_fix4_dynamic_compounding_no_dust_and_no_overdraw (test_r3_fixes.R3Fix4PortfolioCostTests.test_fix4_dynamic_compounding_no_dust_and_no_overdraw) ... ok
+test_fix5_deferral_not_double_counted_and_pending_turnover (test_r3_fixes.R3Fix5MetricsTests.test_fix5_deferral_not_double_counted_and_pending_turnover) ... ok
+test_fix6_bench_cost_ir_and_maxdd_and_regime_alignment (test_r3_fixes.R3Fix6BenchmarkPurgeTests.test_fix6_bench_cost_ir_and_maxdd_and_regime_alignment) ... ok
+test_fix6_deferred_exit_crossing_fold_is_purged (test_r3_fixes.R3Fix6BenchmarkPurgeTests.test_fix6_deferred_exit_crossing_fold_is_purged) ... ok
+test_fix6_pure_regime_metrics (test_r3_fixes.R3Fix6BenchmarkPurgeTests.test_fix6_pure_regime_metrics) ... ok
+test_fix6_purge_uses_max_horizon_and_embargo_eval_start (test_r3_fixes.R3Fix6BenchmarkPurgeTests.test_fix6_purge_uses_max_horizon_and_embargo_eval_start) ... ok
+test_fix6_xg3_aligned_benchmark_excludes_post_exit_days (test_r3_fixes.R3Fix6BenchmarkPurgeTests.test_fix6_xg3_aligned_benchmark_excludes_post_exit_days) ... ok
+test_fix7_stationary_and_iid_bootstrap_and_ci_fields (test_r3_fixes.R3Fix7BootstrapTests.test_fix7_stationary_and_iid_bootstrap_and_ci_fields) ... ok
+test_fix8_indicator_matrix_real_cores_and_ce_r2_09 (test_r3_fixes.R3Fix8IndicatorEngineTests.test_fix8_indicator_matrix_real_cores_and_ce_r2_09) ... ok
+test_fix8_sell_name_regex_and_i02_panel_and_snapshot_warning (test_r3_fixes.R3Fix8IndicatorEngineTests.test_fix8_sell_name_regex_and_i02_panel_and_snapshot_warning) ... ok
+test_fix9_config_collection_mapping_replaced_not_merged (test_r3_fixes.R3Fix9InfraTests.test_fix9_config_collection_mapping_replaced_not_merged) ... ok
+test_fix9_gpcw_series_uses_known_not_report_date (test_r3_fixes.R3Fix9InfraTests.test_fix9_gpcw_series_uses_known_not_report_date) ... ok
+test_fix9_signal_close_uses_same_causal_adjust_on_ex_date (test_r3_fixes.R3Fix9InfraTests.test_fix9_signal_close_uses_same_causal_adjust_on_ex_date) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.590s
+
+OK
+
+
+=== research/backtest/test_r3_cli ===
+test_r3_config_narrowing_is_exact_and_xg4_diag_written (test_r3_cli.R3CliNarrowingTests.test_r3_config_narrowing_is_exact_and_xg4_diag_written) ... ok
+test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) ... ok
+test_valid_additional_manifest_and_required_formulas_both_recorded (test_r3_cli.R3FreezeContractTests.test_valid_additional_manifest_and_required_formulas_both_recorded) ... ok
+test_r3_real_sh000300_27_targets_and_core_proxy_prefix (test_r3_cli.R3RealIndexAuditTests.test_r3_real_sh000300_27_targets_and_core_proxy_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 19.228s
+
+OK
+
+
+=== research/backtest/test_r5_fixes ===
+test_err_config_db_freeze_and_readonly (test_r5_fixes.R5CliErrorAndTruncationTests.test_err_config_db_freeze_and_readonly) ... ok
+test_prefix_truncation_full_vs_physical_cut (test_r5_fixes.R5CliErrorAndTruncationTests.test_prefix_truncation_full_vs_physical_cut) ... ok
+test_insufficient_sample_suppression_and_experiment_registry (test_r5_fixes.R5InsufficientAndRegistryTests.test_insufficient_sample_suppression_and_experiment_registry) ... ok
+test_p1_3_narrowed_windows_never_keyerror (test_r5_fixes.R5P1NarrowWindowTests.test_p1_3_narrowed_windows_never_keyerror) ... ok
+test_p1_2_open_matching_ignores_same_day_close (test_r5_fixes.R5P1OpenLeakTests.test_p1_2_open_matching_ignores_same_day_close) ... ok
+test_p1_2_stage_snapshot_excludes_new_entry_close (test_r5_fixes.R5P1OpenLeakTests.test_p1_2_stage_snapshot_excludes_new_entry_close) ... ok
+test_p1_1_t_minus_1_regime_switch_cost_and_carryover_conservation (test_r5_fixes.R5P1RegimeTests.test_p1_1_t_minus_1_regime_switch_cost_and_carryover_conservation) ... ok
+test_p2_2_fee_decomposition_min_commission_and_rule_dates (test_r5_fixes.R5P2FeeTests.test_p2_2_fee_decomposition_min_commission_and_rule_dates) ... ok
+test_p2_1_priority_new_gbbq_beats_stale_gpcw_and_conflicts_unknown (test_r5_fixes.R5P2ShareCapitalTests.test_p2_1_priority_new_gbbq_beats_stale_gpcw_and_conflicts_unknown) ... ok
+test_p2_3_price_only_symmetric_zero_fundamentals (test_r5_fixes.R5P2XG4Tests.test_p2_3_price_only_symmetric_zero_fundamentals) ... ok
+test_raw_prices_used_for_fills_and_corporate_actions (test_r5_fixes.R5RawExecutionTests.test_raw_prices_used_for_fills_and_corporate_actions) ... ok
+test_rule_versions_limits_fees_and_no_current_st_backfill (test_r5_fixes.R5RuleVersionTests.test_rule_versions_limits_fees_and_no_current_st_backfill) ... ok
+test_p2_4_governance_description_consistency (test_r5_fixes.R5StrategyAndDescriptionTests.test_p2_4_governance_description_consistency) ... ok
+test_strategy_matrix_parity_and_frozen_hashes (test_r5_fixes.R5StrategyAndDescriptionTests.test_strategy_matrix_parity_and_frozen_hashes) ... ok
+test_single_nonredundant_purged_folds_and_true_expanding_rows (test_r5_fixes.R5WalkForwardTests.test_single_nonredundant_purged_folds_and_true_expanding_rows) ... ok
+test_walk_forward_evaluation_records_intervals_and_counts (test_r5_fixes.R5WalkForwardTests.test_walk_forward_evaluation_records_intervals_and_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.048s
+
+OK
+
+
+=== research/backtest/test_r6_fixes ===
+test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) ... ok
+test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) ... ok
+test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) ... ok
+test_data_loader_reports_skipped_invalid_ohlc_and_adjust_anomaly (test_r6_fixes.R6DiagnosticsTests.test_data_loader_reports_skipped_invalid_ohlc_and_adjust_anomaly) ... ok
+test_delisted_filter_funnel_flags_implicit_survivorship (test_r6_fixes.R6DiagnosticsTests.test_delisted_filter_funnel_flags_implicit_survivorship) ... ok
+test_no_legacy_candidate_references_in_source_config_tests (test_r6_fixes.R6DiagnosticsTests.test_no_legacy_candidate_references_in_source_config_tests) ... ok
+test_share_capital_series_independent_of_row_insertion_order (test_r6_fixes.R6DiagnosticsTests.test_share_capital_series_independent_of_row_insertion_order) ... ok
+test_xg3_limit_runs_receives_real_adjust_events (test_r6_fixes.R6DiagnosticsTests.test_xg3_limit_runs_receives_real_adjust_events) ... ok
+test_lot_size_100_whole_lots_min_commission_and_odd_lot_sale (test_r6_fixes.R6LotSizeAndCapitalTests.test_lot_size_100_whole_lots_min_commission_and_odd_lot_sale) ... ok
+test_xg3_real_account_breakdown_has_integer_lots_and_5_yuan_commission (test_r6_fixes.R6LotSizeAndCapitalTests.test_xg3_real_account_breakdown_has_integer_lots_and_5_yuan_commission) ... ok
+test_probe_a_slippage_clamped_to_legal_limit_up_and_down (test_r6_fixes.R6ProbeABTests.test_probe_a_slippage_clamped_to_legal_limit_up_and_down) ... ok
+test_probe_b_simulate_expiry_slippage_clamped_and_tp_base_in_range (test_r6_fixes.R6ProbeABTests.test_probe_b_simulate_expiry_slippage_clamped_and_tp_base_in_range) ... ok
+test_probe_b_take_profit_blocked_on_sealed_limit_down (test_r6_fixes.R6ProbeABTests.test_probe_b_take_profit_blocked_on_sealed_limit_down) ... ok
+test_unlimited_session_or_delisting_below_nominal_limit_not_inflated (test_r6_fixes.R6ProbeABTests.test_unlimited_session_or_delisting_below_nominal_limit_not_inflated) ... ok
+test_probe_c_rights_skip_never_blocks_dividend_or_split (test_r6_fixes.R6ProbeCTests.test_probe_c_rights_skip_never_blocks_dividend_or_split) ... ok
+test_probe_d_delisting_settlement_date_and_recovery_sensitivity (test_r6_fixes.R6ProbeDTests.test_probe_d_delisting_settlement_date_and_recovery_sensitivity) ... ok
+test_conditional_regime_uses_full_window_sharpe_and_segment_bootstrap (test_r6_fixes.R6StatisticsTests.test_conditional_regime_uses_full_window_sharpe_and_segment_bootstrap) ... ok
+test_dsr_holm_bonferroni_and_multiple_testing_table (test_r6_fixes.R6StatisticsTests.test_dsr_holm_bonferroni_and_multiple_testing_table) ... ok
+test_ppw_optimal_block_length_properties_and_auto_bootstrap (test_r6_fixes.R6StatisticsTests.test_ppw_optimal_block_length_properties_and_auto_bootstrap) ... ok
+test_t_minus_1_open_aligned_regime_benchmark_and_prev_close_comparison (test_r6_fixes.R6StatisticsTests.test_t_minus_1_open_aligned_regime_benchmark_and_prev_close_comparison) ... ok
+test_annual_performance_outputs_natural_years (test_r6_fixes.R6WalkForwardAndAnnualTests.test_annual_performance_outputs_natural_years) ... ok
+test_walk_forward_covers_2018_2026_with_true_expanding_rows (test_r6_fixes.R6WalkForwardAndAnnualTests.test_walk_forward_covers_2018_2026_with_true_expanding_rows) ... ok
+test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) ... <repo>\research\backtest\metrics.py:35: RuntimeWarning: invalid value encountered in divide
+  dd = arr / peak - 1.0
+<repo>\research\backtest\metrics.py:36: RuntimeWarning: All-NaN slice encountered
+  return float(np.nanmin(dd) * 100.0)
+<repo>\research\backtest\metrics.py:651: RuntimeWarning: invalid value encountered in divide
+  nav_ret = np.diff(nav) / nav[:-1]
+ok
+test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) ... ok
+test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.142s
+
+OK
+

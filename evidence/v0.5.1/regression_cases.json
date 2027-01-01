@@ -1,0 +1,113 @@
+{
+  "version": "v0.5.1",
+  "python": "3.12.12",
+  "core_dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "core_imports": "executed by this collector and full regression",
+  "clean_machine_install": "not_run",
+  "formula_count": 10,
+  "cli_help_exit": 0,
+  "cli_help_declares_current_version": true,
+  "recovery_cases": [
+    {
+      "configured_rate": 1.0,
+      "actual_rate": 1.0,
+      "expected_return_pct": -20.0,
+      "actual_return_pct": -19.999999999999996,
+      "exit_date": 20240105,
+      "final_cash": 0.8,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    },
+    {
+      "configured_rate": 0.5,
+      "actual_rate": 0.5,
+      "expected_return_pct": -60.0,
+      "actual_return_pct": -60.0,
+      "exit_date": 20240105,
+      "final_cash": 0.4,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    },
+    {
+      "configured_rate": 0.0,
+      "actual_rate": 0.0,
+      "expected_return_pct": -100.0,
+      "actual_return_pct": -100.0,
+      "exit_date": 20240105,
+      "final_cash": 0.0,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    }
+  ],
+  "annual_cases": [
+    {
+      "cost_scenario": "baseline",
+      "capacity": 1,
+      "cost": {
+        "roundtrip_fee_pct": 0.0,
+        "buy_fee_pct": 0.0,
+        "sell_fee_pct": 0.0,
+        "slippage_one_way_bps": 0.0
+      },
+      "cached_return_pct": 0.0,
+      "independent_return_pct": 0.0,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    },
+    {
+      "cost_scenario": "baseline",
+      "capacity": 2,
+      "cost": {
+        "roundtrip_fee_pct": 0.0,
+        "buy_fee_pct": 0.0,
+        "sell_fee_pct": 0.0,
+        "slippage_one_way_bps": 0.0
+      },
+      "cached_return_pct": 0.0,
+      "independent_return_pct": 0.0,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    },
+    {
+      "cost_scenario": "high",
+      "capacity": 1,
+      "cost": {
+        "roundtrip_fee_pct": 0.0,
+        "buy_fee_pct": 10.0,
+        "sell_fee_pct": 10.0,
+        "slippage_one_way_bps": 0.0
+      },
+      "cached_return_pct": -18.1818,
+      "independent_return_pct": -18.1818,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    },
+    {
+      "cost_scenario": "high",
+      "capacity": 2,
+      "cost": {
+        "roundtrip_fee_pct": 0.0,
+        "buy_fee_pct": 10.0,
+        "sell_fee_pct": 10.0,
+        "slippage_one_way_bps": 0.0
+      },
+      "cached_return_pct": -9.0909,
+      "independent_return_pct": -9.0909,
+      "complete_trades_equal": true,
+      "complete_nav_equal": true,
+      "passed": true
+    }
+  ],
+  "full_market_backtest": "not_run",
+  "client_formula_compilation": "not_run",
+  "passed": true
+}

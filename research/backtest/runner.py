@@ -24,7 +24,7 @@ from .signals import (VARIANT_META, compute_indicators,
                       extract_signal_records, filter_funnel_masks)
 from .walkforward import (annual_performance, build_walk_forward_folds,
                           evaluate_walk_forward, filter_window_signals,
-                          simulate_with_boundary_purge)
+                          simulate_with_boundary_purge, simulation_signature)
 
 # Backward-compatible aliases used by earlier regression suites.
 _apply_bench_cost = apply_bench_cost
@@ -233,11 +233,15 @@ def evaluate_all(scan, config, progress=True):
                 sim_all = simulate_with_boundary_purge(
                     filtered, stock_map, calendar, eval_start, wend, cost,
                     holding, default_capacity, portfolio_cfg, purge_enabled,
-                    limit_policy_mode=limit_mode)
+                    limit_policy_mode=limit_mode, delisting_recovery_rate=recovery)
                 trades_all, nav_all = sim_all["trades"], sim_all["nav"]
                 if (wname == capacity_window and cname == base_cost_name
                         and vkey in (config.get("walk_forward") or {}).get("variants", [])):
-                    annual_cache[vkey] = (trades_all, nav_all)
+                    annual_cache[vkey] = dict(
+                        signature=simulation_signature(filtered, stock_map, calendar,
+                            eval_start, wend, cost, holding, default_capacity,
+                            portfolio_cfg, limit_mode, recovery, purge_enabled),
+                        trades=trades_all, nav=nav_all)
                 for regime in ("all", "strong", "weak"):
                     if regime == "all":
                         sub_trades, sub_nav = trades_all, nav_all
@@ -251,7 +255,7 @@ def evaluate_all(scan, config, progress=True):
                         sub_sim = simulate_with_boundary_purge(
                             sub_signals, stock_map, calendar, eval_start, wend, cost,
                             holding, default_capacity, portfolio_cfg, purge_enabled,
-                            limit_policy_mode=limit_mode)
+                            limit_policy_mode=limit_mode, delisting_recovery_rate=recovery)
                         sub_trades, sub_nav = sub_sim["trades"], sub_sim["nav"]
                         bench = aligned_regime_benchmark(
                             bench_full, reg, regime, eval_days, cost=cost,
@@ -340,7 +344,7 @@ def evaluate_all(scan, config, progress=True):
                 capacity_rows.append(dict(
                     strategy=meta[0], scope=meta[1], variant=meta[2], variant_key=vkey,
                     window=capacity_window, cost_scenario=base_cost_name,
-                    limit_policy=limit_mode,
+                    limit_policy=limit_mode, delisting_recovery_rate=recovery,
                     capacity=int(cap), allocation_mode=portfolio_cfg["allocation_mode"],
                     **stratum_stats(trades), **surv, **agg))
     scan["funnel_rows"] = funnel_rows
@@ -363,6 +367,7 @@ def limit_policy_sensitivity(scan, config, progress=False):
     base_cost_name = "baseline" if "baseline" in cost_scenarios else next(iter(cost_scenarios))
     cost = cost_scenarios[base_cost_name]
     max_defer = int(config.get("max_defer_days", 0))
+    recovery = float(config.get("delisting_recovery_rate", 1.0))
     variants = {}
     for rec in signals:
         variants.setdefault(rec["variant_key"], []).append(rec)
@@ -398,7 +403,7 @@ def limit_policy_sensitivity(scan, config, progress=False):
             sim_all = simulate_with_boundary_purge(
                 filtered, stock_map, calendar, eval_start, wend, cost,
                 holding, int(config["default_capacity"]), portfolio_cfg, purge_enabled,
-                limit_policy_mode=mode)
+                limit_policy_mode=mode, delisting_recovery_rate=recovery)
             for regime in ("all", "strong", "weak"):
                 if regime == "all":
                     sub_trades, sub_nav, sub_sim = sim_all["trades"], sim_all["nav"], sim_all
@@ -411,7 +416,7 @@ def limit_policy_sensitivity(scan, config, progress=False):
                     sub_sim = simulate_with_boundary_purge(
                         sub_signals, stock_map, calendar, eval_start, wend, cost,
                         holding, int(config["default_capacity"]), portfolio_cfg, purge_enabled,
-                        limit_policy_mode=mode)
+                        limit_policy_mode=mode, delisting_recovery_rate=recovery)
                     sub_trades, sub_nav = sub_sim["trades"], sub_sim["nav"]
                     bench = aligned_regime_benchmark(
                         bench_full, reg, regime, eval_days, cost=cost, index_bars=index_bars)

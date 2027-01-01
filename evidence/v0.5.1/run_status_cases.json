@@ -1,0 +1,78 @@
+{
+  "target_version": "v0.5.1",
+  "scope": "T04/T05; approved bootstrap recovery propagation and current-version declarations",
+  "evidence_type": "actual unittest and subprocess outcomes; temporary fixture directories were automatically cleaned",
+  "source_tests": [
+    "research/backtest/test_r1_cli.py:Xg3InputContractTests",
+    "research/backtest/test_r3_cli.py:T04Xg3CliTests",
+    "research/backtest/test_r3_cli.py:T05RunStatusTests",
+    "research/backtest/test_r3_cli.py:BootstrapRecoveryPropagationTests"
+  ],
+  "tdd": {
+    "t04_initial_red": {"tests": 4, "failures": 7, "errors": 0, "log": "t04_red.txt"},
+    "t04_green": {"tests": 4, "failures": 0, "errors": 0, "log": "t04_green.txt"},
+    "t05_initial_red": {"tests": 3, "failures": 4, "errors": 6, "log": "t05_red.txt"},
+    "bootstrap_additional_red": {"tests": 1, "errors": 4, "log": "t04_red.txt", "note": "subtests found omitted delisting_recovery_rate keyword"},
+    "evaluation_window_additional_red": {"tests": 1, "failures": 1, "log": "t05_red.txt"}
+  },
+  "latest_focused_regression": {
+    "command": "python -B -m unittest -v test_r1_cli test_r3_cli test_r6_fixes test_r1_portfolio test_r1_causal_truncation",
+    "cwd": "<repo>/research/backtest",
+    "exit_code": 0,
+    "tests": 69,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "t05_green.txt",
+    "real_index_audit_executed": true,
+    "warning": "Existing zero-recovery metrics fixtures emit invalid-divide and All-NaN RuntimeWarning; assertions passed."
+  },
+  "status_cases": [
+    {"case": "proxy_success", "driver": "real_subprocess", "exit_code": 0, "execution_status": "COMPLETED", "validation_status": "PASS", "qualification_status": "INSUFFICIENT_EVIDENCE"},
+    {"case": "strict_real_scan_unknown_coverage_even_with_config_claims", "driver": "real_subprocess", "exit_code": 7, "error_code": "PIT_QUALIFICATION_INSUFFICIENT", "execution_status": "BLOCKED", "validation_status": "NOT_RUN", "qualification_status": "INSUFFICIENT_EVIDENCE"},
+    {"case": "invalid_mode", "driver": "real_subprocess", "exit_code": 2, "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED"},
+    {"case": "enabled_missing_xg3", "driver": "real_subprocess", "exit_code": 2, "error_code": "XG3_INPUT_INVALID", "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED"},
+    {"case": "corrupt_or_missing_database", "driver": "real_subprocess", "exit_code": 3, "error_code": "DB_READONLY_OPEN_FAILED", "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED"},
+    {"case": "invalid_freeze", "driver": "real_subprocess", "exit_code": 4, "error_code": "FROZEN_HASH_MISMATCH", "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED"},
+    {"case": "malformed_config_json", "driver": "real_subprocess", "exit_code": 2, "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED"},
+    {"case": "nonempty_output_refusal", "driver": "real_subprocess", "exit_code": 1, "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED", "existing_output_bytes_unchanged": true},
+    {"case": "strict_complete_synthetic_scan_proof", "driver": "mock_scan_main_function", "exit_code": 0, "execution_status": "COMPLETED", "validation_status": "PASS", "qualification_status": "HOLD"},
+    {"case": "required_assertion_failure", "driver": "mock_evaluate_main_function", "exit_code": 6, "error_code": "REGRESSION_ASSERTION_FAILED", "execution_status": "FAILED", "validation_status": "FAIL", "qualification_status": "HOLD"},
+    {"case": "general_exception_retains_actual_reason", "driver": "mock_evaluate_main_function", "exit_code": 1, "error_code": "INTERNAL_ERROR", "execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "HOLD"}
+  ],
+  "pit_proof_protocol": {
+    "source": "scan.coverage only; config declarations are ignored",
+    "required_keys": ["historical_st_coverage", "historical_margin_coverage", "historical_free_float_coverage"],
+    "coverage_rule": "Each measured value must be a finite non-bool numeric value exactly 1.0; empty required checks fail.",
+    "proof_location": "scan.coverage.pit_coverage_proof[required_key]",
+    "proof_fields": {
+      "source": "nonblank string identifying source",
+      "window_start": "real YYYYMMDD integer date at or before earliest enabled evaluation start",
+      "window_end": "real YYYYMMDD integer date at or after latest enabled evaluation end",
+      "point_in_time": true,
+      "expected_observations": "positive integer, excluding bool",
+      "covered_observations": "integer equal to expected_observations, excluding bool"
+    },
+    "evaluation_range": "union of configured windows clipped at asof, plus [start_date,asof] when walk_forward.enabled, plus [signal_date,asof] when XG3 effectively enabled; main passes effective skip/config switch explicitly",
+    "current_provider_emits_proof": false,
+    "data_py_changed": false,
+    "complete_pit_qualification": "HOLD; no production PASS state exists"
+  },
+  "verified_contracts": {
+    "invalid_xg3_precedes_scan": "Real child processes use a SQLite database lacking scan tables; missing/empty/malformed/date-invalid inputs return 2/XG3_INPUT_INVALID without reaching missing-table error.",
+    "disabled_xg3": "CLI flag and config false both avoid load/fixed-evaluation/capital/min-commission/trade-breakdown calls; xg3_checks is disabled and XG3 scenario files are absent.",
+    "xg3_calendar_absent": "ValueError mentioning calendar occurs before portfolio call.",
+    "xg3_fixture": "Existing fixed 50-symbol CSV loads; existing fixed-sample/lot/cost diagnostics regressions pass.",
+    "status_files": "run_status.json and run_meta.json agree on statuses when this run has created the output directory; success manifest records and hashes run_status.json.",
+    "strict_gate": "Mock evaluate_all is not called when PIT qualification is insufficient.",
+    "recovery_propagation": "bootstrap sensitivity passes configured 0.0/0.5/1.0 and omitted-default 1.0; all five direct run_portfolio calls in diagnostics retain explicit recovery arguments.",
+    "syntax": "112 Git-tracked Python files parsed successfully using ast.parse.",
+    "original_cli_test_methods": "All four CLI test methods present at HEAD retain identical AST; T01 added methods were left untouched.",
+    "privacy": "Four new T04/T05 logs sanitized to <repo>/<temp>/<home>; no historical evidence rewritten."
+  },
+  "not_performed": [
+    "Final full 23-suite acceptance is owned by coordinator.",
+    "No new historical PIT source data or production qualification.",
+    "No full-market multi-year backtest, client formula compilation, install, commit or push."
+  ]
+}

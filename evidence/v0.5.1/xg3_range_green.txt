@@ -1,0 +1,8 @@
+test_invalid_xg3_precedes_scan_in_real_process (test_r3_cli.T04Xg3CliTests.test_invalid_xg3_precedes_scan_in_real_process) ... ok
+test_xg3_calendar_absence_fails_before_portfolio (test_r1_cli.Xg3InputContractTests.test_xg3_calendar_absence_fails_before_portfolio) ... ok
+test_xg3_loader_rejects_invalid_samples_and_dates (test_r1_cli.Xg3InputContractTests.test_xg3_loader_rejects_invalid_samples_and_dates) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.281s
+
+OK

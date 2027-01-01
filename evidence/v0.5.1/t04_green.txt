@@ -1,0 +1,9 @@
+test_xg3_calendar_absence_fails_before_portfolio (test_r1_cli.Xg3InputContractTests.test_xg3_calendar_absence_fails_before_portfolio) ... ok
+test_xg3_loader_rejects_invalid_samples_and_dates (test_r1_cli.Xg3InputContractTests.test_xg3_loader_rejects_invalid_samples_and_dates) ... ok
+test_disabled_config_and_flag_never_call_xg3_paths (test_r3_cli.T04Xg3CliTests.test_disabled_config_and_flag_never_call_xg3_paths) ... ok
+test_invalid_xg3_precedes_scan_in_real_process (test_r3_cli.T04Xg3CliTests.test_invalid_xg3_precedes_scan_in_real_process) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.992s
+
+OK

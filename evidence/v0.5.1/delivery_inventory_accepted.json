@@ -1,0 +1,109 @@
+{
+  "version": "v0.5.1",
+  "root": ".",
+  "branch": "main",
+  "baseline_files": 471,
+  "baseline_logical_bytes": 40629721,
+  "files": 505,
+  "logical_bytes": 41195705,
+  "tree": {
+    "<root files>": {
+      "files": 6,
+      "logical_bytes": 86216
+    },
+    "01_个股与ETF指标": {
+      "files": 4,
+      "logical_bytes": 20460
+    },
+    "02_指数指标": {
+      "files": 2,
+      "logical_bytes": 8754
+    },
+    "03_选股策略": {
+      "files": 4,
+      "logical_bytes": 4599
+    },
+    "docs": {
+      "files": 175,
+      "logical_bytes": 35166916
+    },
+    "evidence": {
+      "files": 118,
+      "logical_bytes": 2310304
+    },
+    "reports": {
+      "files": 40,
+      "logical_bytes": 324136
+    },
+    "scripts": {
+      "files": 46,
+      "logical_bytes": 550196
+    },
+    "research": {
+      "files": 110,
+      "logical_bytes": 2724124
+    }
+  },
+  "unchanged_original_files": 458,
+  "changed_original_files": [
+    "docs/通达信选股与指标-v0.5.1-开发任务书.md",
+    "README.en.md",
+    "README.md",
+    "research/backtest/config.py",
+    "research/backtest/diagnostics.py",
+    "research/backtest/README.md",
+    "research/backtest/runner.py",
+    "research/backtest/test_r1_cli.py",
+    "research/backtest/test_r3_cli.py",
+    "research/backtest/test_r5_fixes.py",
+    "research/backtest/test_r6_fixes.py",
+    "research/backtest/walkforward.py",
+    "research_cli.py"
+  ],
+  "missing_original_files": [],
+  "out_of_scope_changes": [],
+  "database_stat_unchanged": true,
+  "database_full_sha256": "not_computed",
+  "pycache_directories": [],
+  "deleted_repository_files": 0,
+  "released_repository_bytes": 0,
+  "new_paths": [
+    "docs/通达信选股与指标-v0.5.1-开发验收报告.md",
+    "evidence/v0.5.1/acceptance_results.json",
+    "evidence/v0.5.1/acceptance_tests.txt",
+    "evidence/v0.5.1/approval_guard_results.json",
+    "evidence/v0.5.1/baseline_inventory.json",
+    "evidence/v0.5.1/checkpoint_a_results.json",
+    "evidence/v0.5.1/checkpoint_a_tests.txt",
+    "evidence/v0.5.1/collect_acceptance.py",
+    "evidence/v0.5.1/delivery_inventory.json",
+    "evidence/v0.5.1/final_recheck_results.json",
+    "evidence/v0.5.1/final_recheck_tests.txt",
+    "evidence/v0.5.1/final_results.json",
+    "evidence/v0.5.1/final_tests.txt",
+    "evidence/v0.5.1/historical_baseline_delta.json",
+    "evidence/v0.5.1/regression_cases.json",
+    "evidence/v0.5.1/review_acceptance_results.json",
+    "evidence/v0.5.1/review_results.json",
+    "evidence/v0.5.1/run_status_cases.json",
+    "evidence/v0.5.1/source_manifest.json",
+    "evidence/v0.5.1/source_manifest_accepted.json",
+    "evidence/v0.5.1/t01_cases.json",
+    "evidence/v0.5.1/t01_green.txt",
+    "evidence/v0.5.1/t01_red.txt",
+    "evidence/v0.5.1/t02_red.txt",
+    "evidence/v0.5.1/t03_red.txt",
+    "evidence/v0.5.1/t04_green.txt",
+    "evidence/v0.5.1/t04_red.txt",
+    "evidence/v0.5.1/t05_green.txt",
+    "evidence/v0.5.1/t05_red.txt",
+    "evidence/v0.5.1/verify_stage.py",
+    "evidence/v0.5.1/xg3_range_green.txt",
+    "evidence/v0.5.1/xg3_range_red.txt",
+    "requirements.txt",
+    "evidence/v0.5.1/delivery_inventory_accepted.json"
+  ],
+  "background_services_started": 0,
+  "installable_artifact": "not_applicable: Python source CLI",
+  "metric": "logical bytes including this receipt, excluding .git; no disk-cluster claims"
+}

@@ -1,6 +1,8 @@
 """Diagnostics: XG3 fixed sample, XG4 sub-triggers, retirements, multiple testing (R6)."""
 import csv
+from datetime import datetime
 import math
+import re
 import sys
 
 import numpy as np
@@ -17,26 +19,60 @@ if str(_MAINBOARD_DIR) not in sys.path:
     sys.path.insert(0, str(_MAINBOARD_DIR))
 
 
-def load_xg3_sample(config):
-    rel = config["xg3_fixed_sample"]["relative_csv"]
-    path = REPO_ROOT / rel
-    if not path.exists():
-        return []
-    rows = []
-    with path.open(encoding="utf-8-sig", newline="") as fh:
-        for row in csv.DictReader(fh):
-            sym = row.get("symbol")
-            if not sym:
-                continue
-            rank = int(row.get("rank") or len(rows) + 1)
-            rows.append(dict(
-                strategy="XG3", scope="mainboard", variant="fixed_20261218",
-                variant_key="XG3_fixed_20261218", kind="fixed_real_list",
-                signal_date=int(config["xg3_fixed_sample"]["signal_date"]),
-                symbol=sym, priority=rank, is_active=True, is_st_current=False,
-                has_holder=True, board="SH_MAIN",
-            ))
-    return rows
+def load_xg3_sample(config: dict) -> list[dict]:
+    """Load a non-empty, ranked mainboard sample or raise ValueError.
+
+    Dates must be real YYYYMMDD dates no later than asof; both symbols and
+    positive integer ranks are unique. CSV syntax and row widths are checked.
+    """
+    try:
+        settings = config["xg3_fixed_sample"]
+        signal_date = settings["signal_date"]
+        asof = config["asof"]
+        for value in (signal_date, asof):
+            if isinstance(value, bool) or not re.fullmatch(r"[0-9]{8}", str(value)):
+                raise ValueError("XG3 dates must use YYYYMMDD")
+            datetime.strptime(str(value), "%Y%m%d")
+        if int(signal_date) > int(asof):
+            raise ValueError("XG3 signal_date must be <= asof")
+        if int(signal_date) < int(config.get("lookback_start", 0)):
+            raise ValueError("XG3 signal_date must be >= lookback_start")
+        rel = settings["relative_csv"]
+        if not isinstance(rel, str) or not rel.strip():
+            raise ValueError("XG3 relative_csv must be a non-empty path")
+        path = REPO_ROOT / rel
+        rows = []
+        symbols, ranks = set(), set()
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh, strict=True)
+            fields = reader.fieldnames
+            if (not fields or not {"symbol", "rank"}.issubset(fields)
+                    or len(fields) != len(set(fields))):
+                raise ValueError("XG3 CSV requires unique symbol and rank columns")
+            for row in reader:
+                if None in row or any(value is None for value in row.values()):
+                    raise ValueError("XG3 CSV has an invalid row width")
+                sym, rank_text = row["symbol"], row["rank"]
+                if not re.fullmatch(r"(?:sh60[0-9]{4}|sz00[0-9]{4})", sym):
+                    raise ValueError("XG3 symbol must be a Shanghai/Shenzhen mainboard symbol")
+                if not re.fullmatch(r"[1-9][0-9]*", rank_text):
+                    raise ValueError("XG3 rank must be a positive integer")
+                rank = int(rank_text)
+                if sym in symbols or rank in ranks:
+                    raise ValueError("XG3 symbols and ranks must be unique")
+                symbols.add(sym)
+                ranks.add(rank)
+                rows.append(dict(
+                    strategy="XG3", scope="mainboard", variant="fixed_20261218",
+                    variant_key="XG3_fixed_20261218", kind="fixed_real_list",
+                    signal_date=int(signal_date), symbol=sym, priority=rank,
+                    is_active=True, is_st_current=False, has_holder=True,
+                    board="SH_MAIN" if sym.startswith("sh") else "SZ_MAIN"))
+        if not rows:
+            raise ValueError("XG3 CSV sample must not be empty")
+        return rows
+    except (OSError, UnicodeError, csv.Error, KeyError, TypeError) as exc:
+        raise ValueError(f"invalid XG3 fixed sample: {exc}") from exc
 
 
 def _xg3_benchmarks(index_bars, index_close, calendar, sig_date, entry_day,
@@ -94,8 +130,6 @@ def _xg3_benchmarks(index_bars, index_close, calendar, sig_date, entry_day,
 
 def evaluate_xg3_fixed(scan, config):
     sample = load_xg3_sample(config)
-    if not sample:
-        return [], dict(error="fixed sample CSV not found")
     stock_map = scan["stock_map"]
     calendar = scan["calendar"]
     index_close = scan["index_close"]
@@ -104,7 +138,9 @@ def evaluate_xg3_fixed(scan, config):
     sig_date = int(config["xg3_fixed_sample"]["signal_date"])
     portfolio_cfg = portfolio_settings(config)
     recovery = float(config.get("delisting_recovery_rate", 1.0))
-    sig_pos = calendar.index(sig_date) if sig_date in calendar else -1
+    if sig_date not in calendar:
+        raise ValueError("XG3 signal_date is absent from the scan calendar")
+    sig_pos = calendar.index(sig_date)
     entry_day = int(calendar[sig_pos + 1]) if 0 <= sig_pos + 1 < len(calendar) else None
     planned_exit = (int(calendar[sig_pos + int(config["xg3_holding_days"])])
                     if 0 <= sig_pos + int(config["xg3_holding_days"]) < len(calendar) else None)
@@ -778,7 +814,8 @@ def bootstrap_block_length_sensitivity(scan, config):
                 continue
             sim = simulate_with_boundary_purge(
                 sub, scan["stock_map"], calendar, wstart, wend, cost,
-                holding, capacity, portfolio_cfg, False, limit_policy_mode=limit_mode)
+                holding, capacity, portfolio_cfg, False, limit_policy_mode=limit_mode,
+                delisting_recovery_rate=float(config.get("delisting_recovery_rate", 1.0)))
             nav = np.array([float(r["nav"]) for r in sim["nav"]], dtype=float)
             if len(nav) < 3:
                 continue

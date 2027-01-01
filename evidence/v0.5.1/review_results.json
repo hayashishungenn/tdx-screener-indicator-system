@@ -1,0 +1,62 @@
+{
+  "version": "v0.5.1",
+  "date": "2027-01-01",
+  "engineering_acceptance": "BLOCKED",
+  "latest_full_regression": "final_recheck_results.json",
+  "independent_review": {
+    "T04_T07": {
+      "role": "a-share-quant-analyst",
+      "mode": "read_only",
+      "pit_windows": "No omitted configured, enabled walk-forward or effectively-enabled XG3 evaluation range found; strict blocking precedes portfolio evaluation.",
+      "finding": "XG3 signal_date earlier than lookback_start reached scan_all before failing.",
+      "resolution": "Closed after preflight check in load_xg3_sample and independent in-memory verification: exit 2, XG3_INPUT_INVALID, scan_calls=0, evaluation_calls=0.",
+      "red_log": "xg3_range_red.txt",
+      "green_log": "xg3_range_green.txt",
+      "focused_tests_passed": 3,
+      "original_181_test_methods": "identities retained; AST unchanged"
+    },
+    "T01_T03": {
+      "independent_role": "code-reviewer",
+      "independent_status": "UNAVAILABLE",
+      "reason": "Two agent turns failed without a final review result; no independent approval claimed.",
+      "fallback": "coordinator read-only code and test review",
+      "coverage": [
+        "nonempty freeze schema and controlled formula identities/hashes",
+        "recovery parameter propagation in runner, walkforward, diagnostics and CLI trace",
+        "annual simulation content signature and cache-hit/fresh equivalence",
+        "existing test identity and AST preservation"
+      ],
+      "coordinator_new_findings": []
+    }
+  },
+  "open_blocker": {
+    "file": "research/backtest/test_r5_fixes.py",
+    "lines": [631, 653],
+    "expected_historical_value": "v2.5.0-R6",
+    "current_required_active_value": "v0.5.1",
+    "actual_first_assertion_result": "FAILED",
+    "second_assertion": "not reached after first failure; same literal contract",
+    "scope_expansion_approved": false,
+    "file_modified": false,
+    "requested_decision": "Authorize only the two version-literal updates and document that exception; otherwise retain blocked acceptance."
+  },
+  "git_preflight": {
+    "head": "9534d910cda3d8260f8d786938eb5544f1f41ead",
+    "branch": "main",
+    "upstream": "origin/main",
+    "remote_visibility": "PUBLIC",
+    "remote_main_equals_local_head": true,
+    "unconfirmed_workflow_or_deployment_files_found": false,
+    "active_local_hooks_found": false,
+    "commit": "NOT_RUN: acceptance blocked",
+    "push": "NOT_RUN: acceptance blocked"
+  },
+  "qualification_status": "HOLD",
+  "not_performed": [
+    "production formula client compilation",
+    "new historical PIT data collection",
+    "full-market multi-year backtest",
+    "clean-machine dependency installation",
+    "full SHA-256 of external real database"
+  ]
+}

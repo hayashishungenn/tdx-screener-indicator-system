@@ -1,0 +1,599 @@
+Appended complete RED rerun; initial log redaction failed due to invalid PowerShell regex; original content retained.
+cwd=research/backtest; command=<PYTHON_3_12_12> -B -m unittest -v test_r1_cli test_r3_cli; timeout=120000ms
+test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) ... 
+  test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) (files={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797', '01_个股与ETF指标/02_个股深坑超跌副图.txt': 'b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380', '01_个股与ETF指标/03_个股量价共振副图.txt': '5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8', '01_个股与ETF指标/04_个股观察池评分_BYPF.txt': 'a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa', '02_指数指标/01_指数波浪缠论主图.txt': 'cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e', '02_指数指标/02_指数自适应深坑副图.txt': '2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36', '03_选股策略/01_深坑重拳.txt': '1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a', '03_选股策略/02_深坑波段底.txt': 'f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf', '03_选股策略/03_观察池选股.txt': '84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125'}) ... FAIL
+  test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) (files={'README.md': '6ad24dd38bfd97cc4c1476712315f8074f0be696489d9efa83ba7725b96a5f5d'}) ... FAIL
+test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) ... FAIL
+test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) ... 
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={}) ... FAIL
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'files': {}}) ... FAIL
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value=[]) ... FAIL
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value=None) ... FAIL
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value='invalid') ... ERROR
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797', '01_个股与ETF指标/02_个股深坑超跌副图.txt': 'b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380', '01_个股与ETF指标/03_个股量价共振副图.txt': '5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8', '01_个股与ETF指标/04_个股观察池评分_BYPF.txt': 'a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa', '02_指数指标/01_指数波浪缠论主图.txt': 'cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e', '02_指数指标/02_指数自适应深坑副图.txt': '2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36', '03_选股策略/01_深坑重拳.txt': '1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a', '03_选股策略/02_深坑波段底.txt': 'f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf', '03_选股策略/03_观察池选股.txt': '84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125'}) ... FAIL
+  test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'<USER_HOME>\\AppData\\Local\\Temp\\tmpz10713k8\\arbitrary.txt': 'aca0fab4342c88bcdb412955dd8ab56ee610d0e84ca75ae8cea3dde9f35dfe58'}) ... FAIL
+test_config_copy_cannot_change_controlled_baseline (test_r1_cli.FrozenInputTests.test_config_copy_cannot_change_controlled_baseline) ... ERROR
+test_config_rejects_duplicate_normalized_formula_paths (test_r1_cli.FrozenInputTests.test_config_rejects_duplicate_normalized_formula_paths) ... FAIL
+test_default_checks_all_ten_controlled_formulas (test_r1_cli.FrozenInputTests.test_default_checks_all_ten_controlled_formulas) ... ok
+test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) ... 
+  test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={}) ... FAIL
+  test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={'files': {}}) ... FAIL
+  test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797'}) ... FAIL
+test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) ... 
+  test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) (bad={}) ... FAIL
+  test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) (bad=None) ... FAIL
+test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) ... FAIL
+test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) ... 
+  test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='./extra.txt') ... FAIL
+  test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='folder/../extra.txt') ... FAIL
+  test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='EXTRA.TXT') ... FAIL
+  test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='folder\\..\\extra.txt') ... FAIL
+  test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='<USER_HOME>\\AppData\\Local\\Temp\\tmpdb89yczp\\extra.txt') ... FAIL
+test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) ... FAIL
+test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) ... 
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': {}}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': []}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest=[]) ... ERROR
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest=None) ... ERROR
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest='invalid') ... ERROR
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': None}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': 'invalid'}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [None]}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [{}]}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [{'path': 'README.md'}]}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': {'': '0000000000000000000000000000000000000000000000000000000000000000'}}) ... ERROR
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'README.md': 'not-a-hash'}) ... FAIL
+  test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'version': 'v0.5.1', 'note': 'metadata only'}) ... FAIL
+test_manifest_rejects_wrong_hash_missing_file_and_directory (test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory) ... 
+  test_manifest_rejects_wrong_hash_missing_file_and_directory (test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory) (path='.') ... ERROR
+test_manifest_valid_additional_mapping_list_and_flat_forms (test_r1_cli.FrozenInputTests.test_manifest_valid_additional_mapping_list_and_flat_forms) ... ok
+test_cli_synthetic_end_to_end_and_no_overwrite (test_r1_cli.SyntheticCliTests.test_cli_synthetic_end_to_end_and_no_overwrite) ... ok
+test_cli_truncated_prefix_signal_counts_match (test_r1_cli.SyntheticCliTests.test_cli_truncated_prefix_signal_counts_match) ... ok
+test_r3_config_narrowing_is_exact_and_xg4_diag_written (test_r3_cli.R3CliNarrowingTests.test_r3_config_narrowing_is_exact_and_xg4_diag_written) ... ok
+test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) ... 
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_empty') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_nested_empty') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_partial') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_malformed') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_empty') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_empty_files') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_malformed') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_duplicate') ... FAIL
+  test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_incomplete') ... FAIL
+test_valid_additional_manifest_and_required_formulas_both_recorded (test_r3_cli.R3FreezeContractTests.test_valid_additional_manifest_and_required_formulas_both_recorded) ... ok
+test_r3_real_sh000300_27_targets_and_core_proxy_prefix (test_r3_cli.R3RealIndexAuditTests.test_r3_real_sh000300_27_targets_and_core_proxy_prefix) ... ok
+
+======================================================================
+ERROR: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value='invalid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 196, in verify_frozen_formulas
+    for rel, expected in expected_map.items():
+                         ^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'items'
+
+======================================================================
+ERROR: test_config_copy_cannot_change_controlled_baseline (test_r1_cli.FrozenInputTests.test_config_copy_cannot_change_controlled_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 188, in test_config_copy_cannot_change_controlled_baseline
+    self.assertEqual(verify_frozen_formulas({})["count"], 10)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 210, in verify_frozen_formulas
+    raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+research_cli.CliError: frozen production formula hash mismatch
+
+======================================================================
+ERROR: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 225, in check_freeze_manifest
+    base = manifest.get("base")
+           ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 225, in check_freeze_manifest
+    base = manifest.get("base")
+           ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest='invalid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 225, in check_freeze_manifest
+    base = manifest.get("base")
+           ^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': {'': '0000000000000000000000000000000000000000000000000000000000000000'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 251, in check_freeze_manifest
+    actual = sha256_file(p)
+             ^^^^^^^^^^^^^^
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 76, in sha256_file
+    with open(path, "rb") as fh:
+         ^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'D:\\Projects\\tdx-screener-indicator-system'
+
+======================================================================
+ERROR: test_manifest_rejects_wrong_hash_missing_file_and_directory (test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory) (path='.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 282, in test_manifest_rejects_wrong_hash_missing_file_and_directory
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 136, in assert_freeze_error
+    func(*args)
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 251, in check_freeze_manifest
+    actual = sha256_file(p)
+             ^^^^^^^^^^^^^^
+  File "D:\Projects\tdx-screener-indicator-system\research_cli.py", line 76, in sha256_file
+    with open(path, "rb") as fh:
+         ^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '<USER_HOME>\\AppData\\Local\\Temp\\tmp5axk82o3'
+
+======================================================================
+FAIL: test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) (files={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797', '01_个股与ETF指标/02_个股深坑超跌副图.txt': 'b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380', '01_个股与ETF指标/03_个股量价共振副图.txt': '5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8', '01_个股与ETF指标/04_个股观察池评分_BYPF.txt': 'a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa', '02_指数指标/01_指数波浪缠论主图.txt': 'cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e', '02_指数指标/02_指数自适应深坑副图.txt': '2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36', '03_选股策略/01_深坑重拳.txt': '1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a', '03_选股策略/02_深坑波段底.txt': 'f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf', '03_选股策略/03_观察池选股.txt': '84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 295, in test_complete_manifest_requires_entire_controlled_formula_baseline
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) (files={'README.md': '6ad24dd38bfd97cc4c1476712315f8074f0be696489d9efa83ba7725b96a5f5d'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 295, in test_complete_manifest_requires_entire_controlled_formula_baseline
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 306, in test_complete_manifest_requires_entire_controlled_formula_baseline
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'files': {}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797', '01_个股与ETF指标/02_个股深坑超跌副图.txt': 'b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380', '01_个股与ETF指标/03_个股量价共振副图.txt': '5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8', '01_个股与ETF指标/04_个股观察池评分_BYPF.txt': 'a315c09f80c3d48d1bd1b417fa3111e5c74b12f4a40b34a14912d972c38218aa', '02_指数指标/01_指数波浪缠论主图.txt': 'cd2ce9d11c13684b3aa0316af64ac221338c3b22d8f5ff23e5067904d380775e', '02_指数指标/02_指数自适应深坑副图.txt': '2492226bd7163ada1613b2bb53761567b09635ef6466b391abfa5ad64a742f36', '03_选股策略/01_深坑重拳.txt': '1f8f3ab86a193b0a406e1933b7ed8af3ec5479f7aa14862b0a4a1f0753c2081a', '03_选股策略/02_深坑波段底.txt': 'f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf', '03_选股策略/03_观察池选股.txt': '84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) (value={'<USER_HOME>\\AppData\\Local\\Temp\\tmpz10713k8\\arbitrary.txt': 'aca0fab4342c88bcdb412955dd8ab56ee610d0e84ca75ae8cea3dde9f35dfe58'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 163, in test_config_cannot_empty_shrink_or_replace_required_baseline
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_config_rejects_duplicate_normalized_formula_paths (test_r1_cli.FrozenInputTests.test_config_rejects_duplicate_normalized_formula_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 170, in test_config_rejects_duplicate_normalized_formula_paths
+    self.assert_freeze_error(verify_frozen_formulas,
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 180, in test_loaded_override_is_validated_without_repairing_missing_entries
+    self.assert_freeze_error(verify_frozen_formulas, load_config(path))
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={'files': {}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 180, in test_loaded_override_is_validated_without_repairing_missing_entries
+    self.assert_freeze_error(verify_frozen_formulas, load_config(path))
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) (value={'01_个股与ETF指标/01_个股穿越牛熊主图.txt': 'aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 180, in test_loaded_override_is_validated_without_repairing_missing_entries
+    self.assert_freeze_error(verify_frozen_formulas, load_config(path))
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) (bad={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 247, in test_manifest_never_silently_drops_bad_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) (bad=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 247, in test_manifest_never_silently_drops_bad_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 250, in test_manifest_never_silently_drops_bad_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='./extra.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 265, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='folder/../extra.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 265, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='EXTRA.TXT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 265, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='folder\\..\\extra.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 265, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) (alias='<USER_HOME>\\AppData\\Local\\Temp\\tmpdb89yczp\\extra.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 265, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 269, in test_manifest_rejects_duplicate_normalized_paths_and_json_keys
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': {}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': 'invalid'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [None]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [{}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'files': [{'path': 'README.md'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'README.md': 'not-a-hash'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) (manifest={'version': 'v0.5.1', 'note': 'metadata only'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 211, in test_manifest_rejects_empty_malformed_and_invalid_entries
+    self.assert_freeze_error(check_freeze_manifest, path)
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r1_cli.py", line 135, in assert_freeze_error
+    with self.assertRaises(CliError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CliError not raised
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_nested_empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_partial')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='config_malformed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_empty_files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_malformed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+======================================================================
+FAIL: test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) (case='manifest_incomplete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Projects\tdx-screener-indicator-system\research\backtest\test_r3_cli.py", line 126, in test_invalid_freeze_inputs_exit_four_before_opening_or_writing
+    self.assertEqual(result.returncode, 4, result.stderr + result.stdout)
+AssertionError: 3 != 4 : {"error_code": "DB_READONLY_OPEN_FAILED", "exit_code": 3, "message": "read-only database open failed", "detail": {"db": "<USER_HOME>\\AppData\\Local\\Temp\\tmpw6c4b8ha\\not_opened.db", "error": "file is not a database"}}
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 24.202s
+
+FAILED (failures=41, errors=7)
+process_exit_code=1

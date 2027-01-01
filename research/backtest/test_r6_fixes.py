@@ -7,6 +7,7 @@ import sys
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -226,6 +227,208 @@ class R6ProbeDTests(unittest.TestCase):
         self.assertEqual(by_sym["sh600002"]["status"], "到期")
         self.assertEqual(by_sym["sh600003"]["status"], "退市强平")
         self.assertAlmostEqual(by_sym["sh600003"]["net_return_pct"], -60.0, places=4)
+
+
+class RecoveryPropagationTests(unittest.TestCase):
+    def case(self, rate):
+        cal = [20240102, 20240103, 20240104, 20240105, 20240108, 20240109]
+        sd = make_sd("sh600001", cal[:3], [10.0, 10.0, 8.0],
+                     raw_opens=[1000, 1000, 800], raw_closes=[1000, 1000, 800],
+                     raw_lows=[1000, 1000, 800], refs=[1000, 1000, 800],
+                     status="delisted")
+        rec = dict(sig(cal[0], "sh600001"), strategy="XG1", variant_key="XG1_main")
+        cfg = copy.deepcopy(DEFAULT_CONFIG)
+        cfg.update(asof=cal[-1], start_date=cal[0], holding_days=3, purge_days=0,
+                   embargo_days=0, max_defer_days=0, default_capacity=1,
+                   capacities=[1], delisting_recovery_rate=rate,
+                   windows={"full_2016_2026": [cal[0], cal[-1]]},
+                   cost_scenarios={"baseline": dict(COST_GROSS)},
+                   bootstrap={"resamples": 5, "block_length": 1, "seed": 7})
+        cfg["walk_forward"] = dict(enabled=True, variants=["XG1_main"],
+                                   capacity=1, cost_scenario="baseline")
+        cov = dict(historical_st_coverage=0.0, historical_margin_coverage=0.0,
+                   historical_margin_note="unknown", historical_free_float_coverage=0.0,
+                   gbbq_lagging_share=0.0)
+        scan = dict(signals=[rec], stock_map={"sh600001": sd.to_exec()}, calendar=cal,
+                    index_close={d: 100.0 for d in cal}, coverage=cov, index_bars={})
+        return scan, cfg
+
+    def test_boundary_wrapper_matches_complete_direct_execution(self):
+        from research.backtest.config import portfolio_settings
+        from research.backtest.walkforward import simulate_with_boundary_purge
+        for rate, expected in ((1.0, -20.0), (0.5, -60.0), (0.0, -100.0)):
+            for purge in (False, True):
+                with self.subTest(rate=rate, purge=purge):
+                    scan, cfg = self.case(rate)
+                    direct = run_portfolio(scan["signals"], scan["stock_map"],
+                        scan["calendar"], cfg["start_date"], cfg["asof"], COST_GROSS,
+                        capacity=1, holding_days=3, delisting_recovery_rate=rate,
+                        **portfolio_settings(cfg))
+                    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+                        scan["calendar"], cfg["start_date"], cfg["asof"], COST_GROSS,
+                        3, 1, portfolio_settings(cfg), purge, delisting_recovery_rate=rate)
+                    self.assertAlmostEqual(result["trades"][0]["net_return_pct"], expected)
+                    # The wrapper adds a diagnostic horizon to completed trades only.
+                    for trade in result["trades"]:
+                        trade.pop("actual_exit_horizon", None)
+                    self.assertEqual(result["trades"], direct[0])
+                    self.assertEqual(result["nav"], direct[1])
+
+    def test_summary_regimes_capacity_and_limit_layers_use_configured_recovery(self):
+        from research.backtest.runner import evaluate_all, limit_policy_sensitivity
+        for rate, expected in ((1.0, -20.0), (0.5, -60.0), (0.0, -100.0)):
+            with self.subTest(rate=rate):
+                scan, cfg = self.case(rate)
+                rows, capacity, _ = evaluate_all(scan, cfg, progress=False)
+                layers, _ = limit_policy_sensitivity(scan, cfg)
+                self.assertTrue(rows)
+                self.assertTrue(capacity)
+                self.assertTrue(layers)
+                for row in rows + capacity + layers:
+                    self.assertAlmostEqual(row["net_mean_pct"], expected, places=4)
+                    self.assertAlmostEqual(row["delisting_recovery_rate"], rate)
+
+    def test_annual_uncached_walkforward_and_trace_use_configured_recovery(self):
+        from research.backtest.walkforward import evaluate_walk_forward
+        from research_cli import build_trace
+        fold = dict(fold_id="test", mode="purged_walk_forward", fold_index=0,
+                    train_start_rolling=20230101, train_end_rolling=20231201,
+                    train_rows_rolling=10, train_start_expanding=20230101,
+                    train_end_expanding=20231201, train_rows_expanding=10,
+                    train_start=20230101, train_end=20231201, train_rows=10,
+                    valid_start=20231204, valid_end=20231229, valid_rows=10,
+                    test_start=20240102, test_end=20240109, test_rows=6,
+                    test_days_planned=6, partial_final_fold=False,
+                    purge_horizon_days=3, purge_gap=3)
+        for rate, expected in ((1.0, -20.0), (0.5, -60.0), (0.0, -100.0)):
+            with self.subTest(rate=rate):
+                scan, cfg = self.case(rate)
+                annual = annual_performance(scan, cfg)
+                self.assertAlmostEqual(annual[0]["net_mean_pct"], expected, places=4)
+                self.assertAlmostEqual(annual[0]["delisting_recovery_rate"], rate)
+                with patch("research.backtest.walkforward.build_walk_forward_folds", return_value=[fold]):
+                    rows, _ = evaluate_walk_forward(scan, cfg)
+                self.assertAlmostEqual(rows[0]["net_mean_pct"], expected, places=4)
+                self.assertAlmostEqual(rows[0]["delisting_recovery_rate"], rate)
+                trace = build_trace(scan, cfg)
+                self.assertAlmostEqual(trace["trades"][0]["net_return_pct"], expected)
+                self.assertAlmostEqual(trace["trades"][0]["delisting_recovery_rate"], rate)
+                nav = next(iter(trace["nav_by_key"].values()))
+                self.assertAlmostEqual(nav[-1]["cash"], 0.8 * rate)
+                self.assertEqual(trace["trades"][0]["exit_date"], 20240105)
+
+
+class AnnualCacheIsolationTests(unittest.TestCase):
+    def case(self):
+        scan, cfg = RecoveryPropagationTests.case(self, 1.0)
+        cal = scan["calendar"]
+        sd = make_sd("sh600001", cal, [10.0] * len(cal))
+        scan["stock_map"] = {"sh600001": sd.to_exec()}
+        cfg["holding_days"] = 2
+        cfg["cost_scenarios"]["high"] = dict(COST_GROSS, buy_fee_pct=10.0, sell_fee_pct=10.0)
+        return scan, cfg
+
+    def assert_cached_equals_fresh(self, scan, cfg):
+        fresh = dict(scan)
+        fresh.pop("_annual_cache", None)
+        self.assertEqual(annual_performance(scan, cfg), annual_performance(fresh, cfg))
+
+    def test_cost_capacity_matrix_and_default_cache_reuse(self):
+        from research.backtest.runner import evaluate_all
+        from research.backtest.walkforward import run_portfolio as execute
+        scan, cfg = self.case()
+        evaluate_all(scan, cfg, progress=False)
+        for cost in ("baseline", "high"):
+            for capacity in (1, 2):
+                with self.subTest(cost=cost, capacity=capacity):
+                    cfg["walk_forward"].update(cost_scenario=cost, capacity=capacity)
+                    self.assert_cached_equals_fresh(scan, cfg)
+                    if cost == "high" and capacity == 1:
+                        self.assertAlmostEqual(annual_performance(scan, cfg)[0]["nav_year_return_pct"],
+                                               -18.1818, places=4)
+        cfg["walk_forward"].update(cost_scenario="baseline", capacity=1)
+        with patch("research.backtest.walkforward.run_portfolio", wraps=execute) as call:
+            annual_performance(scan, cfg)
+            call.assert_not_called()
+        cached = scan["_annual_cache"]["XG1_main"]
+        direct_trades, direct_nav = execute(scan["signals"], scan["stock_map"], scan["calendar"],
+            cfg["start_date"], cfg["asof"], cfg["cost_scenarios"]["baseline"],
+            capacity=1, holding_days=2)
+        self.assertEqual(cached["nav"], direct_nav)
+        self.assertEqual([{k: v for k, v in t.items() if k != "actual_exit_horizon"}
+                          for t in cached["trades"]], direct_trades)
+
+    def test_each_cost_capacity_pair_matches_complete_trades_and_nav(self):
+        from research.backtest.config import portfolio_settings
+        from research.backtest.runner import evaluate_all
+        from research.backtest.walkforward import run_portfolio as execute
+        for cost_name in ("baseline", "high"):
+            for capacity in (1, 2):
+                with self.subTest(cost=cost_name, capacity=capacity):
+                    scan, cfg = self.case()
+                    cost = cfg["cost_scenarios"][cost_name]
+                    cfg["cost_scenarios"] = {cost_name: cost}
+                    cfg["default_capacity"] = capacity
+                    cfg["walk_forward"].update(cost_scenario=cost_name, capacity=capacity)
+                    evaluate_all(scan, cfg, progress=False)
+                    cached = scan["_annual_cache"]["XG1_main"]
+                    trades, nav = execute(scan["signals"], scan["stock_map"], scan["calendar"],
+                        cfg["start_date"], cfg["asof"], cost, capacity=capacity,
+                        holding_days=2, delisting_recovery_rate=1.0, **portfolio_settings(cfg))
+                    self.assertEqual(cached["nav"], nav)
+                    self.assertEqual([{k: v for k, v in t.items() if k != "actual_exit_horizon"}
+                                      for t in cached["trades"]], trades)
+                    with patch("research.backtest.walkforward.run_portfolio", wraps=execute) as call:
+                        annual_performance(scan, cfg)
+                        call.assert_not_called()
+                    self.assert_cached_equals_fresh(scan, cfg)
+
+    def test_same_cost_name_and_reused_scan_configuration_changes_recompute(self):
+        from research.backtest.runner import evaluate_all
+        mutations = [
+            lambda cfg: cfg["cost_scenarios"]["baseline"].update(buy_fee_pct=10.0, sell_fee_pct=10.0),
+            lambda cfg: cfg["walk_forward"].update(capacity=2),
+            lambda cfg: cfg.update(holding_days=4),
+            lambda cfg: cfg.update(delisting_recovery_rate=0.5),
+            lambda cfg: cfg.update(limit_policy="conservative"),
+            lambda cfg: cfg["windows"]["full_2016_2026"].__setitem__(0, 20240103),
+            lambda cfg: cfg["portfolio_allocation"].update(mode="fixed_slot"),
+            lambda cfg: cfg["portfolio_allocation"].update(min_commission_yuan=0.01),
+        ]
+        from research.backtest.walkforward import run_portfolio as execute
+        for index, mutate in enumerate(mutations):
+            with self.subTest(mutation=index):
+                scan, cfg = self.case()
+                evaluate_all(scan, cfg, progress=False)
+                mutate(cfg)
+                with patch("research.backtest.walkforward.run_portfolio", wraps=execute) as call:
+                    annual_performance(scan, cfg)
+                    call.assert_called_once()
+                self.assert_cached_equals_fresh(scan, cfg)
+
+    def test_input_mutations_and_filtered_windows_do_not_reuse_old_nav(self):
+        from research.backtest.runner import evaluate_all
+        from research.backtest.walkforward import run_portfolio as execute
+        for change in ("signals", "prices", "calendar", "events", "filtered_window"):
+            with self.subTest(change=change):
+                scan, cfg = self.case()
+                if change == "filtered_window":
+                    cfg["windows"] = {"train_2016_2020": [cfg["start_date"], cfg["asof"]]}
+                    cfg["capacity_window"] = "train_2016_2020"
+                    cfg["holding_days"] = 4
+                evaluate_all(scan, cfg, progress=False)
+                if change == "signals":
+                    scan["signals"][0]["signal_date"] = scan["calendar"][1]
+                elif change == "prices":
+                    scan["stock_map"]["sh600001"].close_raw[2] = 1100
+                elif change == "calendar":
+                    scan["calendar"].pop()
+                elif change == "events":
+                    scan["stock_map"]["sh600001"].ca_events[2] = [(1.0, 0.2)]
+                with patch("research.backtest.walkforward.run_portfolio", wraps=execute) as call:
+                    annual_performance(scan, cfg)
+                    call.assert_called_once()
+                self.assert_cached_equals_fresh(scan, cfg)
 
 
 class R6LotSizeAndCapitalTests(unittest.TestCase):

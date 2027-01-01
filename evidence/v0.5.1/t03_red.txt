@@ -1,0 +1,195 @@
+test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) ... 
+  test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) (cost='high', capacity=1) ... FAIL
+  test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) (cost='high', capacity=2) ... FAIL
+test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) ... ERROR
+test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) ... 
+  test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='signals') ... FAIL
+  test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='prices') ... FAIL
+  test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='calendar') ... FAIL
+  test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='events') ... FAIL
+  test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='filtered_window') ... FAIL
+test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) ... 
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=0) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=1) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=2) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=3) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=4) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=5) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=6) ... FAIL
+  test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=7) ... FAIL
+
+======================================================================
+ERROR: test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 357, in test_cost_capacity_matrix_and_default_cache_reuse
+    self.assertEqual(cached["nav"], direct_nav)
+                     ~~~~~~^^^^^^^
+TypeError: tuple indices must be integers or slices, not str
+
+======================================================================
+FAIL: test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) (cost='high', capacity=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 345, in test_cost_capacity_matrix_and_default_cache_reuse
+    self.assert_cached_equals_fresh(scan, cfg)
+  File "<repo>\research\backtest\test_r6_fixes.py", line 334, in assert_cached_equals_fresh
+    self.assertEqual(annual_performance(scan, cfg), annual_performance(fresh, cfg))
+AssertionError: Lists differ: [{'va[275 chars]ct': 0.0, 'net_median_pct': 0.0, 'nav_year_ret[160 chars]nd'}] != [{'va[275 chars]ct': -18.1818, 'net_median_pct': -18.1818, 'na[180 chars]nd'}]
+
+First differing element 0:
+{'var[274 chars]ct': 0.0, 'net_median_pct': 0.0, 'nav_year_ret[159 chars]ind'}
+{'var[274 chars]ct': -18.1818, 'net_median_pct': -18.1818, 'na[179 chars]ind'}
+
+Diff is 955 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_cost_capacity_matrix_and_default_cache_reuse (test_r6_fixes.AnnualCacheIsolationTests.test_cost_capacity_matrix_and_default_cache_reuse) (cost='high', capacity=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 345, in test_cost_capacity_matrix_and_default_cache_reuse
+    self.assert_cached_equals_fresh(scan, cfg)
+  File "<repo>\research\backtest\test_r6_fixes.py", line 334, in assert_cached_equals_fresh
+    self.assertEqual(annual_performance(scan, cfg), annual_performance(fresh, cfg))
+AssertionError: Lists differ: [{'va[275 chars]ct': 0.0, 'net_median_pct': 0.0, 'nav_year_ret[160 chars]nd'}] != [{'va[275 chars]ct': -18.1818, 'net_median_pct': -18.1818, 'na[178 chars]nd'}]
+
+First differing element 0:
+{'var[274 chars]ct': 0.0, 'net_median_pct': 0.0, 'nav_year_ret[159 chars]ind'}
+{'var[274 chars]ct': -18.1818, 'net_median_pct': -18.1818, 'na[177 chars]ind'}
+
+Diff is 947 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='signals')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 405, in test_input_mutations_and_filtered_windows_do_not_reuse_old_nav
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='prices')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 405, in test_input_mutations_and_filtered_windows_do_not_reuse_old_nav
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='calendar')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 405, in test_input_mutations_and_filtered_windows_do_not_reuse_old_nav
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='events')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 405, in test_input_mutations_and_filtered_windows_do_not_reuse_old_nav
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_input_mutations_and_filtered_windows_do_not_reuse_old_nav (test_r6_fixes.AnnualCacheIsolationTests.test_input_mutations_and_filtered_windows_do_not_reuse_old_nav) (change='filtered_window')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 405, in test_input_mutations_and_filtered_windows_do_not_reuse_old_nav
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+======================================================================
+FAIL: test_same_cost_name_and_reused_scan_configuration_changes_recompute (test_r6_fixes.AnnualCacheIsolationTests.test_same_cost_name_and_reused_scan_configuration_changes_recompute) (mutation=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 381, in test_same_cost_name_and_reused_scan_configuration_changes_recompute
+    call.assert_called_once()
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\unittest\mock.py", line 928, in assert_called_once
+    raise AssertionError(msg)
+AssertionError: Expected 'run_portfolio' to have been called once. Called 0 times.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.053s
+
+FAILED (failures=15, errors=1)

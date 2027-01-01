@@ -628,7 +628,7 @@ class R5StrategyAndDescriptionTests(unittest.TestCase):
 
     def test_p2_4_governance_description_consistency(self):
         cfg = load_config()
-        self.assertEqual(cfg["research_version"], "v2.5.0-R6")
+        self.assertEqual(cfg["research_version"], "v0.5.1")
         self.assertIn("HOLD", cfg["status"])
         self.assertEqual(cfg["delisting_recovery_rate"], 1.0)
         self.assertEqual(cfg["delisting_recovery_rates"], [1.0, 0.5, 0.0])
@@ -650,7 +650,7 @@ class R5StrategyAndDescriptionTests(unittest.TestCase):
             p.write_text('{"windows":{"last_500d":[20241205,20261225]}}', encoding="utf-8")
             c2 = load_config(p)
         self.assertEqual(list(c2["windows"].keys()), ["last_500d"])
-        self.assertEqual(c2["research_version"], "v2.5.0-R6")
+        self.assertEqual(c2["research_version"], "v0.5.1")
 
 
 class R5CliErrorAndTruncationTests(unittest.TestCase):

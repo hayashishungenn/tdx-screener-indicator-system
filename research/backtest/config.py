@@ -1,4 +1,6 @@
-"""Research backtest configuration (v2.5.0-R6 / Research Only / HOLD).
+"""Research backtest configuration (v0.5.1 / Research Only / HOLD).
+
+Historical implementation identity: v2.5.0-R6; version mapping is in the taskbook.
 
 The configuration is serialisable to JSON and frozen in an acceptance
 manifest before validation/test evaluation.  All paths are repository
@@ -20,12 +22,14 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+from types import MappingProxyType
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 STAMP_DUTY_CHANGE_DATE = 20230828
 
-FROZEN_FORMULA_HASHES = {
+# Controlled production baseline, independent of mutable business configuration.
+FROZEN_FORMULA_HASHES = MappingProxyType({
     "01_个股与ETF指标/01_个股穿越牛熊主图.txt": "aba059d1ded75a7ef2ab0fcb00fb8ef8ad8f430935065c3dbfa1901b9402d797",
     "01_个股与ETF指标/02_个股深坑超跌副图.txt": "b78d3e91feea41367674e93e0f6f00c85965aa9c0ba00403130b6f9912eed380",
     "01_个股与ETF指标/03_个股量价共振副图.txt": "5cc21f15a933a622dc47ae49c0f5b2733133059042f19be292fc51e81e876ee8",
@@ -36,10 +40,11 @@ FROZEN_FORMULA_HASHES = {
     "03_选股策略/02_深坑波段底.txt": "f60c85a5d63a5f0d2b96d56087f75ec7518af1e8f8101f676e077e78b639dedf",
     "03_选股策略/03_观察池选股.txt": "84165165854fa8aaa07a4119feef0c7e4c4dc751a243543fd6d4e7b64deb9125",
     "03_选股策略/04_急跌反包与极端深坑.txt": "9cdc782a5feafdb10d98045e6a92c2f2c622bdc9d7ada8d78888b5c85c91f39b",
-}
+})
 
 DEFAULT_CONFIG = {
-    "research_version": "v2.5.0-R6",
+    "research_version": "v0.5.1",
+    "qualification_mode": "research_proxy",
     "status": "Research Only / HOLD",
     "asof": 20261228,
     "holding_days": 20,
@@ -213,7 +218,7 @@ DEFAULT_CONFIG = {
         "legacy": "沪深非北交(含创业板/科创板)，流通市值15-500亿，股东<=15万(缺失放行)，XG1/XG2自由流通<=80亿(历史缺失记缺口)，XG4十大流通<=55%",
         "mainboard": "SH_MAIN/SZ_MAIN，流通市值<=300亿，股东<=10万(缺失排除)，非两融优先(历史缺失记缺口)；主基线为宽边界：不读取当前ST名称过滤历史样本，历史逐日ST状态统一unknown并分层",
     },
-    "frozen_formula_hashes": FROZEN_FORMULA_HASHES,
+    "frozen_formula_hashes": dict(FROZEN_FORMULA_HASHES),
     "notes": [
         "所有成本、滑点与资金分配均为研究情景假设，不代表生产实盘费率或生产资金规则。",
         "真实账户历史佣金、冲击成本、排队成交率与逐日ST限价状态本地库未知，禁止填造。",
@@ -245,6 +250,8 @@ def load_config(path=None):
     if path is not None:
         with open(path, "r", encoding="utf-8") as fh:
             override = json.load(fh)
+        if not isinstance(override, dict):
+            raise ValueError("config root must be an object")
         _merge(cfg, override)
     return cfg
 

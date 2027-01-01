@@ -1,0 +1,25 @@
+GREEN - T01 frozen input validation
+cwd=research/backtest; command=<PYTHON_3_12_12> -B -m unittest -v test_r1_cli test_r3_cli; timeout=120000ms
+test_complete_manifest_requires_entire_controlled_formula_baseline (test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline) ... ok
+test_config_cannot_empty_shrink_or_replace_required_baseline (test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline) ... ok
+test_config_copy_cannot_change_controlled_baseline (test_r1_cli.FrozenInputTests.test_config_copy_cannot_change_controlled_baseline) ... ok
+test_config_rejects_duplicate_normalized_formula_paths (test_r1_cli.FrozenInputTests.test_config_rejects_duplicate_normalized_formula_paths) ... ok
+test_default_checks_all_ten_controlled_formulas (test_r1_cli.FrozenInputTests.test_default_checks_all_ten_controlled_formulas) ... ok
+test_loaded_override_is_validated_without_repairing_missing_entries (test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries) ... ok
+test_manifest_never_silently_drops_bad_entries (test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries) ... ok
+test_manifest_rejects_duplicate_normalized_paths_and_json_keys (test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys) ... ok
+test_manifest_rejects_empty_malformed_and_invalid_entries (test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries) ... ok
+test_manifest_rejects_wrong_hash_missing_file_and_directory (test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory) ... ok
+test_manifest_valid_additional_mapping_list_and_flat_forms (test_r1_cli.FrozenInputTests.test_manifest_valid_additional_mapping_list_and_flat_forms) ... ok
+test_cli_synthetic_end_to_end_and_no_overwrite (test_r1_cli.SyntheticCliTests.test_cli_synthetic_end_to_end_and_no_overwrite) ... ok
+test_cli_truncated_prefix_signal_counts_match (test_r1_cli.SyntheticCliTests.test_cli_truncated_prefix_signal_counts_match) ... ok
+test_r3_config_narrowing_is_exact_and_xg4_diag_written (test_r3_cli.R3CliNarrowingTests.test_r3_config_narrowing_is_exact_and_xg4_diag_written) ... ok
+test_invalid_freeze_inputs_exit_four_before_opening_or_writing (test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing) ... ok
+test_valid_additional_manifest_and_required_formulas_both_recorded (test_r3_cli.R3FreezeContractTests.test_valid_additional_manifest_and_required_formulas_both_recorded) ... ok
+test_r3_real_sh000300_27_targets_and_core_proxy_prefix (test_r3_cli.R3RealIndexAuditTests.test_r3_real_sh000300_27_targets_and_core_proxy_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 24.164s
+
+OK
+process_exit_code=0

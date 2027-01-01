@@ -1,0 +1,134 @@
+test_pit_requires_measured_finite_full_coverage_and_window_proof (test_r3_cli.T05RunStatusTests.test_pit_requires_measured_finite_full_coverage_and_window_proof) ... ERROR
+test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) ... 
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='proxy') ... ERROR
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='strict') ... FAIL
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='mode') ... FAIL
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='input') ... ERROR
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='db') ... ERROR
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='missing_db') ... ERROR
+  test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='freeze') ... ERROR
+test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) ... FAIL
+test_strict_gate_assertion_failure_and_full_coverage_hold (test_r3_cli.T05RunStatusTests.test_strict_gate_assertion_failure_and_full_coverage_hold) ... FAIL
+
+======================================================================
+ERROR: test_pit_requires_measured_finite_full_coverage_and_window_proof (test_r3_cli.T05RunStatusTests.test_pit_requires_measured_finite_full_coverage_and_window_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 255, in test_pit_requires_measured_finite_full_coverage_and_window_proof
+    self.assertTrue(cli.assess_pit_qualification(good, config)["complete"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'research_cli' has no attribute 'assess_pit_qualification'
+
+======================================================================
+ERROR: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='proxy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 315, in test_real_process_statuses_and_output_refusal
+    payload = json.loads(result.stdout if code == 0 else result.stderr.strip().splitlines()[-1])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Roaming\uv\python\cpython-3.12.12-windows-x86_64-none\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='input')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 316, in test_real_process_statuses_and_output_refusal
+    self.assert_status(payload, *states)
+  File "<repo>\research\backtest\test_r3_cli.py", line 245, in assert_status
+    self.assertEqual({key: obj[key] for key in (
+                           ~~~^^^^^
+KeyError: 'execution_status'
+
+======================================================================
+ERROR: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='db')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 316, in test_real_process_statuses_and_output_refusal
+    self.assert_status(payload, *states)
+  File "<repo>\research\backtest\test_r3_cli.py", line 245, in assert_status
+    self.assertEqual({key: obj[key] for key in (
+                           ~~~^^^^^
+KeyError: 'execution_status'
+
+======================================================================
+ERROR: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='missing_db')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 316, in test_real_process_statuses_and_output_refusal
+    self.assert_status(payload, *states)
+  File "<repo>\research\backtest\test_r3_cli.py", line 245, in assert_status
+    self.assertEqual({key: obj[key] for key in (
+                           ~~~^^^^^
+KeyError: 'execution_status'
+
+======================================================================
+ERROR: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='freeze')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 316, in test_real_process_statuses_and_output_refusal
+    self.assert_status(payload, *states)
+  File "<repo>\research\backtest\test_r3_cli.py", line 245, in assert_status
+    self.assertEqual({key: obj[key] for key in (
+                           ~~~^^^^^
+KeyError: 'execution_status'
+
+======================================================================
+FAIL: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='strict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 314, in test_real_process_statuses_and_output_refusal
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 0 != 7 : 
+
+======================================================================
+FAIL: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal) (case='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 314, in test_real_process_statuses_and_output_refusal
+    self.assertEqual(result.returncode, code, result.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_real_process_statuses_and_output_refusal (test_r3_cli.T05RunStatusTests.test_real_process_statuses_and_output_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 339, in test_real_process_statuses_and_output_refusal
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 1 != 2 : {"error_code": "INTERNAL_ERROR", "exit_code": 1, "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "detail": {"traceback": "Traceback (most recent call last):\n  File \"<repo>\\research_cli.py\", line 424, in main\n    config = load_config(args.config)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\research\\backtest\\config.py\", line 249, in load_config\n    override = json.load(fh)\n               ^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"}}
+
+
+======================================================================
+FAIL: test_strict_gate_assertion_failure_and_full_coverage_hold (test_r3_cli.T05RunStatusTests.test_strict_gate_assertion_failure_and_full_coverage_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 382, in test_strict_gate_assertion_failure_and_full_coverage_hold
+    self.assertEqual(code, expected[0], stderr.getvalue())
+AssertionError: 1 != 7 : {"error_code": "INTERNAL_ERROR", "exit_code": 1, "message": "must not evaluate", "detail": {"traceback": "Traceback (most recent call last):\n  File \"<repo>\\research_cli.py\", line 460, in main\n    rows, capacity_rows, eval_sec = evaluate_all(scan, config)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: must not evaluate\n"}}
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.570s
+
+FAILED (failures=4, errors=6)
+test_pit_proof_covers_walkforward_and_effectively_enabled_xg3 (test_r3_cli.T05RunStatusTests.test_pit_proof_covers_walkforward_and_effectively_enabled_xg3) ... FAIL
+
+======================================================================
+FAIL: test_pit_proof_covers_walkforward_and_effectively_enabled_xg3 (test_r3_cli.T05RunStatusTests.test_pit_proof_covers_walkforward_and_effectively_enabled_xg3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 327, in test_pit_proof_covers_walkforward_and_effectively_enabled_xg3
+    self.assertFalse(cli.assess_pit_qualification(coverage, config)["complete"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -12,6 +12,7 @@ R6 changes:
   duplicating identical test results;
 * annual 2016-2026 performance is derived from continuous full-window NAVs.
 """
+import hashlib
 import math
 
 import numpy as np
@@ -72,7 +73,8 @@ def filter_window_signals(records, window_name, start, end, calendar,
 
 def simulate_with_boundary_purge(signals, stock_map, calendar, start, end, cost,
                                  holding_days, capacity, portfolio_cfg,
-                                 purge_enabled, limit_policy_mode="optimistic"):
+                                 purge_enabled, limit_policy_mode="optimistic",
+                                 delisting_recovery_rate=1.0):
     """Run portfolio and purge trades whose deferred exit crosses the fold."""
     cal_pos = {int(d): i for i, d in enumerate(calendar)}
     current = list(signals)
@@ -82,7 +84,8 @@ def simulate_with_boundary_purge(signals, stock_map, calendar, start, end, cost,
         trades, nav = run_portfolio(
             current, stock_map, calendar, start, end, cost,
             capacity=capacity, holding_days=holding_days,
-            limit_policy_mode=limit_policy_mode, **portfolio_cfg)
+            limit_policy_mode=limit_policy_mode,
+            delisting_recovery_rate=delisting_recovery_rate, **portfolio_cfg)
         if not purge_enabled:
             break
         pending_keys = {(int(t["signal_date"]), str(t["symbol"]))
@@ -206,6 +209,7 @@ def evaluate_walk_forward(scan, config, progress=False):
     holding = int(config["holding_days"])
     portfolio_cfg = portfolio_settings(config)
     limit_mode = str(config.get("limit_policy", "optimistic"))
+    recovery = float(config.get("delisting_recovery_rate", 1.0))
     variants = {}
     for rec in signals:
         variants.setdefault(rec["variant_key"], []).append(rec)
@@ -254,6 +258,7 @@ def evaluate_walk_forward(scan, config, progress=False):
                 purge_gap=fold["purge_gap"],
                 variant_key=vkey, strategy=meta[0], scope=meta[1],
                 cost_scenario=cost_name, capacity=capacity, limit_policy=limit_mode,
+                delisting_recovery_rate=recovery,
                 sample_blind_status="viewed_non_blind",
                 train_signal_rows=train_n, valid_signal_rows=valid_n,
                 test_signal_rows_raw=len(raw_test), test_signal_rows_evaluated=len(test_keep),
@@ -269,7 +274,7 @@ def evaluate_walk_forward(scan, config, progress=False):
             sim = simulate_with_boundary_purge(
                 test_keep, stock_map, calendar, fold["test_start"], fold["test_end"],
                 cost, holding, capacity, portfolio_cfg, True,
-                limit_policy_mode=limit_mode)
+                limit_policy_mode=limit_mode, delisting_recovery_rate=recovery)
             bench = benchmark_window(index_close, test_days)
             bench = apply_bench_cost(bench, cost)
             agg = aggregate_group(
@@ -297,6 +302,37 @@ def evaluate_walk_forward(scan, config, progress=False):
     return rows, fold_rows
 
 
+def simulation_signature(records, stock_map, calendar, start, end, cost,
+                         holding_days, capacity, portfolio_cfg, limit_mode,
+                         recovery, purge_enabled=False):
+    """Content identity for an execution, including mutable bars and events."""
+    digest = hashlib.sha256()
+
+    def add(value):
+        digest.update(type(value).__name__.encode("utf-8") + b":")
+        if isinstance(value, np.ndarray):
+            add((value.dtype.str, value.shape))
+            digest.update(np.ascontiguousarray(value).tobytes())
+        elif isinstance(value, dict):
+            for key in sorted(value, key=repr):
+                add(key)
+                add(value[key])
+        elif isinstance(value, (tuple, list)):
+            for item in value:
+                add(item)
+        elif hasattr(value, "__slots__"):
+            add({key: getattr(value, key) for key in value.__slots__})
+        else:
+            digest.update(repr(value).encode("utf-8"))
+        digest.update(b";")
+
+    add((records, calendar, int(start), int(end), cost, int(holding_days),
+         int(capacity), portfolio_cfg, limit_mode, float(recovery),
+         bool(purge_enabled), {"initial_capital": 1.0, "take_profit_pct": None}))
+    add({symbol: stock_map.get(symbol) for symbol in sorted({r["symbol"] for r in records})})
+    return digest.hexdigest()
+
+
 def annual_performance(scan, config, progress=False):
     """Natural-year 2016-2026 performance from continuous full-window NAVs."""
     wf = config.get("walk_forward") or {}
@@ -314,6 +350,7 @@ def annual_performance(scan, config, progress=False):
     holding = int(config["holding_days"])
     portfolio_cfg = portfolio_settings(config)
     limit_mode = str(config.get("limit_policy", "optimistic"))
+    recovery = float(config.get("delisting_recovery_rate", 1.0))
     windows = config.get("windows") or {}
     wname = config.get("capacity_window", "full_2016_2026")
     if wname not in windows:
@@ -334,12 +371,15 @@ def annual_performance(scan, config, progress=False):
         recs = by_variant.get(vkey, [])
         meta = VARIANT_META.get(vkey, ("XG3", "mainboard", vkey, "fixed"))
         cached = cache.get(vkey)
-        if cached is not None:
-            trades, nav_rows = cached
+        signature = simulation_signature(recs, stock_map, calendar, wstart, wend,
+            cost, holding, capacity, portfolio_cfg, limit_mode, recovery)
+        if isinstance(cached, dict) and cached.get("signature") == signature:
+            trades, nav_rows = cached["trades"], cached["nav"]
         else:
             trades, nav_rows = run_portfolio(
                 recs, stock_map, calendar, wstart, wend, cost, capacity=capacity,
-                holding_days=holding, limit_policy_mode=limit_mode, **portfolio_cfg)
+                holding_days=holding, limit_policy_mode=limit_mode,
+                delisting_recovery_rate=recovery, **portfolio_cfg)
         nav_by_date = {int(r["date"]): float(r["nav"]) for r in nav_rows}
         initial_nav = 1.0
         prev_year_nav = initial_nav
@@ -378,6 +418,7 @@ def annual_performance(scan, config, progress=False):
                 variant_key=vkey, strategy=meta[0], scope=meta[1],
                 year=int(year), window=wname, cost_scenario=cost_name,
                 capacity=capacity, limit_policy=limit_mode,
+                delisting_recovery_rate=recovery,
                 signals=len(ysignals),
                 signal_days=len({int(r["signal_date"]) for r in ysignals}),
                 completed_trades=len(ycompleted),

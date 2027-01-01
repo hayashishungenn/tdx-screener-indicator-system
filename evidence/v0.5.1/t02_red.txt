@@ -1,0 +1,130 @@
+test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) ... 
+  test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=1.0) ... ERROR
+  test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=0.5) ... FAIL
+  test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=0.0) ... FAIL
+test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) ... 
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=1.0, purge=False) ... ERROR
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=1.0, purge=True) ... ERROR
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.5, purge=False) ... ERROR
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.5, purge=True) ... ERROR
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.0, purge=False) ... ERROR
+  test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.0, purge=True) ... ERROR
+test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) ... 
+  test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=1.0) ... ERROR
+  test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=0.5) ... FAIL
+<repo>\research\backtest\metrics.py:35: RuntimeWarning: invalid value encountered in divide
+  dd = arr / peak - 1.0
+<repo>\research\backtest\metrics.py:36: RuntimeWarning: All-NaN slice encountered
+  return float(np.nanmin(dd) * 100.0)
+<repo>\research\backtest\metrics.py:651: RuntimeWarning: invalid value encountered in divide
+  nav_ret = np.diff(nav) / nav[:-1]
+  test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=0.0) ... FAIL
+
+======================================================================
+ERROR: test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 308, in test_annual_uncached_walkforward_and_trace_use_configured_recovery
+    self.assertAlmostEqual(annual[0]["delisting_recovery_rate"], rate)
+                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=1.0, purge=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=1.0, purge=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.5, purge=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.5, purge=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.0, purge=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_boundary_wrapper_matches_complete_direct_execution (test_r6_fixes.RecoveryPropagationTests.test_boundary_wrapper_matches_complete_direct_execution) (rate=0.0, purge=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 267, in test_boundary_wrapper_matches_complete_direct_execution
+    result = simulate_with_boundary_purge(scan["signals"], scan["stock_map"],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: simulate_with_boundary_purge() got an unexpected keyword argument 'delisting_recovery_rate'
+
+======================================================================
+ERROR: test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 289, in test_summary_regimes_capacity_and_limit_layers_use_configured_recovery
+    self.assertAlmostEqual(row["delisting_recovery_rate"], rate)
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'delisting_recovery_rate'
+
+======================================================================
+FAIL: test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 307, in test_annual_uncached_walkforward_and_trace_use_configured_recovery
+    self.assertAlmostEqual(annual[0]["net_mean_pct"], expected, places=4)
+AssertionError: -20.0 != -60.0 within 4 places (40.0 difference)
+
+======================================================================
+FAIL: test_annual_uncached_walkforward_and_trace_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_annual_uncached_walkforward_and_trace_use_configured_recovery) (rate=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 307, in test_annual_uncached_walkforward_and_trace_use_configured_recovery
+    self.assertAlmostEqual(annual[0]["net_mean_pct"], expected, places=4)
+AssertionError: -20.0 != -100.0 within 4 places (80.0 difference)
+
+======================================================================
+FAIL: test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 288, in test_summary_regimes_capacity_and_limit_layers_use_configured_recovery
+    self.assertAlmostEqual(row["net_mean_pct"], expected, places=4)
+AssertionError: -20.0 != -60.0 within 4 places (40.0 difference)
+
+======================================================================
+FAIL: test_summary_regimes_capacity_and_limit_layers_use_configured_recovery (test_r6_fixes.RecoveryPropagationTests.test_summary_regimes_capacity_and_limit_layers_use_configured_recovery) (rate=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r6_fixes.py", line 288, in test_summary_regimes_capacity_and_limit_layers_use_configured_recovery
+    self.assertAlmostEqual(row["net_mean_pct"], expected, places=4)
+AssertionError: -20.0 != -100.0 within 4 places (80.0 difference)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+FAILED (failures=4, errors=8)

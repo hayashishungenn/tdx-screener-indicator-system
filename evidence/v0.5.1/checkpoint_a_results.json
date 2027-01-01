@@ -1,0 +1,239 @@
+{
+  "label": "checkpoint_a",
+  "passed": true,
+  "suites": [
+    {
+      "folder": "scripts",
+      "module": "test_tdx_engine",
+      "exit_code": 0,
+      "tests": 14,
+      "skipped": false,
+      "elapsed_sec": 0.453,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_backtest_external_entries",
+      "exit_code": 0,
+      "tests": 3,
+      "skipped": false,
+      "elapsed_sec": 0.5,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_backtest_v22",
+      "exit_code": 0,
+      "tests": 3,
+      "skipped": false,
+      "elapsed_sec": 0.469,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_backtest_v23",
+      "exit_code": 0,
+      "tests": 6,
+      "skipped": false,
+      "elapsed_sec": 0.453,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_backtest_watch_pool",
+      "exit_code": 0,
+      "tests": 4,
+      "skipped": false,
+      "elapsed_sec": 0.469,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_backtest_q4_limit_streaks",
+      "exit_code": 0,
+      "tests": 1,
+      "skipped": false,
+      "elapsed_sec": 0.437,
+      "passed": true
+    },
+    {
+      "folder": "scripts",
+      "module": "test_r1_tdx_engine",
+      "exit_code": 0,
+      "tests": 5,
+      "skipped": false,
+      "elapsed_sec": 0.422,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly",
+      "module": "test_factors",
+      "exit_code": 0,
+      "tests": 4,
+      "skipped": false,
+      "elapsed_sec": 1.578,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly",
+      "module": "test_risk",
+      "exit_code": 0,
+      "tests": 4,
+      "skipped": false,
+      "elapsed_sec": 0.516,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly",
+      "module": "test_r1_factors_pit",
+      "exit_code": 0,
+      "tests": 2,
+      "skipped": false,
+      "elapsed_sec": 0.797,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly/screen",
+      "module": "test_weekly_pool",
+      "exit_code": 0,
+      "tests": 14,
+      "skipped": false,
+      "elapsed_sec": 1.562,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly/screen",
+      "module": "test_r1_fixes",
+      "exit_code": 0,
+      "tests": 3,
+      "skipped": false,
+      "elapsed_sec": 0.75,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly/screen/mainboard",
+      "module": "test_strategy",
+      "exit_code": 0,
+      "tests": 29,
+      "skipped": false,
+      "elapsed_sec": 0.234,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly/screen/mainboard",
+      "module": "test_backtest_truthfulness",
+      "exit_code": 0,
+      "tests": 7,
+      "skipped": false,
+      "elapsed_sec": 0.485,
+      "passed": true
+    },
+    {
+      "folder": "research/weekly/screen/mainboard",
+      "module": "test_r1_fixes",
+      "exit_code": 0,
+      "tests": 5,
+      "skipped": false,
+      "elapsed_sec": 0.437,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r1_portfolio",
+      "exit_code": 0,
+      "tests": 13,
+      "skipped": false,
+      "elapsed_sec": 0.438,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r1_causal_truncation",
+      "exit_code": 0,
+      "tests": 4,
+      "skipped": false,
+      "elapsed_sec": 0.203,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r1_indicators",
+      "exit_code": 0,
+      "tests": 1,
+      "skipped": false,
+      "elapsed_sec": 2.437,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r1_cli",
+      "exit_code": 0,
+      "tests": 13,
+      "skipped": false,
+      "elapsed_sec": 4.375,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r3_fixes",
+      "exit_code": 0,
+      "tests": 20,
+      "skipped": false,
+      "elapsed_sec": 3.047,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r3_cli",
+      "exit_code": 0,
+      "tests": 4,
+      "skipped": false,
+      "elapsed_sec": 19.703,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r5_fixes",
+      "exit_code": 0,
+      "tests": 16,
+      "skipped": false,
+      "elapsed_sec": 8.516,
+      "passed": true
+    },
+    {
+      "folder": "research/backtest",
+      "module": "test_r6_fixes",
+      "exit_code": 0,
+      "tests": 25,
+      "skipped": false,
+      "elapsed_sec": 0.656,
+      "passed": true
+    }
+  ],
+  "tests": 200,
+  "original_test_count": 181,
+  "current_test_identity_count": 200,
+  "missing_original_test_ids": [],
+  "syntax_checked": 112,
+  "syntax_errors": [],
+  "preservation": {
+    "unchanged_original_files": 463,
+    "changed": [
+      "docs/通达信选股与指标-v0.5.1-开发任务书.md",
+      "research/backtest/config.py",
+      "research/backtest/runner.py",
+      "research/backtest/test_r1_cli.py",
+      "research/backtest/test_r3_cli.py",
+      "research/backtest/test_r6_fixes.py",
+      "research/backtest/walkforward.py",
+      "research_cli.py"
+    ],
+    "missing": [],
+    "out_of_scope_changes": [],
+    "database_stat_unchanged": true,
+    "database_full_sha256": "not_computed",
+    "files": 480,
+    "logical_bytes": 40910608,
+    "pycache_directories": []
+  }
+}

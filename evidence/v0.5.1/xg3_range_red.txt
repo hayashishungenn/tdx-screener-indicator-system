@@ -1,0 +1,16 @@
+test_invalid_xg3_precedes_scan_in_real_process (test_r3_cli.T04Xg3CliTests.test_invalid_xg3_precedes_scan_in_real_process) ... 
+  test_invalid_xg3_precedes_scan_in_real_process (test_r3_cli.T04Xg3CliTests.test_invalid_xg3_precedes_scan_in_real_process) (case='before_lookback') ... FAIL
+
+======================================================================
+FAIL: test_invalid_xg3_precedes_scan_in_real_process (test_r3_cli.T04Xg3CliTests.test_invalid_xg3_precedes_scan_in_real_process) (case='before_lookback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\research\backtest\test_r3_cli.py", line 189, in test_invalid_xg3_precedes_scan_in_real_process
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 1 != 2 : {"execution_status": "FAILED", "validation_status": "NOT_RUN", "qualification_status": "NOT_EVALUATED", "error_code": "INTERNAL_ERROR", "exit_code": 1, "message": "no such table: trading_calendar", "detail": {"traceback": "Traceback (most recent call last):\n  File \"<repo>\\research_cli.py\", line 570, in main\n    scan = scan_all(args.db, config, sample_symbols=sample_symbols)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\research\\backtest\\runner.py\", line 41, in scan_all\n    calendar = load_calendar(con, start=int(config[\"lookback_start\"]), end=asof)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\research\\backtest\\data.py\", line 33, in load_calendar\n    return load_trading_days(con, start=start, end=end, context=\"backtest.calendar\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>\\research\\weekly\\market_calendar.py\", line 58, in load_trading_days\n    rows = con.execute(\n           ^^^^^^^^^^^^\nsqlite3.OperationalError: no such table: trading_calendar\n"}}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 2.147s
+
+FAILED (failures=1)

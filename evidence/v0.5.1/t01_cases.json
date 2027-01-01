@@ -1,0 +1,107 @@
+{
+  "task": "T01",
+  "target_version": "0.5.1",
+  "status": "T01_GREEN_NOT_FULL_STAGE_ACCEPTANCE",
+  "runtime": "Python 3.12.12",
+  "command": {
+    "cwd": "research/backtest",
+    "argv": ["<PYTHON_3_12_12>", "-B", "-m", "unittest", "-v", "test_r1_cli", "test_r3_cli"],
+    "timeout_ms": 120000,
+    "environment": {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
+  },
+  "red": {
+    "tests": 17,
+    "failures": 41,
+    "errors": 7,
+    "exit_code": 1,
+    "seconds": 24.202,
+    "log": "evidence/v0.5.1/t01_red.txt",
+    "note": "The initial redaction regex failed after tests completed. Original log header and exit code retained; a complete old-logic rerun was appended with corrected literal path redaction. No production implementation changed before this RED."
+  },
+  "green": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "seconds": 24.164,
+    "log": "evidence/v0.5.1/t01_green.txt"
+  },
+  "new_tests": [
+    "test_r1_cli.FrozenInputTests.test_default_checks_all_ten_controlled_formulas",
+    "test_r1_cli.FrozenInputTests.test_config_cannot_empty_shrink_or_replace_required_baseline",
+    "test_r1_cli.FrozenInputTests.test_config_rejects_duplicate_normalized_formula_paths",
+    "test_r1_cli.FrozenInputTests.test_loaded_override_is_validated_without_repairing_missing_entries",
+    "test_r1_cli.FrozenInputTests.test_config_copy_cannot_change_controlled_baseline",
+    "test_r1_cli.FrozenInputTests.test_manifest_rejects_empty_malformed_and_invalid_entries",
+    "test_r1_cli.FrozenInputTests.test_manifest_valid_additional_mapping_list_and_flat_forms",
+    "test_r1_cli.FrozenInputTests.test_manifest_never_silently_drops_bad_entries",
+    "test_r1_cli.FrozenInputTests.test_manifest_rejects_duplicate_normalized_paths_and_json_keys",
+    "test_r1_cli.FrozenInputTests.test_manifest_rejects_wrong_hash_missing_file_and_directory",
+    "test_r1_cli.FrozenInputTests.test_complete_manifest_requires_entire_controlled_formula_baseline",
+    "test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing",
+    "test_r3_cli.R3FreezeContractTests.test_valid_additional_manifest_and_required_formulas_both_recorded"
+  ],
+  "cli_negative_cases": {
+    "verification": "All cases executed as subprocesses and individually asserted in test_r3_cli.R3FreezeContractTests.test_invalid_freeze_inputs_exit_four_before_opening_or_writing; full method passed in GREEN.",
+    "shared_observations": {
+      "process_exit_code": 4,
+      "structured_error_code": "FROZEN_HASH_MISMATCH",
+      "structured_exit_code": 4,
+      "output_directory_created": false,
+      "database_bytes_unchanged": true,
+      "input_database": "Synthetic non-SQLite sentinel; freeze validation precedes attempted database open."
+    },
+    "inputs": [
+      {"case": "config_empty", "input": {"frozen_formula_hashes": {}}},
+      {"case": "config_nested_empty", "input": {"frozen_formula_hashes": {"files": {}}}},
+      {"case": "config_partial", "input": "First 9 of the controlled 10 formula mappings"},
+      {"case": "config_wrong_hash", "input": "All controlled paths, first expected digest replaced by 64 zeroes"},
+      {"case": "config_malformed", "input": {"frozen_formula_hashes": []}},
+      {"case": "manifest_empty", "input": {}},
+      {"case": "manifest_empty_files", "input": {"files": {}}},
+      {"case": "manifest_malformed", "input": {"files": [null]}},
+      {"case": "manifest_invalid_hash", "input": "README.md digest containing 64 non-hex g characters"},
+      {"case": "manifest_wrong_hash", "input": "README.md digest containing 64 zeroes"},
+      {"case": "manifest_duplicate", "input": "README.md and ./README.md entries with their real digest"},
+      {"case": "manifest_incomplete", "input": "scope=complete_baseline with the first 9 controlled formula mappings"}
+    ]
+  },
+  "unit_negative_coverage": {
+    "formula_configuration": ["empty mapping", "nested empty files", "empty list", "null", "invalid string", "9 of 10 formulas", "substituted expected hash", "non-hex expected hash", "arbitrary matching file instead of required formulas", "duplicate normalized path", "load_config override remains incomplete and fails", "mutable default configuration cannot mutate controlled expectations"],
+    "manifest_schema": ["empty root", "empty files mapping", "empty files list", "array root", "null root", "string root", "null files", "string files", "null list entry", "empty list entry", "missing sha256", "non-hex sha256", "numeric sha256", "empty path", "63-digit sha256", "flat malformed digest", "metadata-only root", "invalid base type", "unknown scope", "invalid JSON", "missing manifest"],
+    "manifest_entry_integrity": ["valid and invalid mixed list entries", "valid and malformed mixed flat entries", "dot path alias", "parent path alias", "case alias", "backslash alias", "absolute path alias", "duplicate literal JSON keys", "wrong digest", "missing file", "directory instead of file"],
+    "complete_baseline": ["missing formula", "README-only declaration", "rebased identically named replacement formulas"]
+  },
+  "positive_observations": {
+    "default": {"controlled_formula_count": 10, "all_hashes_match": true},
+    "additional_manifest": {"forms": ["files mapping", "files path/sha256 list", "legacy flat mapping"], "declared_file_count": 1, "all_forms_passed": true, "uppercase_digest_accepted": true},
+    "complete_manifest": {"controlled_formula_count": 10, "passed": true},
+    "additional_cli": {"exit_code": 0, "manifest_checked_count": 1, "required_formula_checked_count": 10, "all_checks_ok": true, "synthetic_database_unchanged": true},
+    "existing_cli": ["synthetic end-to-end and no-overwrite", "truncated-prefix signal counts match", "exact config narrowing and XG4 diagnostics"],
+    "real_index_audit": {"test": "test_r3_cli.R3RealIndexAuditTests.test_r3_real_sh000300_27_targets_and_core_proxy_prefix", "executed": true, "skipped": false, "targets": 27, "passed": true}
+  },
+  "interface_contract": {
+    "frozen_formula_hashes": "Optional assertion of the same complete controlled 10-formula mapping, including legacy files wrapper. Empty, partial, extra or substituted expectations fail through the frozen exit 4. Business configuration never supplies the actual required expected hashes.",
+    "manifest_default_scope": "additional; requires at least one valid declared file and checks every declaration. Production formula verification remains independent and mandatory in the CLI.",
+    "manifest_complete_scope": "scope=complete_baseline; requires all 10 repository production formula identities and controlled hashes. Extra declared files are permitted and verified.",
+    "file_identity": "Resolved absolute Windows path identity; case-insensitive and accepts either path separator. Normalized duplicates fail.",
+    "digest_format": "Exactly 64 hexadecimal characters; comparison is case-insensitive.",
+    "failure_exit": {"error_code": "FROZEN_HASH_MISMATCH", "exit_code": 4}
+  },
+  "preservation_checks": {
+    "original_test_identities_checked": 181,
+    "original_test_method_ast_bodies_identical_to_HEAD": 181,
+    "original_tests_removed": 0,
+    "original_test_assertions_changed": 0,
+    "protected_files_sha256_verified_against_T00": 269,
+    "protected_files_changed": [],
+    "production_formula_hashes_matched": 10,
+    "syntax_ast_parse_passed": ["research_cli.py", "research/backtest/config.py", "research/backtest/test_r1_cli.py", "research/backtest/test_r3_cli.py"],
+    "database": {"path": "../stockdata/a_share_prices.db", "query_only": 1, "bytes": 3427106816, "mtime_ns": 1798704336943132900, "unchanged_from_T00": true, "full_sha256": "not_computed"},
+    "concurrent_coordinator_changes": "Coordinator confirmed test_r6_fixes.py belongs to T02. CLI/config ownership returned after GREEN; subsequent coordinator changes to docs/runner/walkforward/CLI are outside this T01 writer's work."
+  },
+  "inventory_before_cases_json": {"files_excluding_git": 477, "logical_bytes": 40845305, "note": "Shared workspace snapshot includes coordinator changes; no file deletion or cleanup performed by T01 writer."},
+  "not_run": ["full 23-suite regression (coordinator-owned)", "T02 onward by this writer", "TDX client compilation", "full database SHA-256"],
+  "git": {"committed": false, "pushed": false}
+}

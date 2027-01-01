@@ -1,0 +1,49 @@
+{
+  "source_manifest": "docs/2026-12-28-v2.5.0-R6-acceptance/freeze_manifest_r6.json",
+  "historical_entries": 99,
+  "preexisting_mismatches": [
+    {
+      "path": "README.en.md",
+      "historical_sha256": "b9b6b5c801dbc7cbe00dbf882ad039c538cdbac4da3306ec40d3511b488e1691",
+      "current_sha256": "e755816b4459b45d4d01d733ff3a53259e6d921dcf384637c9e924113fb279af",
+      "classification": "previous_documentation_update"
+    },
+    {
+      "path": "README.md",
+      "historical_sha256": "1ed619086f0652ddc94e46a2dfcb03aa1e9fd5a55b8bff65b9ba0d981fcd9292",
+      "current_sha256": "6ad24dd38bfd97cc4c1476712315f8074f0be696489d9efa83ba7725b96a5f5d",
+      "classification": "previous_documentation_update"
+    },
+    {
+      "path": "research/backtest/portfolio.py",
+      "historical_sha256": "8f8f3c5c1e32b350a29a09837bc8c35ed5db879b7b4d91e1e81489b0b8f69573",
+      "current_sha256": "b1937c4b7957386268612ec355478d84fa09ca01713c7e75393a2d80bc403950",
+      "classification": "preexisting_committed_source_or_test_difference"
+    },
+    {
+      "path": "research/backtest/test_r3_cli.py",
+      "historical_sha256": "7680f7d38b371ea908ced8969e87db9960f891046a7b1c7e2ee45770719cff85",
+      "current_sha256": "a918bbe21bab7249ec2614a69c7c519ba1de88d24303489ed8b27a5d44c4c6a1",
+      "classification": "preexisting_committed_source_or_test_difference"
+    },
+    {
+      "path": "research/backtest/test_r6_fixes.py",
+      "historical_sha256": "370cb5f091ee77fc9776e18ced5306a2afdcda0c55bea6141a58b69272a347f1",
+      "current_sha256": "b01d5e59cba4cbb32b99a04f9f469efe2ef9718781bdd28223d31f52b81a662a",
+      "classification": "preexisting_committed_source_or_test_difference"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/simulate.py",
+      "historical_sha256": "23b6b81f0f9cb4666ffe0a507c688c0431447a5a8fdd6bacd66a74b8f37eb801",
+      "current_sha256": "8042897baecfe34f56088bfedfae43540ca33d94266077b7175e7ce7ab21320c",
+      "classification": "preexisting_committed_source_or_test_difference"
+    },
+    {
+      "path": "research/weekly/screen/mainboard/test_strategy.py",
+      "historical_sha256": "b69fd82ba9beed65e7d92da26fe7c6523084babf4eb292482150651f3e5b424d",
+      "current_sha256": "abca2d29d665d1251cf39cf94f5e21fe47ed875a5c5607bf77a94f9f56dd87ac",
+      "classification": "preexisting_committed_source_or_test_difference"
+    }
+  ],
+  "historical_manifest_modified": false
+}

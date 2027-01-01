@@ -14,6 +14,12 @@ import pandas as pd
 
 _ROOT = Path(__file__).resolve().parents[2]
 CLI = _ROOT / "research_cli.py"
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from research.backtest.config import FROZEN_FORMULA_HASHES, load_config  # noqa: E402
+from research_cli import (CliError, check_freeze_manifest,  # noqa: E402
+                          verify_frozen_formulas)
 
 
 def _weekdays(end, count):
@@ -122,6 +128,227 @@ def make_config(asof):
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class FrozenInputTests(unittest.TestCase):
+    def assert_freeze_error(self, func, *args):
+        with self.assertRaises(CliError) as caught:
+            func(*args)
+        self.assertEqual(caught.exception.exit_code, 4)
+        self.assertEqual(caught.exception.error_code, "FROZEN_HASH_MISMATCH")
+
+    def test_default_checks_all_ten_controlled_formulas(self):
+        for config in ({}, load_config()):
+            result = verify_frozen_formulas(config)
+            self.assertEqual(result["count"], 10)
+            self.assertEqual(len(result["checked"]), 10)
+            self.assertTrue(all(row["ok"] for row in result["checked"]))
+            self.assertEqual({Path(row["path"]).relative_to(_ROOT).as_posix()
+                              for row in result["checked"]}, set(FROZEN_FORMULA_HASHES))
+
+    def test_config_cannot_empty_shrink_or_replace_required_baseline(self):
+        required = dict(FROZEN_FORMULA_HASHES)
+        wrong = dict(required)
+        wrong[next(iter(wrong))] = "0" * 64
+        invalid = dict(required)
+        invalid[next(iter(invalid))] = "g" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "arbitrary.txt"
+            target.write_text("not a production formula", encoding="utf-8")
+            cases = [{}, {"files": {}}, [], None, "invalid",
+                     dict(list(required.items())[:-1]), wrong, invalid,
+                     {str(target): sha(target)}]
+            for value in cases:
+                with self.subTest(value=value):
+                    self.assert_freeze_error(verify_frozen_formulas,
+                                             {"frozen_formula_hashes": value})
+
+    def test_config_rejects_duplicate_normalized_formula_paths(self):
+        required = dict(FROZEN_FORMULA_HASHES)
+        first = next(iter(required))
+        required["./" + first] = required[first]
+        self.assert_freeze_error(verify_frozen_formulas,
+                                 {"frozen_formula_hashes": required})
+
+    def test_loaded_override_is_validated_without_repairing_missing_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            for value in ({}, {"files": {}}, dict(list(FROZEN_FORMULA_HASHES.items())[:1])):
+                with self.subTest(value=value):
+                    path.write_text(json.dumps({"frozen_formula_hashes": value}),
+                                    encoding="utf-8")
+                    self.assert_freeze_error(verify_frozen_formulas, load_config(path))
+
+    def test_config_copy_cannot_change_controlled_baseline(self):
+        from research.backtest.config import DEFAULT_CONFIG
+        key = next(iter(FROZEN_FORMULA_HASHES))
+        original = DEFAULT_CONFIG["frozen_formula_hashes"][key]
+        try:
+            DEFAULT_CONFIG["frozen_formula_hashes"][key] = "0" * 64
+            self.assertEqual(verify_frozen_formulas({})["count"], 10)
+            self.assert_freeze_error(verify_frozen_formulas, load_config())
+        finally:
+            DEFAULT_CONFIG["frozen_formula_hashes"][key] = original
+
+    def test_manifest_rejects_empty_malformed_and_invalid_entries(self):
+        cases = [{}, {"files": {}}, {"files": []}, [], None, "invalid",
+                 {"files": None}, {"files": "invalid"},
+                 {"files": [None]}, {"files": [{}]},
+                 {"files": [{"path": "README.md"}]},
+                 {"files": [{"path": "README.md", "sha256": "g" * 64}]},
+                 {"files": {"README.md": 123}},
+                 {"files": {"": "0" * 64}},
+                 {"files": {"README.md": "0" * 63}},
+                 {"README.md": "not-a-hash"},
+                 {"version": "v0.5.1", "note": "metadata only"},
+                 {"files": {"README.md": "0" * 64}, "base": []},
+                 {"files": {"README.md": "0" * 64}, "scope": "unknown"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            for manifest in cases:
+                with self.subTest(manifest=manifest):
+                    path.write_text(json.dumps(manifest), encoding="utf-8")
+                    self.assert_freeze_error(check_freeze_manifest, path)
+            path.write_text('{"files":', encoding="utf-8")
+            self.assert_freeze_error(check_freeze_manifest, path)
+            self.assert_freeze_error(check_freeze_manifest, Path(tmp) / "missing.json")
+
+    def test_manifest_valid_additional_mapping_list_and_flat_forms(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "extra.txt"
+            target.write_text("additional frozen evidence", encoding="utf-8")
+            digest = sha(target).upper()
+            manifests = [
+                {"base": str(root), "files": {"extra.txt": digest}},
+                {"base": str(root), "scope": "additional", "files": [
+                    {"path": "extra.txt", "sha256": digest}]},
+                {"base": str(root), "version": "v0.5.1", "extra.txt": digest},
+            ]
+            path = root / "manifest.json"
+            for manifest in manifests:
+                with self.subTest(manifest=manifest):
+                    path.write_text(json.dumps(manifest), encoding="utf-8")
+                    result = check_freeze_manifest(path)
+                    self.assertEqual(result["count"], 1)
+                    self.assertTrue(result["checked"][0]["ok"])
+
+    def test_manifest_never_silently_drops_bad_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "extra.txt"
+            target.write_text("evidence", encoding="utf-8")
+            good = {"path": "extra.txt", "sha256": sha(target)}
+            path = root / "manifest.json"
+            for bad in ({}, None, {"path": "other.txt", "sha256": "bad"}):
+                with self.subTest(bad=bad):
+                    path.write_text(json.dumps({"base": str(root), "files": [good, bad]}),
+                                    encoding="utf-8")
+                    self.assert_freeze_error(check_freeze_manifest, path)
+            path.write_text(json.dumps({"base": str(root), "extra.txt": sha(target),
+                                        "other.txt": "bad"}), encoding="utf-8")
+            self.assert_freeze_error(check_freeze_manifest, path)
+
+    def test_manifest_rejects_duplicate_normalized_paths_and_json_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "extra.txt"
+            target.write_text("evidence", encoding="utf-8")
+            digest = sha(target)
+            path = root / "manifest.json"
+            for alias in ("./extra.txt", "folder/../extra.txt", "EXTRA.TXT",
+                          "folder\\..\\extra.txt", str(target)):
+                with self.subTest(alias=alias):
+                    path.write_text(json.dumps({"base": str(root), "files": [
+                        {"path": "extra.txt", "sha256": digest},
+                        {"path": alias, "sha256": digest}]}), encoding="utf-8")
+                    self.assert_freeze_error(check_freeze_manifest, path)
+            path.write_text('{"base": ' + json.dumps(str(root)) + ', "files": {'
+                            + '"extra.txt": "' + digest + '", '
+                            + '"extra.txt": "' + digest + '"}}', encoding="utf-8")
+            self.assert_freeze_error(check_freeze_manifest, path)
+
+    def test_manifest_rejects_wrong_hash_missing_file_and_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "extra.txt"
+            target.write_text("evidence", encoding="utf-8")
+            path = root / "manifest.json"
+            for rel, digest in (("extra.txt", "0" * 64), ("missing.txt", sha(target)),
+                                (".", sha(target))):
+                with self.subTest(path=rel):
+                    path.write_text(json.dumps({"base": str(root), "files": {rel: digest}}),
+                                    encoding="utf-8")
+                    self.assert_freeze_error(check_freeze_manifest, path)
+
+    def test_complete_manifest_requires_entire_controlled_formula_baseline(self):
+        required = dict(FROZEN_FORMULA_HASHES)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            path.write_text(json.dumps({"scope": "complete_baseline", "files": required}),
+                            encoding="utf-8")
+            self.assertEqual(check_freeze_manifest(path)["count"], 10)
+            for files in (dict(list(required.items())[:-1]), {"README.md": sha(_ROOT / "README.md")}):
+                with self.subTest(files=files):
+                    path.write_text(json.dumps({"scope": "complete_baseline", "files": files}),
+                                    encoding="utf-8")
+                    self.assert_freeze_error(check_freeze_manifest, path)
+            # A rebased set of identically named arbitrary files is not the repository baseline.
+            fake_root = Path(tmp) / "fake"
+            fake_hashes = {}
+            for rel in required:
+                target = fake_root / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("replacement", encoding="utf-8")
+                fake_hashes[rel] = sha(target)
+            path.write_text(json.dumps({"scope": "complete_baseline", "base": str(fake_root),
+                                        "files": fake_hashes}), encoding="utf-8")
+            self.assert_freeze_error(check_freeze_manifest, path)
+
+
+class Xg3InputContractTests(unittest.TestCase):
+    def test_xg3_loader_rejects_invalid_samples_and_dates(self):
+        from research.backtest.diagnostics import load_xg3_sample
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.csv"
+            cfg = load_config()
+            cfg["xg3_fixed_sample"]["relative_csv"] = str(path)
+            with self.assertRaises(ValueError):
+                load_xg3_sample(cfg)
+            cases = ["", "rank,symbol\n", "symbol\nsh600001\n",
+                     "rank,symbol\n1,\n", "rank,symbol\n1,sz300001\n",
+                     "rank,symbol\n1,sh000001\n", "rank,symbol\n0,sh600001\n",
+                     "rank,symbol\nx,sh600001\n", "rank,symbol\n1.5,sh600001\n",
+                     "rank,symbol\n1,sh600001\n2,sh600001\n",
+                     "rank,symbol\n1,sh600001\n1,sz000001\n",
+                     "rank,symbol\n1,sh600001,extra\n",
+                     'rank,symbol\n1,"sh600001\n']
+            for text in cases:
+                with self.subTest(csv=text):
+                    path.write_text(text, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load_xg3_sample(cfg)
+            path.write_text("rank,symbol\n1,sh600001\n2,sz000001\n", encoding="utf-8")
+            for day in (20260230, 20261301, 20261229, True, "2026-12-18"):
+                with self.subTest(signal_date=day):
+                    cfg["xg3_fixed_sample"]["signal_date"] = day
+                    with self.assertRaises(ValueError):
+                        load_xg3_sample(cfg)
+            cfg["xg3_fixed_sample"]["signal_date"] = 20261218
+            rows = load_xg3_sample(cfg)
+            self.assertEqual([r["priority"] for r in rows], [1, 2])
+            self.assertEqual([r["board"] for r in rows], ["SH_MAIN", "SZ_MAIN"])
+            self.assertEqual(len(load_xg3_sample(load_config())), 50)
+
+    def test_xg3_calendar_absence_fails_before_portfolio(self):
+        from unittest.mock import patch
+        from research.backtest.diagnostics import evaluate_xg3_fixed
+        cfg = load_config()
+        scan = dict(stock_map={}, calendar=[20261221, 20261222], index_close={})
+        with patch("research.backtest.diagnostics.run_portfolio") as portfolio:
+            with self.assertRaisesRegex(ValueError, "calendar"):
+                evaluate_xg3_fixed(scan, cfg)
+            portfolio.assert_not_called()
 
 
 class SyntheticCliTests(unittest.TestCase):

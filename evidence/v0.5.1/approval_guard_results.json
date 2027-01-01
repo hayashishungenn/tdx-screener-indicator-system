@@ -1,0 +1,7 @@
+{
+  "approved_literal_updates": 2,
+  "unchanged_file_remainder": true,
+  "additional_assertion_mutation_rejected": true,
+  "additional_file_content_rejected": true,
+  "writes_to_test_file": false
+}

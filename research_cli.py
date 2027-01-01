@@ -1,4 +1,6 @@
-"""v2.5.0-R6 research CLI (Research Only / HOLD; read-only SQLite access).
+"""v0.5.1 research CLI (Research Only / HOLD; read-only SQLite access).
+
+Historical implementation identity: v2.5.0-R6; see the v0.5.1 taskbook mapping.
 
 Usage:
   python -B research_cli.py --db <readonly.db> --asof 20261228 \
@@ -6,21 +8,25 @@ Usage:
       [--freeze-manifest <manifest.json>] [--trace-out <trace.json>]
 
 Exit-code contract:
-  0  normal completion (all gates produced)
+  0  calculation and required assertions completed; qualification is independent
   2  config validation failure (CONFIG_INVALID_*)
   3  database read-only/open failure (DB_READONLY_OPEN_FAILED / DB_MUTATED)
   4  frozen hash mismatch (FROZEN_HASH_MISMATCH; manifest or production formulas)
   5  prefix-truncation trace mismatch (PREFIX_TRUNCATION_MISMATCH; when checked externally)
   6  regression assertion failure (REGRESSION_ASSERTION_FAILED)
+  7  strict PIT qualification blocked (PIT_QUALIFICATION_INSUFFICIENT)
   1  other explicit failure (e.g. output directory refusal)
 
 The CLI never writes to the source DB (SQLite URI mode=ro + PRAGMA query_only=ON),
-refuses to overwrite a non-empty output directory, and writes aggregate outputs
-that contain no stock codes or raw quotes.  Production formulas are read from
+refuses to overwrite a non-empty output directory, and writes mainly aggregate
+outputs. XG3 per-trade diagnostics and metadata may contain sample identifiers
+or local paths. Production formulas are read from
 the repository root and verified against frozen SHA-256 hashes.
 """
 import argparse
+from datetime import datetime
 import hashlib
+import math
 import json
 import platform
 import sqlite3
@@ -60,6 +66,9 @@ EXIT_DB = 3
 EXIT_FREEZE = 4
 EXIT_TRUNCATION = 5
 EXIT_REGRESSION = 6
+EXIT_PIT = 7
+PIT_REQUIRED_COVERAGE = ("historical_st_coverage", "historical_margin_coverage",
+                         "historical_free_float_coverage")
 
 
 class CliError(Exception):
@@ -84,8 +93,15 @@ def write_json(path, obj):
                     encoding="utf-8")
 
 
+class _ArgumentParser(argparse.ArgumentParser):
+    """Report argument failures through the same JSON contract as other inputs."""
+
+    def error(self, message: str) -> None:
+        raise CliError("CONFIG_INVALID_ARGUMENTS", EXIT_CONFIG, message)
+
+
 def parse_args(argv=None):
-    p = argparse.ArgumentParser(description="R6 research CLI (Research Only / HOLD)")
+    p = _ArgumentParser(description="v0.5.1 research CLI (Research Only / HOLD; historical v2.5.0-R6)")
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--asof", type=int, default=None)
     p.add_argument("--config", type=Path, default=None)
@@ -100,6 +116,8 @@ def validate_config(config):
     errors = []
     if not isinstance(config, dict):
         raise CliError("CONFIG_INVALID_ROOT", EXIT_CONFIG, "config root must be an object")
+    if config.get("qualification_mode", "research_proxy") not in ("research_proxy", "strict_pit"):
+        errors.append("qualification_mode must be research_proxy or strict_pit")
     windows = config.get("windows")
     if not isinstance(windows, dict) or not windows:
         errors.append("windows must be a non-empty mapping")
@@ -187,77 +205,156 @@ def validate_config(config):
         raise CliError(code, EXIT_CONFIG, "configuration validation failed", {"errors": errors})
 
 
-def verify_frozen_formulas(config):
-    expected_map = config.get("frozen_formula_hashes") or FROZEN_FORMULA_HASHES
-    if isinstance(expected_map, dict) and "files" in expected_map:
-        expected_map = expected_map["files"]
-    checked = []
-    mismatches = []
-    for rel, expected in expected_map.items():
-        p = Path(rel)
-        if not p.is_absolute():
-            p = REPO_ROOT / p
-        if not p.exists():
-            mismatches.append(dict(path=str(p), expected=expected, actual=None, reason="missing"))
-            continue
-        actual = sha256_file(p)
-        checked.append(dict(path=str(p), expected=expected, actual=actual,
-                            ok=actual.lower() == str(expected).lower()))
-        if actual.lower() != str(expected).lower():
-            mismatches.append(dict(path=str(p), expected=expected, actual=actual,
-                                   reason="hash_mismatch"))
-    if mismatches:
-        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
-                       "frozen production formula hash mismatch", {"mismatches": mismatches})
-    return dict(checked=checked, count=len(checked))
-
-
-def check_freeze_manifest(manifest_path):
-    path = Path(manifest_path)
-    if not path.exists():
-        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
-                       "frozen manifest not found", {"manifest": str(path)})
-    try:
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
-                       "frozen manifest is not valid JSON", {"error": str(exc)})
-    base = manifest.get("base")
-    base_path = Path(base) if base else REPO_ROOT
-    if not base_path.is_absolute():
-        base_path = (REPO_ROOT / base_path).resolve()
-    entries = []
-    if isinstance(manifest.get("files"), list):
-        for item in manifest["files"]:
-            if isinstance(item, dict) and item.get("path") and item.get("sha256"):
-                entries.append((item["path"], item["sha256"]))
-    elif isinstance(manifest.get("files"), dict):
-        entries.extend(manifest["files"].items())
+def _freeze_entries(files: object, base_path: Path) -> list[tuple[Path, str]]:
+    """Validate a non-empty mapping/list and resolve unique file identities."""
+    if isinstance(files, dict) and files:
+        entries = list(files.items())
+    elif isinstance(files, list) and files:
+        entries = []
+        for item in files:
+            if not isinstance(item, dict) or "path" not in item or "sha256" not in item:
+                raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                               "frozen entry must contain path and sha256")
+            entries.append((item["path"], item["sha256"]))
     else:
-        for k, v in manifest.items():
-            if k in ("generated_at", "base", "note", "version") or not isinstance(v, str):
-                continue
-            if len(v) == 64 and all(c in "0123456789abcdefABCDEF" for c in v):
-                entries.append((k, v))
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen files must be a non-empty mapping or list")
+    resolved = []
+    seen = set()
+    for rel, expected in entries:
+        if not isinstance(rel, str) or not rel.strip():
+            raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                           "frozen entry path must be a non-empty string")
+        if (not isinstance(expected, str) or len(expected) != 64
+                or any(c not in "0123456789abcdefABCDEF" for c in expected)):
+            raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                           "frozen entry sha256 must contain 64 hexadecimal characters",
+                           {"path": rel})
+        try:
+            # Manifests use Windows file identity, accepting either separator.
+            p = Path(rel.replace("\\", "/"))
+            if not p.is_absolute():
+                p = base_path / p
+            p = p.resolve()
+        except (OSError, ValueError, RuntimeError) as exc:
+            raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                           "invalid frozen entry path", {"path": rel, "error": str(exc)})
+        key = str(p).casefold()
+        if key in seen:
+            raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                           "duplicate normalized frozen path", {"path": rel})
+        seen.add(key)
+        resolved.append((p, expected.lower()))
+    return resolved
+
+
+def _verify_frozen_entries(entries: list[tuple[Path, str]]) -> dict:
+    """Check every declared file; unreadable files share the frozen error exit."""
     checked = []
     mismatches = []
-    for rel, expected in entries:
-        p = Path(rel)
-        if not p.is_absolute():
-            p = base_path / p
-        if not p.exists():
-            mismatches.append(dict(path=str(p), expected=expected, actual=None, reason="missing"))
+    for p, expected in entries:
+        try:
+            if not p.is_file():
+                mismatches.append(dict(path=str(p), expected=expected, actual=None,
+                                       reason="missing_or_not_file"))
+                continue
+            actual = sha256_file(p)
+        except OSError as exc:
+            mismatches.append(dict(path=str(p), expected=expected, actual=None,
+                                   reason="read_failed", error=str(exc)))
             continue
-        actual = sha256_file(p)
         checked.append(dict(path=str(p), expected=expected, actual=actual,
-                            ok=actual.lower() == str(expected).lower()))
-        if actual.lower() != str(expected).lower():
+                            ok=actual == expected))
+        if actual != expected:
             mismatches.append(dict(path=str(p), expected=expected, actual=actual,
                                    reason="hash_mismatch"))
     if mismatches:
         raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
                        "frozen file hash mismatch", {"mismatches": mismatches})
-    return dict(manifest=str(path), checked=checked, count=len(checked))
+    return dict(checked=checked, count=len(checked))
+
+
+def _require_formula_baseline(entries: list[tuple[Path, str]], *, exact: bool) -> None:
+    """Require repository production identities and their controlled hashes."""
+    required = {str(p).casefold(): expected for p, expected in
+                _freeze_entries(dict(FROZEN_FORMULA_HASHES), REPO_ROOT)}
+    supplied = {str(p).casefold(): expected for p, expected in entries}
+    if ((exact and supplied.keys() != required.keys())
+            or any(supplied.get(p) != expected for p, expected in required.items())):
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen files must cover the controlled production formula baseline",
+                       {"required_count": len(required), "declared_count": len(supplied)})
+
+
+def verify_frozen_formulas(config: dict) -> dict:
+    """Verify all ten controlled formulas, never replacing them from config.
+
+    A supplied frozen_formula_hashes mapping (or files wrapper) is an assertion
+    of the same complete baseline; empty, partial and substituted values fail.
+    """
+    entries = _freeze_entries(dict(FROZEN_FORMULA_HASHES), REPO_ROOT)
+    if "frozen_formula_hashes" in config:
+        declared = config["frozen_formula_hashes"]
+        if isinstance(declared, dict) and "files" in declared:
+            declared = declared["files"]
+        _require_formula_baseline(_freeze_entries(declared, REPO_ROOT), exact=True)
+    return _verify_frozen_entries(entries)
+
+
+def _unique_freeze_object(pairs: list[tuple[str, object]]) -> dict:
+    """Reject duplicate JSON keys before a decoder can silently discard them."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate frozen manifest key: {key}")
+        result[key] = value
+    return result
+
+
+def check_freeze_manifest(manifest_path: str | Path) -> dict:
+    """Verify a non-empty additional manifest or a complete formula baseline.
+
+    Default scope 'additional' checks only declared files; the CLI separately
+    verifies all production formulas.  Scope 'complete_baseline' additionally
+    requires all ten repository formulas with controlled hashes, while allowing
+    extra declared files.  Mapping, path/sha256 list and flat legacy forms work.
+    """
+    path = Path(manifest_path)
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"),
+                              object_pairs_hook=_unique_freeze_object)
+    except (OSError, ValueError) as exc:
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen manifest cannot be read as valid JSON", {"error": str(exc)})
+    if not isinstance(manifest, dict):
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen manifest root must be an object")
+    scope = manifest.get("scope", "additional")
+    if scope not in ("additional", "complete_baseline"):
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen manifest scope must be additional or complete_baseline")
+    base = manifest.get("base", str(REPO_ROOT))
+    if not isinstance(base, str) or not base.strip():
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "frozen manifest base must be a non-empty path string")
+    try:
+        base_path = Path(base.replace("\\", "/"))
+        if not base_path.is_absolute():
+            base_path = REPO_ROOT / base_path
+        base_path = base_path.resolve()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise CliError("FROZEN_HASH_MISMATCH", EXIT_FREEZE,
+                       "invalid frozen manifest base", {"error": str(exc)})
+    if "files" in manifest:
+        files = manifest["files"]
+    else:
+        metadata = {"generated_at", "base", "note", "version", "scope"}
+        files = {key: value for key, value in manifest.items() if key not in metadata}
+    entries = _freeze_entries(files, base_path)
+    if scope == "complete_baseline":
+        _require_formula_baseline(entries, exact=False)
+    result = _verify_frozen_entries(entries)
+    return dict(manifest=str(path), scope=scope, **result)
 
 
 def _symbol_hash(symbol):
@@ -299,7 +396,9 @@ def build_trace(scan, config):
             trades, nav = run_portfolio(
                 recs, stock_map, calendar, int(wstart), int(wend), base_cost,
                 capacity=int(config["default_capacity"]), holding_days=holding,
-                limit_policy_mode=limit_mode, **portfolio_cfg)
+                limit_policy_mode=limit_mode,
+                delisting_recovery_rate=float(config.get("delisting_recovery_rate", 1.0)),
+                **portfolio_cfg)
             key = f"{vkey}|{wname}|{config.get('default_capacity')}"
             nav_out[key] = [dict(date=int(r["date"]), nav=round(float(r["nav"]), 12),
                                  cash=round(float(r["cash"]), 12),
@@ -331,19 +430,115 @@ def write_trace(path, trace):
     write_json(p, trace)
 
 
+def _proof_date(value: object) -> bool:
+    """Check a proof boundary is an integer, real YYYYMMDD date."""
+    if isinstance(value, bool) or not isinstance(value, int) or len(str(value)) != 8:
+        return False
+    try:
+        datetime.strptime(str(value), "%Y%m%d")
+    except ValueError:
+        return False
+    return True
+
+
+def assess_pit_qualification(coverage: dict | None, config: dict, *,
+                             required: tuple[str, ...] = PIT_REQUIRED_COVERAGE,
+                             xg3_enabled: bool | None = None) -> dict:
+    """Assess measured scan coverage and per-field evaluation-window proofs.
+
+    Only scan['coverage'] is accepted, never config declarations. The optional
+    required argument supports negative unit tests; production uses the fixed
+    three-field default. Every pit_coverage_proof[field] must contain a nonblank
+    source, real integer window_start/window_end covering every enabled evaluation
+    entry point (configured windows, walk-forward start_date and XG3 signal_date,
+    all clipped at asof), point_in_time=True, and equal positive
+    integer expected_observations/covered_observations. The CLI explicitly passes
+    the effective XG3 switch; direct callers default to the configuration switch.
+    No current data provider emits these proofs. Synthetic complete proofs are
+    used only in code tests.
+    """
+    windows = [(int(start), min(int(end), int(config["asof"])))
+               for start, end in config["windows"].values()
+               if int(start) <= min(int(end), int(config["asof"]))]
+    if (config.get("walk_forward") or {}).get("enabled"):
+        windows.append((int(config["start_date"]), int(config["asof"])))
+    if xg3_enabled is None:
+        xg3_enabled = bool(config.get("run_xg3_fixed", True))
+    if xg3_enabled:
+        windows.append((int(config["xg3_fixed_sample"]["signal_date"]), int(config["asof"])))
+    windows = [(start, end) for start, end in windows if start <= end]
+    failures = []
+    if not required:
+        failures.append(dict(reason="empty_required_checks"))
+    if not windows:
+        failures.append(dict(reason="empty_evaluation_window"))
+    start = min((span[0] for span in windows), default=None)
+    end = max((span[1] for span in windows), default=None)
+    measured = coverage if isinstance(coverage, dict) else {}
+    proofs = measured.get("pit_coverage_proof")
+    proofs = proofs if isinstance(proofs, dict) else {}
+    for key in required:
+        value = measured.get(key)
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or value != 1.0 or not math.isfinite(value)):
+            failures.append(dict(field=key, reason="coverage_must_be_finite_one"))
+        proof = proofs.get(key)
+        if not isinstance(proof, dict):
+            failures.append(dict(field=key, reason="missing_source_window_proof"))
+            continue
+        source = proof.get("source")
+        pstart, pend = proof.get("window_start"), proof.get("window_end")
+        expected = proof.get("expected_observations")
+        covered = proof.get("covered_observations")
+        if (not isinstance(source, str) or not source.strip()
+                or proof.get("point_in_time") is not True
+                or not _proof_date(pstart) or not _proof_date(pend)
+                or start is None or end is None or pstart > start or pend < end
+                or isinstance(expected, bool) or not isinstance(expected, int) or expected <= 0
+                or isinstance(covered, bool) or not isinstance(covered, int) or covered != expected):
+            failures.append(dict(field=key, reason="invalid_source_window_proof"))
+    return dict(complete=not failures, required=list(required),
+                evaluation_window=[start, end], failures=failures)
+
+
+def _report_failure(error: CliError, args: argparse.Namespace | None,
+                    out_created: bool, qualification: str) -> int:
+    """Emit JSON status and persist it only in this invocation's output folder."""
+    blocked = error.exit_code == EXIT_PIT
+    status = dict(
+        execution_status="BLOCKED" if blocked else "FAILED",
+        validation_status="FAIL" if error.exit_code == EXIT_REGRESSION else "NOT_RUN",
+        qualification_status="INSUFFICIENT_EVIDENCE" if blocked else qualification,
+        error_code=error.error_code, exit_code=error.exit_code,
+        message=error.message, detail=error.detail)
+    if out_created and args is not None:
+        try:
+            write_json(args.out / "run_status.json", status)
+            write_json(args.out / "run_meta.json", status)
+        except OSError as exc:
+            status["status_write_error"] = str(exc)
+    print(json.dumps(status, ensure_ascii=False, default=str), file=sys.stderr, flush=True)
+    return error.exit_code
+
+
 def main(argv=None):
-    args = parse_args(argv)
+    args = None
     out_created = False
+    qualification = "NOT_EVALUATED"
     t0 = time.time()
     try:
+        args = parse_args(argv)
         if not args.db.exists() or not args.db.is_file():
             raise CliError("DB_READONLY_OPEN_FAILED", EXIT_DB,
                            "database not found or not a file", {"db": str(args.db)})
         db_stat_before = args.db.stat()
-        config = load_config(args.config)
-        if args.asof is not None:
-            config["asof"] = int(args.asof)
-        validate_config(config)
+        try:
+            config = load_config(args.config)
+            if args.asof is not None:
+                config["asof"] = int(args.asof)
+            validate_config(config)
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            raise CliError("CONFIG_INVALID", EXIT_CONFIG, str(exc)) from exc
         freeze_info = None
         if args.freeze_manifest is not None:
             freeze_info = check_freeze_manifest(args.freeze_manifest)
@@ -366,12 +561,26 @@ def main(argv=None):
         out_created = True
         config_sha = canonical_sha256(config)
         write_json(args.out / "config_snapshot.json", config)
-        sample = [] if args.skip_xg3 else load_xg3_sample(config)
+        xg3_enabled = not args.skip_xg3 and config.get("run_xg3_fixed", True)
+        try:
+            sample = load_xg3_sample(config) if xg3_enabled else []
+        except ValueError as exc:
+            raise CliError("XG3_INPUT_INVALID", EXIT_CONFIG, str(exc)) from exc
         sample_symbols = {r["symbol"] for r in sample}
         scan = scan_all(args.db, config, sample_symbols=sample_symbols)
+        if xg3_enabled and int(config["xg3_fixed_sample"]["signal_date"]) not in scan["calendar"]:
+            raise CliError("XG3_INPUT_INVALID", EXIT_CONFIG,
+                           "XG3 signal_date is absent from the scan calendar")
+        pit_check = assess_pit_qualification(scan.get("coverage"), config,
+                                             xg3_enabled=xg3_enabled)
+        qualification = "HOLD" if pit_check["complete"] else "INSUFFICIENT_EVIDENCE"
+        if config.get("qualification_mode", "research_proxy") == "strict_pit" and not pit_check["complete"]:
+            raise CliError("PIT_QUALIFICATION_INSUFFICIENT", EXIT_PIT,
+                           "strict PIT qualification lacks measured coverage or source/window proof",
+                           pit_check)
         rows, capacity_rows, eval_sec = evaluate_all(scan, config)
         xg3_rows, xg3_checks = ([], {"disabled": True})
-        if not args.skip_xg3 and config.get("run_xg3_fixed", True):
+        if xg3_enabled:
             xg3_rows, xg3_checks = evaluate_xg3_fixed(scan, config)
         wf_rows, wf_folds = evaluate_walk_forward(scan, config)
         annual_rows = annual_performance(scan, config)
@@ -417,10 +626,12 @@ def main(argv=None):
         write_csv(args.out / "strata_summary.csv", strata_rows)
         if xg3_rows:
             write_csv(args.out / "xg3_fixed_sample.csv", xg3_rows)
-        xg3_capital_rows = xg3_capital_scenarios(scan, config, sample=sample)
-        write_csv(args.out / "xg3_capital_scenarios.csv", xg3_capital_rows)
-        write_csv(args.out / "min_commission_sensitivity.csv",
-                  min_commission_rows(xg3_capital_rows, config))
+        xg3_capital_rows = []
+        if xg3_enabled:
+            xg3_capital_rows = xg3_capital_scenarios(scan, config, sample=sample)
+            write_csv(args.out / "xg3_capital_scenarios.csv", xg3_capital_rows)
+            write_csv(args.out / "min_commission_sensitivity.csv",
+                      min_commission_rows(xg3_capital_rows, config))
         real_capital_output = real_capital_scenarios(scan, config, rows)
         write_csv(args.out / "real_capital_scenarios.csv", real_capital_output)
         delisting_recovery_output = delisting_recovery_sensitivity(scan, config)
@@ -444,8 +655,10 @@ def main(argv=None):
         write_json(args.out / "xg4_subtrigger_diagnostics.json", xg4_diag)
         write_json(args.out / "xg3_checks.json", xg3_checks)
         write_json(args.out / "coverage.json", scan["coverage"])
-        xg3_trade_breakdown_rows = xg3_trade_breakdown(scan, config, sample=sample)
-        write_csv(args.out / "trade_cost_breakdown_xg3.csv", xg3_trade_breakdown_rows)
+        xg3_trade_breakdown_rows = []
+        if xg3_enabled:
+            xg3_trade_breakdown_rows = xg3_trade_breakdown(scan, config, sample=sample)
+            write_csv(args.out / "trade_cost_breakdown_xg3.csv", xg3_trade_breakdown_rows)
         if args.trace_out is not None:
             write_trace(args.trace_out, build_trace(scan, config))
         rss_mb = peak_wset_mb = None
@@ -464,7 +677,12 @@ def main(argv=None):
                            {"before": [db_stat_before.st_size, db_stat_before.st_mtime],
                             "after": [db_stat_after.st_size, db_stat_after.st_mtime]})
         elapsed = round(time.time() - t0, 2)
+        status = dict(execution_status="COMPLETED", validation_status="PASS",
+                      qualification_status=qualification, exit_code=EXIT_OK,
+                      qualification_mode=config.get("qualification_mode", "research_proxy"),
+                      pit_qualification=pit_check)
         meta = dict(
+            **status,
             command=[sys.executable] + sys.argv,
             python=platform.python_version(),
             platform=platform.platform(),
@@ -510,6 +728,7 @@ def main(argv=None):
             db_stat_unchanged=True,
         )
         write_json(args.out / "run_meta.json", meta)
+        write_json(args.out / "run_status.json", status)
         deliverables = []
         for p in sorted(args.out.iterdir()):
             if p.is_file() and p.name != "manifest_sha256.json":
@@ -526,20 +745,15 @@ def main(argv=None):
         print(json.dumps(meta, ensure_ascii=False, indent=2))
         return EXIT_OK
     except CliError as exc:
-        err = dict(error_code=exc.error_code, exit_code=exc.exit_code,
-                   message=exc.message, detail=exc.detail)
-        print(json.dumps(err, ensure_ascii=False, default=str), file=sys.stderr, flush=True)
-        if out_created and args.out.exists() and args.out.is_dir() and not any(args.out.iterdir()):
-            try:
-                args.out.rmdir()
-            except OSError:
-                pass
-        return exc.exit_code
+        return _report_failure(exc, args, out_created, qualification)
+    except AssertionError as exc:
+        return _report_failure(CliError("REGRESSION_ASSERTION_FAILED", EXIT_REGRESSION,
+                                        str(exc) or "required regression assertion failed"),
+                               args, out_created, qualification)
     except Exception as exc:
-        err = dict(error_code="INTERNAL_ERROR", exit_code=EXIT_GENERAL,
-                   message=str(exc), detail={"traceback": traceback.format_exc()[-2000:]})
-        print(json.dumps(err, ensure_ascii=False, default=str), file=sys.stderr, flush=True)
-        return EXIT_GENERAL
+        return _report_failure(CliError("INTERNAL_ERROR", EXIT_GENERAL, str(exc),
+                                        {"traceback": traceback.format_exc()[-2000:]}),
+                               args, out_created, qualification)
 
 
 if __name__ == "__main__":

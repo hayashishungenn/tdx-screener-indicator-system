@@ -1,0 +1,48 @@
+{
+  "version": "v0.5.1",
+  "date": "2027-01-01",
+  "engineering_acceptance": "PASS",
+  "qualification_status": "HOLD",
+  "full_regression": "acceptance_results.json",
+  "tests": 210,
+  "suite_count": 23,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "independent_reviews": [
+    {
+      "role": "a-share-quant-analyst",
+      "scope": "T04-T07, PIT evaluation-window proof, XG3 preflight and run statuses",
+      "blocking_findings_remaining": [],
+      "closed_finding": "XG3 signal earlier than lookback_start rejected before scan; independently checked exit=2, scan_calls=0, evaluation_calls=0"
+    },
+    {
+      "role": "test-automator",
+      "scope": "T01-T03 test strength and parameter calls; approved version exception",
+      "blocking_findings_remaining": [],
+      "independent_checks": [
+        "original test identity and method AST recomputation",
+        "test_r5_fixes.py entire-file difference exactly two version literals",
+        "in-memory additional assertion mutation rejected",
+        "in-memory appended file content rejected",
+        "in-memory single-version-only change rejected",
+        "freeze positive/negative unit and CLI cases",
+        "recovery propagation and complete trade/NAV comparisons",
+        "annual cost/capacity matrix and cache mutation tests"
+      ],
+      "full_test_rerun": false,
+      "test_counts_source": "coordinator acceptance_results.json"
+    }
+  ],
+  "approval": {
+    "source": "explicit user confirmation in current session, 2027-01-01",
+    "file": "research/backtest/test_r5_fixes.py",
+    "version_literal_updates": 2,
+    "before": "v2.5.0-R6",
+    "after": "v0.5.1",
+    "other_file_content_unchanged": true,
+    "unapproved_original_test_method_changes": []
+  },
+  "historical_failed_and_blocked_evidence": "preserved unchanged; final_results/final_recheck_results/review_results and candidate source_manifest/delivery_inventory are earlier snapshots",
+  "git_delivery": "final commit and remote verification are recorded in Git and the user-visible delivery receipt; no self-referential commit hash embedded"
+}
